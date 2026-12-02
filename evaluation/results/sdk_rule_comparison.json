@@ -1,0 +1,2066 @@
+{
+  "summary": {
+    "sdk": "zatca-envoice-sdk-203",
+    "sdk_jars": [
+      "cli-3.0.8-jar-with-dependencies.jar",
+      "sdk-3.0.8-jar-with-dependencies.jar"
+    ],
+    "cases": 183,
+    "outcomes": {
+      "SDK_STOPPED_AT_XSD": 16,
+      "AGREE": 99,
+      "SDK_PASSED": 6,
+      "NOT_IN_SDK": 42,
+      "SDK_OTHER_RULE": 9,
+      "SDK_CRASH": 11
+    },
+    "engine_flagged_target": 183,
+    "agreement_on_comparable": 0.8684
+  },
+  "cases": [
+    {
+      "mutation": "rm-id",
+      "target": "BR-02",
+      "description": "Remove invoice number",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "SDK_STOPPED_AT_XSD"
+    },
+    {
+      "mutation": "rm-issue-date",
+      "target": "BR-03",
+      "description": "Remove issue date",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "SDK_STOPPED_AT_XSD"
+    },
+    {
+      "mutation": "rm-type",
+      "target": "BR-04",
+      "description": "Remove invoice type code",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-04"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "rm-currency",
+      "target": "BR-05",
+      "description": "Remove document currency",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-05"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "bad-uuid",
+      "target": "BR-KSA-03",
+      "description": "UUID with invalid characters",
+      "engine_flagged_target": true,
+      "sdk_status": "PASSED",
+      "sdk_rule_ids": [],
+      "outcome": "SDK_PASSED"
+    },
+    {
+      "mutation": "future-date",
+      "target": "BR-KSA-04",
+      "description": "Issue date after validation date",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-04"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "bad-type",
+      "target": "BR-KSA-05",
+      "description": "Invoice type code 380",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-05"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "bad-transaction",
+      "target": "BR-KSA-06",
+      "description": "Transaction code 03XXXXX",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-06"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "export-selfbilled",
+      "target": "BR-KSA-07",
+      "description": "Export flagged self-billed",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-07",
+        "BR-KSA-62"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "simplified-export",
+      "target": "BR-KSA-31",
+      "description": "Simplified export flag",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-31",
+        "BR-KSA-50"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "rm-supply-date",
+      "target": "BR-KSA-15",
+      "description": "Remove supply date",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-15"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "note-no-reason",
+      "target": "BR-KSA-17",
+      "description": "Credit note without reason",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-17"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "note-no-billing-ref",
+      "target": "BR-KSA-56",
+      "description": "Credit note without billing reference",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-56"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "billing-ref-empty",
+      "target": "BR-55",
+      "description": "Billing reference without ID",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "SDK_STOPPED_AT_XSD"
+    },
+    {
+      "mutation": "end-without-start",
+      "target": "BR-KSA-35",
+      "description": "Supply end date without supply date",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-35",
+        "BR-KSA-36",
+        "BR-KSA-50"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "end-before-start",
+      "target": "BR-KSA-36",
+      "description": "Supply end date before start",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-36",
+        "BR-KSA-50"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "rm-time",
+      "target": "BR-KSA-70",
+      "description": "Remove issue time",
+      "engine_flagged_target": true,
+      "sdk_status": "PASSED",
+      "sdk_rule_ids": [],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "bad-time",
+      "target": "BR-KSA-70",
+      "description": "Issue time 25:00",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "rm-tax-currency",
+      "target": "BR-KSA-68",
+      "description": "Remove tax currency",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-68"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "bad-date-format",
+      "target": "BR-KSA-F-01",
+      "description": "Issue date as DD/MM/YYYY",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "SDK_STOPPED_AT_XSD"
+    },
+    {
+      "mutation": "bad-profile",
+      "target": "BR-KSA-EN16931-01",
+      "description": "ProfileID not reporting:1.0",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-EN16931-01"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "tax-currency-usd",
+      "target": "BR-KSA-EN16931-02",
+      "description": "Tax currency USD",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-EN16931-02"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "rm-seller-name",
+      "target": "BR-06",
+      "description": "Remove seller name",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-06"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "rm-seller-address",
+      "target": "BR-08",
+      "description": "Remove seller address",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-08"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "rm-seller-country",
+      "target": "BR-09",
+      "description": "Remove seller country",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-09"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "rm-seller-district",
+      "target": "BR-KSA-09",
+      "description": "Remove seller district",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-09"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "seller-building-3",
+      "target": "BR-KSA-37",
+      "description": "Seller building number 123",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-37"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "seller-postal-4",
+      "target": "BR-KSA-66",
+      "description": "Seller postal code 1234",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-66"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "rm-seller-vat",
+      "target": "BR-KSA-39",
+      "description": "Remove seller VAT",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-39"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "bad-seller-vat",
+      "target": "BR-KSA-40",
+      "description": "Seller VAT starting with 1",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-40"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "seller-id-scheme",
+      "target": "BR-KSA-08",
+      "description": "Seller ID scheme NAT",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-08"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "seller-id-twice",
+      "target": "BR-KSA-08",
+      "description": "Seller ID twice",
+      "engine_flagged_target": true,
+      "sdk_status": "PASSED",
+      "sdk_rule_ids": [],
+      "outcome": "SDK_PASSED"
+    },
+    {
+      "mutation": "rm-buyer-address",
+      "target": "BR-10",
+      "description": "Remove buyer address",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-10"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "rm-buyer-street",
+      "target": "BR-KSA-10",
+      "description": "Remove buyer street",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-10"
+      ],
+      "outcome": "SDK_OTHER_RULE"
+    },
+    {
+      "mutation": "rm-buyer-building",
+      "target": "BR-KSA-63",
+      "description": "Remove Saudi buyer building number",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-10"
+      ],
+      "outcome": "SDK_OTHER_RULE"
+    },
+    {
+      "mutation": "buyer-postal-3",
+      "target": "BR-KSA-67",
+      "description": "Saudi buyer postal code 123",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-67"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "rm-buyer-name",
+      "target": "BR-KSA-42",
+      "description": "Remove buyer name",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-42",
+        "BR-KSA-42"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "summary-no-buyer-name",
+      "target": "BR-KSA-71",
+      "description": "Summary invoice without buyer name",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "SDK_STOPPED_AT_XSD"
+    },
+    {
+      "mutation": "summary-no-end",
+      "target": "BR-KSA-72",
+      "description": "Summary invoice without end date",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-50"
+      ],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "bad-buyer-vat",
+      "target": "BR-KSA-44",
+      "description": "Buyer VAT 14 digits",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-44"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "export-with-buyer-vat",
+      "target": "BR-KSA-46",
+      "description": "Export with buyer VAT",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-46",
+        "BR-KSA-62"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "buyer-id-scheme",
+      "target": "BR-KSA-14",
+      "description": "Buyer ID scheme XYZ",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-14",
+        "BR-KSA-62"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "no-buyer-vat-no-id",
+      "target": "BR-KSA-81",
+      "description": "Buyer without VAT or other ID",
+      "engine_flagged_target": true,
+      "sdk_status": "PASSED",
+      "sdk_rule_ids": [],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "rm-lines",
+      "target": "BR-16",
+      "description": "Remove all invoice lines",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "SDK_STOPPED_AT_XSD"
+    },
+    {
+      "mutation": "rm-line-id",
+      "target": "BR-21",
+      "description": "Remove line ID",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "SDK_STOPPED_AT_XSD"
+    },
+    {
+      "mutation": "rm-line-qty",
+      "target": "BR-22",
+      "description": "Remove line quantity",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-22"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "rm-line-net",
+      "target": "BR-24",
+      "description": "Remove line net amount",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "SDK_STOPPED_AT_XSD"
+    },
+    {
+      "mutation": "rm-item-name",
+      "target": "BR-25",
+      "description": "Remove item name",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-25"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "rm-price",
+      "target": "BR-26",
+      "description": "Remove item price",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "SDK_STOPPED_AT_XSD"
+    },
+    {
+      "mutation": "rm-line-category",
+      "target": "BR-CO-04",
+      "description": "Remove line VAT category",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-CO-04"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "wrong-line-net",
+      "target": "BR-KSA-EN16931-11",
+      "description": "Line net off by 10",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-CO-10"
+      ],
+      "outcome": "SDK_OTHER_RULE"
+    },
+    {
+      "mutation": "zero-base-qty",
+      "target": "BR-KSA-EN16931-12",
+      "description": "Base quantity 0",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-EN16931-12"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "wrong-line-total",
+      "target": "BR-KSA-51",
+      "description": "Line amount with VAT off",
+      "engine_flagged_target": true,
+      "sdk_status": "PASSED",
+      "sdk_rule_ids": [],
+      "outcome": "SDK_PASSED"
+    },
+    {
+      "mutation": "rm-line-vat",
+      "target": "BR-KSA-52",
+      "description": "Remove line VAT amount",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "SDK_STOPPED_AT_XSD"
+    },
+    {
+      "mutation": "rm-line-rounding",
+      "target": "BR-KSA-53",
+      "description": "Remove line amount with VAT",
+      "engine_flagged_target": true,
+      "sdk_status": "PASSED",
+      "sdk_rule_ids": [],
+      "outcome": "SDK_PASSED"
+    },
+    {
+      "mutation": "negative-qty",
+      "target": "BR-KSA-F-04",
+      "description": "Negative quantity",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-F-04"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "three-decimals-line",
+      "target": "BR-DEC-23",
+      "description": "Line net with 3 decimals",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-DEC-23"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "three-decimals-line-vat",
+      "target": "BR-KSA-DEC-03",
+      "description": "Line VAT with 3 decimals",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-DEC-13",
+        "BR-DEC-15"
+      ],
+      "outcome": "SDK_OTHER_RULE"
+    },
+    {
+      "mutation": "three-decimals-line-total",
+      "target": "BR-KSA-DEC-04",
+      "description": "Line total with 3 decimals",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-DEC-04"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "rate-with-percent",
+      "target": "BR-KSA-DEC-02",
+      "description": "VAT rate 150",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-DEC-02"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "wrong-bt106",
+      "target": "BR-CO-10",
+      "description": "BT-106 off",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-CO-10",
+        "BR-CO-13"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "wrong-bt109",
+      "target": "BR-CO-13",
+      "description": "BT-109 off",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-CO-13",
+        "BR-CO-15"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "wrong-bt110",
+      "target": "BR-CO-14",
+      "description": "BT-110 off",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-CO-14"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "wrong-bt112",
+      "target": "BR-CO-15",
+      "description": "BT-112 off",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-CO-15",
+        "BR-CO-16"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "wrong-bt115",
+      "target": "BR-CO-16",
+      "description": "BT-115 off",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-CO-16"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "wrong-bt117",
+      "target": "BR-CO-17",
+      "description": "BT-117 off",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-CO-14",
+        "BR-CO-15",
+        "BR-CO-17",
+        "BR-S-09"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "rm-breakdown",
+      "target": "BR-CO-18",
+      "description": "Remove VAT breakdown",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-CO-15",
+        "BR-CO-18"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "rm-bt109",
+      "target": "BR-13",
+      "description": "Remove BT-109",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-13",
+        "BR-CO-13",
+        "BR-CO-15"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "rm-bt112",
+      "target": "BR-14",
+      "description": "Remove BT-112",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-14",
+        "BR-CO-15",
+        "BR-CO-16"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "rm-bt115",
+      "target": "BR-15",
+      "description": "Remove BT-115",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "SDK_STOPPED_AT_XSD"
+    },
+    {
+      "mutation": "rm-bt116",
+      "target": "BR-45",
+      "description": "Remove BT-116",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-45",
+        "BR-CO-17",
+        "BR-S-09"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "rm-bt117",
+      "target": "BR-46",
+      "description": "Remove BT-117",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "SDK_STOPPED_AT_XSD"
+    },
+    {
+      "mutation": "rm-bt118",
+      "target": "BR-47",
+      "description": "Remove BT-118",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-47"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "rm-bt119",
+      "target": "BR-48",
+      "description": "Remove BT-119",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-48",
+        "BR-CO-17",
+        "BR-S-09"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "bt110-3dp",
+      "target": "BR-DEC-13",
+      "description": "BT-110 with 3 decimals",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-CO-14",
+        "BR-DEC-13",
+        "BR-DEC-15"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "bt115-3dp",
+      "target": "BR-DEC-18",
+      "description": "BT-115 with 3 decimals",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-CO-16",
+        "BR-DEC-18"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "bt109-3dp",
+      "target": "BR-DEC-12",
+      "description": "BT-109 with 3 decimals",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-CO-13",
+        "BR-CO-15",
+        "BR-DEC-12"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "bt112-3dp",
+      "target": "BR-DEC-14",
+      "description": "BT-112 with 3 decimals",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-CO-15",
+        "BR-CO-16",
+        "BR-DEC-14"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "bt106-3dp",
+      "target": "BR-DEC-09",
+      "description": "BT-106 with 3 decimals",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-CO-10",
+        "BR-CO-13",
+        "BR-DEC-09"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "bt107-3dp",
+      "target": "BR-DEC-10",
+      "description": "BT-107 with 3 decimals",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-CO-11",
+        "BR-DEC-10"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "bt113-3dp",
+      "target": "BR-DEC-16",
+      "description": "BT-113 with 3 decimals",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-DEC-16"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "bt116-3dp",
+      "target": "BR-DEC-19",
+      "description": "BT-116 with 3 decimals",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-CO-17",
+        "BR-DEC-19",
+        "BR-S-09"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "bt117-3dp",
+      "target": "BR-DEC-20",
+      "description": "BT-117 with 3 decimals",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-CO-14",
+        "BR-CO-15",
+        "BR-CO-17",
+        "BR-DEC-20",
+        "BR-S-09"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "bt111-3dp",
+      "target": "BR-DEC-15",
+      "description": "BT-111 with 3 decimals",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-DEC-13",
+        "BR-DEC-15"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "two-taxtotals-with-sub",
+      "target": "BR-KSA-EN16931-08",
+      "description": "Duplicate TaxTotal with subtotal",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-CO-15"
+      ],
+      "outcome": "SDK_OTHER_RULE"
+    },
+    {
+      "mutation": "no-taxtotal-sar",
+      "target": "BR-KSA-EN16931-09",
+      "description": "Remove TaxTotal without subtotal",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-EN16931-09"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "bt111-wrong-currency",
+      "target": "BR-53",
+      "description": "BT-111 in USD",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-53"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "bad-currency-attr",
+      "target": "BR-CL-03",
+      "description": "currencyID QQQ",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-CL-03"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "bad-currency-attr-ksa",
+      "target": "BR-KSA-CL-01",
+      "description": "currencyID ABC",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-CL-03"
+      ],
+      "outcome": "SDK_OTHER_RULE"
+    },
+    {
+      "mutation": "bad-doc-currency",
+      "target": "BR-CL-04",
+      "description": "Document currency RIY",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-CL-04",
+        "BR-CO-15"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "bad-tax-currency",
+      "target": "BR-CL-05",
+      "description": "Tax currency RIY",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-53",
+        "BR-CL-05"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "bad-country",
+      "target": "BR-CL-14",
+      "description": "Country code KSA",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-CL-14"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "mixed-currency",
+      "target": "BR-KSA-CL-02",
+      "description": "Line amount in USD",
+      "engine_flagged_target": true,
+      "sdk_status": "PASSED",
+      "sdk_rule_ids": [],
+      "outcome": "SDK_PASSED"
+    },
+    {
+      "mutation": "bad-mime",
+      "target": "BR-KSA-CL-03",
+      "description": "PIH mimeCode invalid",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-26",
+        "BR-KSA-61",
+        "BR-KSA-CL-03"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "bad-category",
+      "target": "BR-KSA-18",
+      "description": "Line VAT category AE",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "wrong-s-taxable",
+      "target": "BR-S-08",
+      "description": "S taxable amount off",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-CO-17",
+        "BR-S-09"
+      ],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "wrong-s-tax",
+      "target": "BR-S-09",
+      "description": "S tax amount off",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-CO-14",
+        "BR-CO-15",
+        "BR-CO-17",
+        "BR-S-09"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "s-with-exemption",
+      "target": "BR-S-10",
+      "description": "S breakdown with exemption code",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-S-10"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "z-rate",
+      "target": "BR-Z-05",
+      "description": "Zero-rated line at 5%",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-Z-05"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "z-no-breakdown",
+      "target": "BR-Z-01",
+      "description": "Zero-rated breakdown removed",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-CO-18",
+        "BR-Z-01"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "z-taxable",
+      "target": "BR-Z-08",
+      "description": "Z taxable off",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-62"
+      ],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "z-tax",
+      "target": "BR-Z-09",
+      "description": "Z tax not zero",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-CO-14",
+        "BR-CO-15",
+        "BR-CO-17",
+        "BR-Z-09"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "z-no-reason",
+      "target": "BR-KSA-69",
+      "description": "Z without reason code",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-62",
+        "BR-KSA-69",
+        "BR-KSA-CL-04"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "z-wrong-reason",
+      "target": "BR-KSA-CL-04",
+      "description": "Z with E reason code",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-62"
+      ],
+      "outcome": "SDK_OTHER_RULE"
+    },
+    {
+      "mutation": "z-no-reason-text",
+      "target": "BR-KSA-83",
+      "description": "Z without reason text",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-62",
+        "BR-KSA-69",
+        "BR-KSA-CL-05"
+      ],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "e-rate",
+      "target": "BR-E-05",
+      "description": "Exempt line at 15%",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-E-05",
+        "BR-O-02",
+        "BR-O-05",
+        "BR-O-11",
+        "BR-O-12",
+        "BR-S-10"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "e-no-breakdown",
+      "target": "BR-E-01",
+      "description": "Exempt breakdown removed",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-E-01",
+        "BR-O-02",
+        "BR-O-05",
+        "BR-O-11",
+        "BR-O-12",
+        "BR-S-10"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "e-taxable",
+      "target": "BR-E-08",
+      "description": "E taxable off",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-O-02",
+        "BR-O-05",
+        "BR-O-11",
+        "BR-O-12",
+        "BR-S-10"
+      ],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "e-tax",
+      "target": "BR-E-09",
+      "description": "E tax not zero",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-CO-14",
+        "BR-CO-15",
+        "BR-CO-17",
+        "BR-E-09",
+        "BR-O-02",
+        "BR-O-05",
+        "BR-O-11",
+        "BR-O-12",
+        "BR-S-10"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "e-no-reason",
+      "target": "BR-KSA-23",
+      "description": "E without reason code",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-O-02",
+        "BR-O-05",
+        "BR-O-11",
+        "BR-O-12",
+        "BR-S-10"
+      ],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "o-no-breakdown",
+      "target": "BR-O-01",
+      "description": "O breakdown removed",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-O-01",
+        "BR-O-02",
+        "BR-O-05",
+        "BR-S-10"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "o-taxable",
+      "target": "BR-O-08",
+      "description": "O taxable off",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-O-02",
+        "BR-O-05",
+        "BR-O-08",
+        "BR-O-11",
+        "BR-O-12",
+        "BR-S-10"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "o-tax",
+      "target": "BR-O-09",
+      "description": "O tax not zero",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-CO-14",
+        "BR-CO-15",
+        "BR-CO-17",
+        "BR-O-02",
+        "BR-O-05",
+        "BR-O-09",
+        "BR-O-11",
+        "BR-O-12",
+        "BR-S-10"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "o-no-reason",
+      "target": "BR-KSA-24",
+      "description": "O without reason code",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-O-02",
+        "BR-O-05",
+        "BR-O-11",
+        "BR-O-12",
+        "BR-S-10"
+      ],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "o-rate",
+      "target": "BR-KSA-11",
+      "description": "O line at 15%",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-O-02",
+        "BR-O-05",
+        "BR-O-11",
+        "BR-O-12",
+        "BR-S-10"
+      ],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "rm-allowance-amount",
+      "target": "BR-31",
+      "description": "Allowance without amount",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "SDK_STOPPED_AT_XSD"
+    },
+    {
+      "mutation": "rm-allowance-category",
+      "target": "BR-32",
+      "description": "Allowance without category",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "SDK_CRASH"
+    },
+    {
+      "mutation": "rm-charge-amount",
+      "target": "BR-36",
+      "description": "Charge without amount",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "rm-charge-category",
+      "target": "BR-37",
+      "description": "Charge without category",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "wrong-bt107",
+      "target": "BR-CO-11",
+      "description": "BT-107 off",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "SDK_CRASH"
+    },
+    {
+      "mutation": "wrong-bt108",
+      "target": "BR-CO-12",
+      "description": "BT-108 off",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "allowance-s-zero-rate",
+      "target": "BR-S-06",
+      "description": "S allowance at 0%",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "SDK_CRASH"
+    },
+    {
+      "mutation": "charge-s-zero-rate",
+      "target": "BR-S-07",
+      "description": "S charge at 0%",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "charge-no-reason-code",
+      "target": "BR-KSA-19",
+      "description": "Charge without reason code",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "SDK_CRASH"
+    },
+    {
+      "mutation": "charge-no-reason",
+      "target": "BR-KSA-21",
+      "description": "Charge without reason",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "SDK_CRASH"
+    },
+    {
+      "mutation": "bad-indicator",
+      "target": "BR-KSA-F-02",
+      "description": "ChargeIndicator TRUE",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "SDK_STOPPED_AT_XSD"
+    },
+    {
+      "mutation": "allowance-3dp",
+      "target": "BR-DEC-01",
+      "description": "Allowance with 3 decimals",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "SDK_CRASH"
+    },
+    {
+      "mutation": "charge-3dp",
+      "target": "BR-DEC-05",
+      "description": "Charge with 3 decimals",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "bt108-3dp",
+      "target": "BR-DEC-11",
+      "description": "BT-108 with 3 decimals",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "pct-without-base",
+      "target": "BR-KSA-EN16931-04",
+      "description": "Allowance percentage without base",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "SDK_CRASH"
+    },
+    {
+      "mutation": "base-without-pct",
+      "target": "BR-KSA-EN16931-05",
+      "description": "Allowance base without percentage",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "SDK_CRASH"
+    },
+    {
+      "mutation": "pct-mismatch",
+      "target": "BR-KSA-EN16931-03",
+      "description": "Allowance amount != base x pct",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "SDK_CRASH"
+    },
+    {
+      "mutation": "pct-over-100",
+      "target": "BR-KSA-DEC-01",
+      "description": "Allowance percentage 120",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "SDK_CRASH"
+    },
+    {
+      "mutation": "rm-icv",
+      "target": "BR-KSA-33",
+      "description": "Remove invoice counter",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-33"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "bad-icv",
+      "target": "BR-KSA-34",
+      "description": "Invoice counter not numeric",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-34"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "rm-pih",
+      "target": "BR-KSA-61",
+      "description": "Remove previous invoice hash",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-61"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "bad-pih",
+      "target": "BR-KSA-26",
+      "description": "PIH not a SHA-256",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "SDK_OTHER_RULE"
+    },
+    {
+      "mutation": "rm-qr",
+      "target": "BR-KSA-27",
+      "description": "Remove QR",
+      "engine_flagged_target": true,
+      "sdk_status": "PASSED",
+      "sdk_rule_ids": [],
+      "outcome": "SDK_PASSED"
+    },
+    {
+      "mutation": "rm-stamp",
+      "target": "BR-KSA-60",
+      "description": "Remove cryptographic stamp",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-28",
+        "BR-KSA-50"
+      ],
+      "outcome": "SDK_OTHER_RULE"
+    },
+    {
+      "mutation": "bad-sig-info",
+      "target": "BR-KSA-28",
+      "description": "Wrong SignatureInformation ID",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-28",
+        "BR-KSA-50"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "bad-sig-ref",
+      "target": "BR-KSA-29",
+      "description": "Wrong cac:Signature ID",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-29",
+        "BR-KSA-50"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "bad-sig-method",
+      "target": "BR-KSA-30",
+      "description": "Wrong signature method",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-30",
+        "BR-KSA-50"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "empty-element",
+      "target": "BR-KSA-F-03",
+      "description": "Empty cbc:Note",
+      "engine_flagged_target": true,
+      "sdk_status": "PASSED",
+      "sdk_rule_ids": [],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "long-invoice-number",
+      "target": "BR-KSA-F-06",
+      "description": "Invoice number of 200 characters",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-02",
+        "BR-CL-02"
+      ],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "prepaid-no-line",
+      "target": "BR-KSA-73",
+      "description": "Prepayment line reference removed",
+      "engine_flagged_target": true,
+      "sdk_status": "PASSED",
+      "sdk_rule_ids": [],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "prepaid-wrong-type",
+      "target": "BR-KSA-74",
+      "description": "Prepayment document type 388",
+      "engine_flagged_target": true,
+      "sdk_status": "PASSED",
+      "sdk_rule_ids": [],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "prepaid-no-subtotal",
+      "target": "BR-KSA-75",
+      "description": "Prepayment subtotal removed",
+      "engine_flagged_target": true,
+      "sdk_status": "PASSED",
+      "sdk_rule_ids": [],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "prepaid-wrong-tax",
+      "target": "BR-KSA-79",
+      "description": "Prepayment VAT off",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-CO-17"
+      ],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "prepaid-wrong-total",
+      "target": "BR-KSA-80",
+      "description": "Prepaid amount off",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-CO-16"
+      ],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "prepaid-line-nonzero",
+      "target": "BR-KSA-82",
+      "description": "Prepayment line price not zero",
+      "engine_flagged_target": true,
+      "sdk_status": "PASSED",
+      "sdk_rule_ids": [],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "prepaid-bad-time",
+      "target": "BR-KSA-F-05",
+      "description": "Prepayment issue time 10.15",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "pm-no-code",
+      "target": "BR-49",
+      "description": "PaymentMeans without code",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "SDK_STOPPED_AT_XSD"
+    },
+    {
+      "mutation": "line-allowance-no-amount",
+      "target": "BR-41",
+      "description": "Line allowance without amount",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "SDK_STOPPED_AT_XSD"
+    },
+    {
+      "mutation": "line-charge-no-amount",
+      "target": "BR-43",
+      "description": "Line charge without amount",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "line-charge-no-code",
+      "target": "BR-KSA-20",
+      "description": "Line charge without reason code",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "line-charge-no-reason",
+      "target": "BR-KSA-22",
+      "description": "Line charge without reason",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "line-allowance-3dp",
+      "target": "BR-DEC-24",
+      "description": "Line allowance 3 decimals",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-DEC-24"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "line-charge-3dp",
+      "target": "BR-DEC-27",
+      "description": "Line charge 3 decimals",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "line-allowance-base-3dp",
+      "target": "BR-DEC-25",
+      "description": "Line allowance base 3 decimals",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-DEC-25"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "line-charge-base-3dp",
+      "target": "BR-DEC-28",
+      "description": "Line charge base 3 decimals",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "doc-allowance-base-3dp",
+      "target": "BR-DEC-02",
+      "description": "Document allowance base 3 decimals",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "SDK_CRASH"
+    },
+    {
+      "mutation": "doc-charge-base-3dp",
+      "target": "BR-DEC-06",
+      "description": "Document charge base 3 decimals",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "rounding-3dp",
+      "target": "BR-DEC-17",
+      "description": "Rounding amount 3 decimals",
+      "engine_flagged_target": true,
+      "sdk_status": "PASSED",
+      "sdk_rule_ids": [],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "prepaid-subtotal-3dp",
+      "target": "BR-KSA-DEC-06",
+      "description": "Prepayment taxable 3 decimals",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-DEC-19"
+      ],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "prepaid-z-rate",
+      "target": "BR-KSA-76",
+      "description": "Zero-rated prepayment at 15%",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-Z-01"
+      ],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "prepaid-e-rate",
+      "target": "BR-KSA-77",
+      "description": "Exempt prepayment at 15%",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-E-01"
+      ],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "prepaid-o-rate",
+      "target": "BR-KSA-78",
+      "description": "Out-of-scope prepayment at 15%",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-O-01"
+      ],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "gross-price-mismatch",
+      "target": "BR-KSA-EN16931-07",
+      "description": "Gross price minus discount != net price",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-EN16931-04",
+        "BR-KSA-EN16931-05",
+        "BR-KSA-EN16931-07"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "o-with-s-allowance",
+      "target": "BR-O-13",
+      "description": "S allowance on an invoice with an O breakdown",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-CO-11",
+        "BR-O-02",
+        "BR-O-05",
+        "BR-O-11",
+        "BR-O-12",
+        "BR-O-13",
+        "BR-S-10"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "z-allowance-rate",
+      "target": "BR-Z-06",
+      "description": "Zero-rated allowance at 5%",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-CO-11",
+        "BR-Z-06"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "z-charge-rate",
+      "target": "BR-Z-07",
+      "description": "Zero-rated charge at 5%",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-62",
+        "BR-KSA-F-02"
+      ],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "e-allowance-rate",
+      "target": "BR-E-06",
+      "description": "Exempt allowance at 5%",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-CO-11",
+        "BR-E-06",
+        "BR-O-02",
+        "BR-O-05",
+        "BR-O-11",
+        "BR-O-12",
+        "BR-O-13",
+        "BR-S-10"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "e-charge-rate",
+      "target": "BR-E-07",
+      "description": "Exempt charge at 5%",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-O-02",
+        "BR-O-05",
+        "BR-O-11",
+        "BR-O-12",
+        "BR-S-10"
+      ],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "o-allowance-rate",
+      "target": "BR-KSA-12",
+      "description": "Out-of-scope allowance at 5%",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-CO-11",
+        "BR-O-02",
+        "BR-O-03",
+        "BR-O-05",
+        "BR-O-06",
+        "BR-O-08",
+        "BR-O-11",
+        "BR-O-12",
+        "BR-S-10"
+      ],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "o-charge-rate",
+      "target": "BR-KSA-13",
+      "description": "Out-of-scope charge at 5%",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-O-02",
+        "BR-O-05",
+        "BR-O-08",
+        "BR-O-11",
+        "BR-O-12",
+        "BR-S-10"
+      ],
+      "outcome": "NOT_IN_SDK"
+    },
+    {
+      "mutation": "edu-no-buyer-name",
+      "target": "BR-KSA-25",
+      "description": "EDU simplified invoice without buyer name",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-25"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "edu-no-nat-id",
+      "target": "BR-KSA-49",
+      "description": "EDU invoice without national ID",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-49"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "type-not-1001",
+      "target": "BR-CL-01",
+      "description": "Invoice type code 999",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-CL-01"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "pm-not-4461",
+      "target": "BR-CL-16",
+      "description": "Payment means code ABC",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-CL-16"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "pm-not-ksa",
+      "target": "BR-KSA-16",
+      "description": "Payment means 20 (valid UNCL4461, not in KSA subset)",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-16"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "category-not-5305",
+      "target": "BR-CL-18",
+      "description": "Line VAT category XX",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-CL-18"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "price-level-charge",
+      "target": "BR-KSA-EN16931-06",
+      "description": "Price-level charge (ChargeIndicator true)",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [
+        "BR-KSA-EN16931-06",
+        "BR-KSA-F-02"
+      ],
+      "outcome": "AGREE"
+    },
+    {
+      "mutation": "xsd-order",
+      "target": "UBL-2.1-XSD",
+      "description": "cbc:UUID moved before cbc:ID",
+      "engine_flagged_target": true,
+      "sdk_status": "FAILED",
+      "sdk_rule_ids": [],
+      "outcome": "AGREE"
+    }
+  ]
+}

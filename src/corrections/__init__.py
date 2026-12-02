@@ -1,6 +1,6 @@
-"""Conservative deterministic correction support for the frozen MVP profile."""
+"""Approval-gated recalculation of derived monetary values."""
 
-from src.corrections.engine import CorrectionEngine, CorrectionSafetyError
+from src.corrections.engine import DERIVABLE_RULES, CorrectionEngine, CorrectionSafetyError
 from src.corrections.models import (
     CorrectionDisposition,
     CorrectionPatch,
@@ -9,6 +9,7 @@ from src.corrections.models import (
 )
 
 __all__ = [
+    "DERIVABLE_RULES",
     "CorrectionDisposition",
     "CorrectionEngine",
     "CorrectionPatch",

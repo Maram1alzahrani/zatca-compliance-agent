@@ -1,53 +1,57 @@
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from typing import Any
 
 
 @dataclass(frozen=True, slots=True)
 class EvidenceSource:
-    source_key: str
+    source_id: str
     title: str
     version: str | None
     date: str | None
-    section: str
+    section: str | None
     pages: str | None
     url: str
 
 
 @dataclass(frozen=True, slots=True)
+class RelatedTerm:
+    term_id: str | None
+    name: str
+    ubl_path: str
+    status_by_document: dict[str, str | None]
+    locator: str
+
+
+@dataclass(frozen=True, slots=True)
 class RuleEvidence:
     chunk_id: str
-    internal_rule_id: str
-    status: str
-    decision_eligible: bool
-    name: str
-    official_identifiers: tuple[str, ...]
-    applicability: str
-    internal_severity: str
-    official_severity: str | None
-    meaning: str
-    validation_logic: str
+    rule_id: str
+    family: str
+    message: str
+    official_text: str
+    implementation: str
+    implementation_note: str | None
     sources: tuple[EvidenceSource, ...]
-    retrieval_text: str
+    related_terms: tuple[RelatedTerm, ...] = field(default_factory=tuple)
+    status: str = "VERIFIED_FROM_OFFICIAL_SOURCE"
+    official_severity: str | None = None
+    retrieval_text: str = ""
 
-    @classmethod
-    def from_dict(cls, value: dict[str, Any]) -> "RuleEvidence":
-        return cls(
-            chunk_id=value["chunk_id"],
-            internal_rule_id=value["internal_rule_id"],
-            status=value["status"],
-            decision_eligible=value["decision_eligible"],
-            name=value["name"],
-            official_identifiers=tuple(value["official_identifiers"]),
-            applicability=value["applicability"],
-            internal_severity=value["internal_severity"],
-            official_severity=value.get("official_severity"),
-            meaning=value["meaning"],
-            validation_logic=value["validation_logic"],
-            sources=tuple(EvidenceSource(**source) for source in value["sources"]),
-            retrieval_text=value["retrieval_text"],
-        )
+    # Compatibility names used by the explanation layer.
+    @property
+    def internal_rule_id(self) -> str:
+        return self.rule_id
+
+    @property
+    def meaning(self) -> str:
+        return self.message
+
+    @property
+    def official_identifiers(self) -> tuple[str, ...]:
+        terms = [term.term_id for term in self.related_terms if term.term_id]
+        return (self.rule_id, *dict.fromkeys(terms))
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

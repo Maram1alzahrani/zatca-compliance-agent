@@ -1,0 +1,4988 @@
+{
+  "catalog_version": "2.0.0",
+  "generated_from": {
+    "SRC-DD-2023-05-19": {
+      "file": "ZATCA_EInvoice_Data_Dictionary_2023-05-19.xlsx",
+      "sha256": "61148ff46d174e5b1f04471418c2c209192de668198b7ae1de781f7032e9f038"
+    }
+  },
+  "document_types": [
+    "tax_invoice",
+    "tax_debit_note",
+    "tax_credit_note",
+    "simplified_invoice",
+    "simplified_debit_note",
+    "simplified_credit_note"
+  ],
+  "status_legend": {
+    "M": "Mandatory",
+    "O": "Optional",
+    "C": "Conditional",
+    "NA": "Not applicable"
+  },
+  "term_count": 150,
+  "terms": [
+    {
+      "row": 4,
+      "name": "Business process type",
+      "description": "Identifies a user-defined profile of the customization of UBL being used.",
+      "resolution_annex_mapping": "NA",
+      "category": "Process control",
+      "group_id": "BG-2",
+      "term_id": "BT-23",
+      "ubl_path": "cbc:ProfileID",
+      "cardinality": "0..1",
+      "data_type": "Text",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-EN16931-01"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "Default value reporting:1.0",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 4"
+    },
+    {
+      "row": 5,
+      "name": "Invoice number",
+      "description": "A unique identification of the Invoice.",
+      "resolution_annex_mapping": "2.1 Invoice Reference Number (IRN)",
+      "category": "Invoice identifier",
+      "group_id": null,
+      "term_id": "BT-1",
+      "ubl_path": "cbc:ID",
+      "cardinality": "1..1",
+      "data_type": "Identifier",
+      "en16931_rules": [
+        "BR-02"
+      ],
+      "ksa_rules": [
+        "BR-KSA-F-06"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": null,
+      "min_chars_standard": 1,
+      "min_chars_simplified": 1,
+      "max_chars": 127,
+      "example": "2021/02/12/1230",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 5"
+    },
+    {
+      "row": 6,
+      "name": "Unique invoice identifier",
+      "description": "Globally unique reference identifying the invoice.",
+      "resolution_annex_mapping": "2.2 Universally Unique Invoice Identifier in UUID format.",
+      "category": "Invoice UUID",
+      "group_id": null,
+      "term_id": "KSA-1",
+      "ubl_path": "cbc:UUID",
+      "cardinality": "1..1",
+      "data_type": "Identifier",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-03"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": "letters, digits and dashes",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "3cf5ee18-ee25-44ea-a444-2c37ba7f28be",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 6"
+    },
+    {
+      "row": 7,
+      "name": "Invoice issue date (gregorian calendar)",
+      "description": "The date when the Invoice was issued as per Article 53 of the VAT Implementing Regulation",
+      "resolution_annex_mapping": "3.1 Invoice issue date as per Article 53(5)(a) of the VAT Implementing Regulation OR 3.1 Note issue date as per Article 54(3) of the VAT Implementing Regulation",
+      "category": "Dates",
+      "group_id": null,
+      "term_id": "BT-2",
+      "ubl_path": "cbc:IssueDate",
+      "cardinality": "1..1",
+      "data_type": "Date",
+      "en16931_rules": [
+        "BR-03"
+      ],
+      "ksa_rules": [
+        "BR-KSA-04",
+        "BR-KSA-F-01"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "2021-02-25",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 7"
+    },
+    {
+      "row": 8,
+      "name": "Invoice issue time",
+      "description": "The time when the invoice was issued.",
+      "resolution_annex_mapping": "3.2 Invoice issue time OR 3.2 Note issue time",
+      "category": "Times",
+      "group_id": null,
+      "term_id": "KSA-25",
+      "ubl_path": "cbc:IssueTime",
+      "cardinality": "1..1",
+      "data_type": "Time",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-70"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": "HH:mm:ss",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "16:55:24",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 8"
+    },
+    {
+      "row": 9,
+      "name": "Invoice type code",
+      "description": "A code specifying the functional type of the Invoice.",
+      "resolution_annex_mapping": "1.1 Invoice Type Description",
+      "category": "Invoice type code",
+      "group_id": null,
+      "term_id": "BT-3",
+      "ubl_path": "cbc:InvoiceTypeCode",
+      "cardinality": "1..1",
+      "data_type": "String",
+      "en16931_rules": [
+        "BR-04",
+        "BR-CL-01"
+      ],
+      "ksa_rules": [
+        "BR-KSA-05"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": "Subset of UN/CEFACT code list 1001, D.16B",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "388",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 9"
+    },
+    {
+      "row": 10,
+      "name": "Invoice type transactions",
+      "description": "A code of the invoice subtype and invoices transactions.",
+      "resolution_annex_mapping": "1.1 Invoice Type Description 1.2 Special billing agreement flags (not mutually exclusive) 1.3 Special transaction type flags (not mutually exclusive)",
+      "category": "Invoice transaction code",
+      "group_id": null,
+      "term_id": "KSA-2",
+      "ubl_path": "cbc:InvoiceTypeCode / @name",
+      "cardinality": "0..1",
+      "data_type": "String",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-06",
+        "BR-KSA-07",
+        "BR-KSA-31"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": "Structure: NNPNESB where NN (positions 1 and 2) = invoice subtype: - 01 for tax invoice - 02 for simplified tax invoice P (position 3) = 3rd Party invoice transaction, 0 for false, 1 for true N (position 4) = Nominal invoice transaction, 0 for false, 1 for true E (position 5) = Exports invoice transaction, 0 for false, 1 for true S (position 6) = Summary invoice transaction, 0 for false, 1 for true B (position 7) = Self-billed invoice transaction, ) for false, 1 for true",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "010100",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 10"
+    },
+    {
+      "row": 11,
+      "name": "Invoice note",
+      "description": "A textual note that gives unstructured information that is relevant to the Invoice as a whole.",
+      "resolution_annex_mapping": "10.1 Notes, to enter any information not captured in invoice fields",
+      "category": "Notes",
+      "group_id": "BG-1",
+      "term_id": "BT-22",
+      "ubl_path": "cbc:Note",
+      "cardinality": "0..*",
+      "data_type": "Text",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-F-06"
+      ],
+      "ksa_status": {
+        "tax_invoice": "O",
+        "tax_debit_note": "O",
+        "tax_credit_note": "O",
+        "simplified_invoice": "O",
+        "simplified_debit_note": "O",
+        "simplified_credit_note": "O"
+      },
+      "ksa_format": null,
+      "min_chars_standard": 0,
+      "min_chars_simplified": 0,
+      "max_chars": 1000,
+      "example": "Unstructured text",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 11"
+    },
+    {
+      "row": 12,
+      "name": "Invoice currency code",
+      "description": "The currency in which all Invoice amounts are given, except for the Total VAT amount in accounting currency.",
+      "resolution_annex_mapping": "NA",
+      "category": "Currencies",
+      "group_id": null,
+      "term_id": "BT-5",
+      "ubl_path": "cbc:DocumentCurrencyCode",
+      "cardinality": "0..1",
+      "data_type": "Code",
+      "en16931_rules": [
+        "BR-05",
+        "BR-CL-04"
+      ],
+      "ksa_rules": [
+        "BR-KSA-CL-02"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "SAR",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 12"
+    },
+    {
+      "row": 13,
+      "name": "Tax currency code",
+      "description": "The currency used for VAT accounting and reporting purposes as accepted or required in the country of the Seller. Shall be used in combination with the Total VAT amount in accounting currency (BT-111).",
+      "resolution_annex_mapping": "NA",
+      "category": "Currencies",
+      "group_id": null,
+      "term_id": "BT-6",
+      "ubl_path": "cbc:TaxCurrencyCode",
+      "cardinality": "0..1",
+      "data_type": "Code",
+      "en16931_rules": [
+        "BR-CL-05"
+      ],
+      "ksa_rules": [
+        "BR-KSA-EN16931-02",
+        "BR-KSA-68"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": "ISO 4217 Currency codes",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "SAR",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 13"
+    },
+    {
+      "row": 14,
+      "name": "Purchase order ID",
+      "description": "An identifier of a referenced purchase order, issued by the Buyer.",
+      "resolution_annex_mapping": "6.1 Purchase order",
+      "category": "Reference documents",
+      "group_id": null,
+      "term_id": "BT-13",
+      "ubl_path": "cac:OrderReference/cbc:ID",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Identifier",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-F-06"
+      ],
+      "ksa_status": {
+        "tax_invoice": "O",
+        "tax_debit_note": "O",
+        "tax_credit_note": "O",
+        "simplified_invoice": "O",
+        "simplified_debit_note": "O",
+        "simplified_credit_note": "O"
+      },
+      "ksa_format": null,
+      "min_chars_standard": 0,
+      "min_chars_simplified": 0,
+      "max_chars": 127,
+      "example": "161313031",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 14"
+    },
+    {
+      "row": 15,
+      "name": "Billing reference ID",
+      "description": "The sequential number (Invoice number BT-1) of the original invoice(s) that the credit/debit note is related to.",
+      "resolution_annex_mapping": "13.1 A reference to the original invoice(s) that the credit/debit note is related to",
+      "category": "Reference documents",
+      "group_id": "BG-3",
+      "term_id": "BT-25",
+      "ubl_path": "cac:BillingReference / cac:InvoiceDocumentReference / cbc:ID",
+      "cardinality": "1..n",
+      "data_type": "Text",
+      "en16931_rules": [
+        "BR-55"
+      ],
+      "ksa_rules": [
+        "BR-KSA-56",
+        "BR-KSA-F-06"
+      ],
+      "ksa_status": {
+        "tax_invoice": "NA",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "NA",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": "free text",
+      "min_chars_standard": 1,
+      "min_chars_simplified": 1,
+      "max_chars": 5000,
+      "example": "156166151",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 15"
+    },
+    {
+      "row": 16,
+      "name": "Contract ID",
+      "description": "The identification of a contract.",
+      "resolution_annex_mapping": "6.2 Contract Number",
+      "category": "Reference documents",
+      "group_id": null,
+      "term_id": "BT-12",
+      "ubl_path": "cac:ContractDocumentReference / cbc:ID",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Identifier",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-F-06"
+      ],
+      "ksa_status": {
+        "tax_invoice": "O",
+        "tax_debit_note": "O",
+        "tax_credit_note": "O",
+        "simplified_invoice": "O",
+        "simplified_debit_note": "O",
+        "simplified_credit_note": "O"
+      },
+      "ksa_format": null,
+      "min_chars_standard": 0,
+      "min_chars_simplified": 0,
+      "max_chars": 127,
+      "example": "161313031",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 16"
+    },
+    {
+      "row": 17,
+      "name": "Invoice counter value",
+      "description": "Invoice counter value",
+      "resolution_annex_mapping": "2.5 Invoice tamper-resistant counter value",
+      "category": "Invoice counter value",
+      "group_id": null,
+      "term_id": "KSA-16",
+      "ubl_path": "cac:AdditionalDocumentReferene / cbc:UUID where cac:AdditionalDocumentReferene / cbc:ID = ICV",
+      "cardinality": "0..1",
+      "data_type": "Identifier",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-33",
+        "BR-KSA-34"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": "numeric",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "46531",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 17"
+    },
+    {
+      "row": 18,
+      "name": "Previous invoice hash",
+      "description": "The base64 encoded SHA256 hash of the previous invoice. This hash will be computed from the business payload of the previous invoice: UBL XML of the previous invoice without tags for QR code (KSA-14) and cryptographic stamp (KSA-15). For the first invoice, the previous invoice hash is \"NWZlY2ViNjZmZmM4NmYzOGQ5NTI3ODZjNmQ2OTZjNzljMmRiYzIzOWRkNGU5MWI0NjcyOWQ3M2EyN2ZiNTdlOQ==\", the equivalent for base64 encoded SHA256 of \"0\" (zero) character. More details can be found in the Security Features Implementation Standard.",
+      "resolution_annex_mapping": "2.3 Previous document (invoice / note) hash.",
+      "category": "Previous invoice hash",
+      "group_id": null,
+      "term_id": "KSA-13",
+      "ubl_path": "cac:AdditionalDocumentReference / cac:Attachment / cbc:EmbeddedDocumentBinaryObject where cac:AdditionalDocumentReference / cbc:ID = PIH cac:AdditionalDocumentReference / cac:Attachment / cbc:EmbeddedDocumentBinaryObject /@mimeCode = text/plain",
+      "cardinality": "0..1",
+      "data_type": "Text",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-26",
+        "BR-KSA-61"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "NWZlY2ViNjZmZmM4NmYzOGQ5NTI3ODZjNmQ2OTZjNzljMmRiYzIzOWRkNGU5MWI0NjcyOWQ3M2EyN2ZiNTdlOQ==",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 18"
+    },
+    {
+      "row": 19,
+      "name": "Invoice QR code",
+      "description": "QR code must contain: - Seller VAT number - Seller Name - VAT Total - Invoice Total (including VAT) - Hash of the XML invoice - Invoice issue date and time - QR Code stamp (For simplified tax invoices and associated notes, it will be applied by the seller's device. For the tax invoice and associated notes, it will be applied by ZATCA) More details can be found in the Security Features Implementation Standard.",
+      "resolution_annex_mapping": "2.4 QR Code",
+      "category": "QR code",
+      "group_id": null,
+      "term_id": "KSA-14",
+      "ubl_path": "cac:AdditionalDocumentReference / cac:Attachment / cbc:EmbeddedDocumentBinaryObject where cac:AdditionalDocumentReference / cbc:ID = QR cac:AdditionalDocumentReference / cac:Attachment / cbc:EmbeddedDocumentBinaryObject /@mimeCode = text/plain",
+      "cardinality": "0..1",
+      "data_type": "Text",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-27"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "AQkxMjM0NTY3ODkCCjEyLzEyLzIwMjADBDEwMDADAzE1MPaIn2Z2jg6VqWvWV6IrZZNzLF7xvZrWXW5xRV5yFY2xFu0ycXOiyqV0k7Wsh6b1IcE2Tfzap1AQAQVsktmsv1FFQ1MxIAAAAGKblFMh9nFRSn8tvftXqo9zRSz2VEAPITSZ3W7UDHKhUx+7yXGijLtJSZGXMOc+jpKwARzDl68GmmRd75NWdOs=",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 19"
+    },
+    {
+      "row": 20,
+      "name": "Cryptographic stamp",
+      "description": "Invoice cryptographic stamp More details can be found in the Security Features Implementation Standard.",
+      "resolution_annex_mapping": "12. Cryptographic Stamp",
+      "category": "Cryptographic stamp",
+      "group_id": null,
+      "term_id": "KSA-15",
+      "ubl_path": "In the UBL extension ext:UBLExtensions / ext:UBLExtension / ext:ExtensionContent / sig:UBLDocumentSignatures xmlns:sig= \"urn:oasis:names:specification:ubl:schema:xsd:CommonSignatureComponents-2\" xmlns:sac=\"urn:oasis:names:specification:ubl:schema:xsd:SignatureAggregateComponents-2\" xmlns:sbc= \"urn:oasis:names:specification:ubl:schema:xsd:SignatureBasicComponents-2\" xmlns:xades=\"urn:oasis:names:specification:ubl:schema:xsd:XAdESv141-2\" / sac:SignatureInformation / cbc:ID = urn:oasis:names:specification:ubl:signature:1 (default value) sbc:ReferencedSignatureID = urn:oasis:names:specification:ubl:signature:Invoice (default value) ds:Signature - here is XMLDsig + XAdES XML generated by the EU XAdES tool for the cryptographic stamp In the main UBL cac:Signature / cbc:ID = urn:oasis:names:specification:ubl:signature:Invoice (default value) cac:Signature / cbc:SignatureMethod = urn:oasis:names:specification:ubl:dsig:enveloped:xades (default value)",
+      "cardinality": "0..1",
+      "data_type": "Complex tag",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-28",
+        "BR-KSA-29",
+        "BR-KSA-30",
+        "BR-KSA-60"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "In the UBL extension <ext:UBLExtensions> <ext:UBLExtension> <ext:ExtensionURI>urn:oasis:names:specification:ubl:dsig:enveloped:xades</ext:ExtensionURI> <ext:ExtensionContent> <sig:UBLDocumentSignatures xmlns:sac=\"urn:oasis:names:specification:ubl:schema:xsd:SignatureAggregateComponents-2\" xmlns:sbc=\"urn:oasis:names:specification:ubl:schema:xsd:SignatureBasicComponents-2\" xmlns:sig=\"urn:oasis:names:specification:ubl:schema:xsd:CommonSignatureComponents-2\"> <sac:SignatureInformation> <cbc:ID>urn:oasis:names:specification:ubl:signature:1</cbc:ID> <sbc:ReferencedSignatureID>urn:oasis:names:specification:ubl:signature:Invoice</sbc:ReferencedSignatureID> <ds:Signature Id=\"signature\" xmlns:ds=\"http://www.w3.org/2000/09/xmldsig#\"> <ds:SignedInfo> <ds:CanonicalizationMethod Algorithm=\"http://www.w3.org/2006/12/xml-c14n11\"/> <ds:SignatureMethod Algorithm=\"http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256\"/> <ds:Reference Id=\"invoiceSignedData\" URI=\"\"> <ds:Transforms> <ds:Transform Algorithm=\"http://www.w3.org/TR/1999/REC-xpath-19991116\"> <ds:XPath>not(//ancestor-or-self::ext:UBLExtensions)</ds:XPath> </ds:Transform> <ds:Transform Algorithm=\"http://www.w3.org/TR/1999/REC-xpath-19991116\"> <ds:XPath>not(//ancestor-or-self::cac:Signature)</ds:XPath> </ds:Transform> <ds:Transform Algorithm=\"http://www.w3.org/TR/1999/REC-xpath-19991116\"> <ds:XPath>not(//ancestor-or-self::cac:AdditionalDocumentReference[cbc:ID='QR'])</ds:XPath> </ds:Transform> <ds:Transform Algorithm=\"http://www.w3.org/2006/12/xml-c14n11\"/> </ds:Transforms> <ds:DigestMethod Algorithm=\"http://www.w3.org/2001/04/xmlenc#sha256\"/> <ds:DigestValue>tIgyb6RmuRm+rvj8tL5cbwK5eRk=</ds:DigestValue> </ds:Reference> <ds:Reference Type=\"http://www.w3.org/2000/09/xmldsig#SignatureProperties\" URI=\"#xadesSignedProperties\"> <ds:DigestMethod Algorithm=\"http://www.w3.org/2001/04/xmlenc#sha256\"/> <ds:DigestValue>skZ+8g6hyUFzbbTZvJZRyAREMiM=</ds:DigestValue> </ds:Reference> </ds:SignedInfo> <ds:SignatureValue>J3dQSz3nEQd8wagH2CBlip1fj03NTccYAQTGiU/4IhBYzylKxjB09OMBb5vXj2Lv7eXhciRoMmvSF+A9eIUd2a4b5aEm7VBkxIbyGgltNHR8u3oZ7Ee+HNWRAQU+IFCKpZoVA68Bo/g4Gy3pqNQoC7AOghUUXTjvFEBcHVgpt/5wDC8U3PwNfx9hzpU00t/b042GyLECGjPDzr8mGbI09mobT7sSb9oPPzxsC71dph+oU0ug+TAh2NheVih+HWCe870hFJvH3mZ9YcC/lcMXb80Ot+LSjgV8gcTSDz/BaOYLjEGvZrOxmoK2doUZNPi811tbq6nC4jjlrU+NRr5kQA==</ds:SignatureValue> <ds:KeyInfo> <ds:X509Data> <ds:X509Certificate>MIIDaDCCAlCgAwIBAgIKlswlvJ8beIpd9jANBgkqhkiG9w0BAQsFADBiMRkwFwYDVQQDExBNb2hkIEtoYWxpZmEgUDEyMRAwDgYDVQQKEwd0ZXMgcHdjMQkwBwYDVQQLEwAxGzAZBgkqhkiG9w0BCQEWDFRlc3RAcHdjLmNvbTELMAkGA1UEBhMCQUUwHhcNMjEwMjI1MTI1NjU3WhcNMjYwMjI1MTI1NjU3WjBiMRkwFwYDVQQDExBNb2hkIEtoYWxpZmEgUDEyMRAwDgYDVQQKEwd0ZXMgcHdjMQkwBwYDVQQLEwAxGzAZBgkqhkiG9w0BCQEWDFRlc3RAcHdjLmNvbTELMAkGA1UEBhMCQUUwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDWaRBaLHqhlZDDAf+YH2H2xgtHT9tMcg3vmGuP4YT2aeG77RWnIu0bqtNiNrOK+ph7UE+B2ClyW+CRixDx82Qkn9IUX+nw28QO7ux9UBDt3nIeL6euAUPMxrnyESALXXRjTLrJK3p6vsFr3hNbP4V0t/ZDAtk36PAn6WfKZICMI63GnzWLAQz6QOGvVmOYNym93Q84W9Ttn844yfun1EVj/+XC3bYmysTPbAgPZ/vT1UgeolOrvnsEKeDR8w43C1Juuw9CVi3duekYf1WVjfuNNClocjZ0N4D7dYdg536bqtc4F8C6sBmk/2YfG/Fsqb6DSU0FU1dSj+rjZvaR6tIDAgMBAAGjIDAeMA8GCSqGSIb3LwEBCgQCBQAwCwYDVR0PBAQDAgeAMA0GCSqGSIb3DQEBCwUAA4IBAQDACtfjpOtcy5dPp1tS31rB9lJ7aeQ6dayxJGyXGovhjYZ8N60sAR/0Yfe1EkjbFLV25AGw/06jZV7Fy8jK2jR7TJnv2QnxZz4ldg2k8DolC6J4YZqI5R0THFnd09MNHcgV6ChGJNzivRRkTrwFM0qWErTCh/5wA/GHgqRKjWUA/S2P7UbKbjIA5Ba6N3K/zT4DfspxvvCp50jigPyh1e/UilQdexNFUmkUyZBisKEhpdHURHCJY2ip0iH8wZtG4oiGtisLEHJT+ZREWIzjTUKlw9ImXu2e4ptzrPBPLMGdWdQ153YCkXFKLbV97JBUzilUhJ7GouDYKj3PnUzLMCSd</ds:X509Certificate> </ds:X509Data> </ds:KeyInfo> <ds:Object> <xades:QualifyingProperties Target=\"signature\" xmlns:xades=\"http://uri.etsi.org/01903/v1.3.2#\"> <xades:SignedProperties Id=\"xadesSignedProperties\"> <xades:SignedSignatureProperties> <xades:SigningTime>2021-02-25T12:57:51Z</xades:SigningTime> <xades:SigningCertificate> <xades:Cert> <xades:CertDigest> <ds:DigestMethod Algorithm=\"http://www.w3.org/2001/04/xmlenc#sha256\"/> <ds:DigestValue>p6/1GNOqntK37JwfUub56vSecg0=</ds:DigestValue> </xades:CertDigest> <xades:IssuerSerial> <ds:X509IssuerName>C=SA, E=Test@test Taxpayer.com, OU=&quot;&quot;, O=test Taxpayer, CN=EGS0001</ds:X509IssuerName> <ds:X509SerialNumber>1234</ds:X509SerialNumber> </xades:IssuerSerial> </xades:Cert> </xades:SigningCertificate> </xades:SignedSignatureProperties> </xades:SignedProperties> </xades:QualifyingProperties> </ds:Object> </ds:Signature> </sac:SignatureInformation> </sig:UBLDocumentSignatures> </ext:ExtensionContent> </ext:UBLExtension> </ext:UBLExtensions> In the main UBL <cac:Signature> <cbc:ID>urn:oasis:names:specification:ubl:signature:Invoice</cbc:ID> <cbc:SignatureMethod>urn:oasis:names:specification:ubl:dsig:enveloped:xades</cbc:SignatureMethod> </cac:Signature>",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 20"
+    },
+    {
+      "row": 21,
+      "name": "Other seller ID",
+      "description": "Other seller ID is one of the list: - Commercial registration number with \"CRN\" as schemeID - MOMRAH license with \"MOM\" as schemeID - MHRSD license with \"MLS\" as schemeID - 700 Number with \"700\" as schemeID - MISA license with \"SAG\" as schemeID - Other OD with \"OTH\" as schemeID In case multiple IDs exist then one of the above must be entered following the sequence specified above",
+      "resolution_annex_mapping": "4.4 Additional seller IDs.",
+      "category": "Seller identification",
+      "group_id": "BG-5",
+      "term_id": "BT-29 BT-29-1",
+      "ubl_path": "cac:AccountingSupplierParty / cac:Party / cac:PartyIdentification / cbc:ID where attribute schemeID is according to the description",
+      "cardinality": "0..*",
+      "data_type": "Identifier",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-08"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": "alphanumeric",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "456789123",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 21"
+    },
+    {
+      "row": 22,
+      "name": "Address - Street",
+      "description": "Seller address line 1 - the main address line in an address",
+      "resolution_annex_mapping": "4.2 Address as per Article 53(5)(e) of the VAT Implementing Regulation.",
+      "category": "Seller address",
+      "group_id": "BG-5",
+      "term_id": "BT-35",
+      "ubl_path": "cac:AccountingSupplierParty / cac:Party / cac:PostalAddress / cbc:StreetName",
+      "cardinality": "0..1",
+      "data_type": "Text",
+      "en16931_rules": [
+        "BR-08"
+      ],
+      "ksa_rules": [
+        "BR-KSA-09",
+        "BR-KSA-F-06"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": null,
+      "min_chars_standard": 1,
+      "min_chars_simplified": 1,
+      "max_chars": 1000,
+      "example": "Main street 1",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 22"
+    },
+    {
+      "row": 23,
+      "name": "Address - Additional street",
+      "description": "Seller address line 2 - an additional address line in an address that can be used to give further details supplementing the main line.",
+      "resolution_annex_mapping": "4.2 Address as per Article 53(5)(e) of the VAT Implementing Regulation.",
+      "category": "Seller address",
+      "group_id": "BG-5",
+      "term_id": "BT-36",
+      "ubl_path": "cac:AccountingSupplierParty / cac:Party / cac:PostalAddress / cbc:AdditionalStreetName",
+      "cardinality": "0..1",
+      "data_type": "Text",
+      "en16931_rules": [
+        "BR-08"
+      ],
+      "ksa_rules": [
+        "BR-KSA-F-06"
+      ],
+      "ksa_status": {
+        "tax_invoice": "O",
+        "tax_debit_note": "O",
+        "tax_credit_note": "O",
+        "simplified_invoice": "O",
+        "simplified_debit_note": "O",
+        "simplified_credit_note": "O"
+      },
+      "ksa_format": null,
+      "min_chars_standard": 0,
+      "min_chars_simplified": 0,
+      "max_chars": 127,
+      "example": null,
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 23"
+    },
+    {
+      "row": 24,
+      "name": "Additional - Building number",
+      "description": "Seller address building number",
+      "resolution_annex_mapping": "4.2 Address as per Article 53(5)(e) of the VAT Implementing Regulation.",
+      "category": "Seller address",
+      "group_id": "BG-5",
+      "term_id": "KSA-17",
+      "ubl_path": "cac:AccountingSupplierParty / cac:Party / cac:PostalAddress / cbc:BuildingNumber",
+      "cardinality": "0..1",
+      "data_type": "Text",
+      "en16931_rules": [
+        "BR-08"
+      ],
+      "ksa_rules": [
+        "BR-KSA-09",
+        "BR-KSA-37"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": null,
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 24"
+    },
+    {
+      "row": 25,
+      "name": "Address - Additional number",
+      "description": "Seller address additional number",
+      "resolution_annex_mapping": "4.2 Address as per Article 53(5)(e) of the VAT Implementing Regulation.",
+      "category": "Seller address",
+      "group_id": "BG-5",
+      "term_id": "KSA-23",
+      "ubl_path": "cac:AccountingSupplierParty / cac:Party / cac:PostalAddress / cbc:PlotIdentification",
+      "cardinality": "0..1",
+      "data_type": "Text",
+      "en16931_rules": [
+        "BR-08"
+      ],
+      "ksa_rules": [],
+      "ksa_status": {
+        "tax_invoice": "O",
+        "tax_debit_note": "O",
+        "tax_credit_note": "O",
+        "simplified_invoice": "O",
+        "simplified_debit_note": "O",
+        "simplified_credit_note": "O"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": null,
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 25"
+    },
+    {
+      "row": 26,
+      "name": "Address - City",
+      "description": "The common name of the city, town or village, where the Seller's address is located.",
+      "resolution_annex_mapping": "4.2 Address as per Article 53(5)(e) of the VAT Implementing Regulation.",
+      "category": "Seller address",
+      "group_id": "BG-5",
+      "term_id": "BT-37",
+      "ubl_path": "cac:AccountingSupplierParty / cac:Party / cac:PostalAddress / cbc:CityName",
+      "cardinality": "0..1",
+      "data_type": "Text",
+      "en16931_rules": [
+        "BR-08"
+      ],
+      "ksa_rules": [
+        "BR-KSA-09",
+        "BR-KSA-F-06"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": null,
+      "min_chars_standard": 1,
+      "min_chars_simplified": 1,
+      "max_chars": 127,
+      "example": "Riyadh",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 26"
+    },
+    {
+      "row": 27,
+      "name": "Address - Seller postal code",
+      "description": "Seller post code",
+      "resolution_annex_mapping": "4.2 Address as per Article 53(5)(e) of the VAT Implementing Regulation.",
+      "category": "Seller address",
+      "group_id": "BG-5",
+      "term_id": "BT-38",
+      "ubl_path": "cac:AccountingSupplierParty / cac:Party / cac:PostalAddress / cbc:PostalZone",
+      "cardinality": "0..1",
+      "data_type": "Text",
+      "en16931_rules": [
+        "BR-08"
+      ],
+      "ksa_rules": [
+        "BR-KSA-09",
+        "BR-KSA-66"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": "fix 5 digits",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "72415",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 27"
+    },
+    {
+      "row": 28,
+      "name": "Address - Province/State",
+      "description": "Seller country subdivision",
+      "resolution_annex_mapping": "4.2 Address as per Article 53(5)(e) of the VAT Implementing Regulation.",
+      "category": "Seller address",
+      "group_id": "BG-5",
+      "term_id": "BT-39",
+      "ubl_path": "cac:AccountingSupplierParty / cac:Party / cac:PostalAddress / cbc:CountrySubentity",
+      "cardinality": "0..1",
+      "data_type": "Text",
+      "en16931_rules": [
+        "BR-08"
+      ],
+      "ksa_rules": [
+        "BR-KSA-F-06"
+      ],
+      "ksa_status": {
+        "tax_invoice": "O",
+        "tax_debit_note": "O",
+        "tax_credit_note": "O",
+        "simplified_invoice": "O",
+        "simplified_debit_note": "O",
+        "simplified_credit_note": "O"
+      },
+      "ksa_format": null,
+      "min_chars_standard": 0,
+      "min_chars_simplified": 0,
+      "max_chars": 127,
+      "example": "Riyadh Region",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 28"
+    },
+    {
+      "row": 29,
+      "name": "Address - District",
+      "description": "The name of the subdivision of the Seller city, town, or village in which its address is located, such as the name of its district or borough.",
+      "resolution_annex_mapping": "4.2 Address as per Article 53(5)(e) of the VAT Implementing Regulation.",
+      "category": "Seller address",
+      "group_id": "BG-5",
+      "term_id": "KSA-3",
+      "ubl_path": "cac:AccountingSupplierParty / cac:Party / cac:PostalAddress / cbc:CitySubdivisionName",
+      "cardinality": "0..1",
+      "data_type": "Text",
+      "en16931_rules": [
+        "BR-08"
+      ],
+      "ksa_rules": [
+        "BR-KSA-09",
+        "BR-KSA-F-06"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": null,
+      "min_chars_standard": 1,
+      "min_chars_simplified": 1,
+      "max_chars": 127,
+      "example": "District A",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 29"
+    },
+    {
+      "row": 30,
+      "name": "Address - Country code",
+      "description": "Seller country code",
+      "resolution_annex_mapping": "4.2 Address as per Article 53(5)(e) of the VAT Implementing Regulation.",
+      "category": "Seller address",
+      "group_id": "BG-5",
+      "term_id": "BT-40",
+      "ubl_path": "cac:AccountingSupplierParty / cac:Party / cac:PostalAddress / cac:Country / cbc:IdentificationCode",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Code",
+      "en16931_rules": [
+        "BR-08",
+        "BR-09",
+        "BR-CL-14"
+      ],
+      "ksa_rules": [
+        "BR-KSA-09"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "SA",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 30"
+    },
+    {
+      "row": 31,
+      "name": "VAT number (registered) or Group VAT number",
+      "description": "Seller VAT identifier - taxpayer entity Also known as Seller VAT identification number.",
+      "resolution_annex_mapping": "4.3 VAT registration numbers as per Article 53(5)(c) of the VAT Implementing Regulation and in case the seller is part of a VAT group then the VAT group Registration number should be entered",
+      "category": "Seller identification",
+      "group_id": "BG-5",
+      "term_id": "BT-31",
+      "ubl_path": "cac:AccountingSupplierParty / cac:Party / cac:PartyTaxScheme / cbc:CompanyID where cac:AccountingSupplierParty / cac:Party / cac:PartyTaxScheme / cac:TaxScheme = VAT",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Identifier",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-39",
+        "BR-KSA-40"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "3xxxxxxxxx00003",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 31"
+    },
+    {
+      "row": 32,
+      "name": "Seller name",
+      "description": "Seller name",
+      "resolution_annex_mapping": "4.1 Name as per Article 53 of the VAT Implementing Regulation",
+      "category": "Seller identification",
+      "group_id": "BG-5",
+      "term_id": "BT-27",
+      "ubl_path": "cac:AccountingSupplierParty / cac:Party / cac:PartyLegalEntity / cbc:RegistrationName",
+      "cardinality": "1..1",
+      "data_type": "Text",
+      "en16931_rules": [
+        "BR-06"
+      ],
+      "ksa_rules": [
+        "BR-KSA-F-06"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": null,
+      "min_chars_standard": 1,
+      "min_chars_simplified": 1,
+      "max_chars": 1000,
+      "example": "SELLER SA",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 32"
+    },
+    {
+      "row": 33,
+      "name": "Other buyer ID",
+      "description": "Other Buyer ID, required only if buyer is not VAT registered, then one of the following must be provided: - Tax Identification Number \"TIN\" as schemeID - Commercial registration number with \"CRN\" as schemeID - MOMRAH license with \"MOM\" as schemeID - MHRSD license with \"MLS\" as schemeID - 700 Number with \"700\" as schemeID - MISA license with \"SAG\" as schemeID - National ID with \"NAT\" as schemeID - GCC ID with \"GCC\" as schemeID - Iqama Number with \"IQA\" as schemeID - Passport ID with \"PAS\" as schemeID - Other ID with \"OTH\" as schemeID In case multiple IDs exist then one of the above must be entered following the sequence specified above",
+      "resolution_annex_mapping": "5.4 Additional buyer ID",
+      "category": "Buyer identification",
+      "group_id": "BG-7",
+      "term_id": "BT-46 BT-46-1",
+      "ubl_path": "cac:AccountingCustomerParty / cac:Party / cac:PartyIdentification / cbc:ID where attribute \"schemeID\" is according to the description",
+      "cardinality": "0..*",
+      "data_type": "Identifier",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-14",
+        "BR-KSA-49",
+        "BR-KSA-81"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": "alphanumeric",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "456789123",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 33"
+    },
+    {
+      "row": 34,
+      "name": "Address - Street",
+      "description": "Buyer address line 1 - the main address line in an address",
+      "resolution_annex_mapping": "5.2 Address as per Article 53(5)(e) of the VAT Implementing Regulation",
+      "category": "Buyer address",
+      "group_id": "BG-8",
+      "term_id": "BT-50",
+      "ubl_path": "cac:AccountingCustomerParty / cac:Party / cac:PostalAddress / cbc:StreetName",
+      "cardinality": "0..1",
+      "data_type": "Text",
+      "en16931_rules": [
+        "BR-10"
+      ],
+      "ksa_rules": [
+        "BR-KSA-10",
+        "BR-KSA-63",
+        "BR-KSA-F-06"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "O",
+        "simplified_debit_note": "O",
+        "simplified_credit_note": "O"
+      },
+      "ksa_format": null,
+      "min_chars_standard": 1,
+      "min_chars_simplified": 0,
+      "max_chars": 1000,
+      "example": "Main street 1",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 34"
+    },
+    {
+      "row": 35,
+      "name": "Address - Additional street",
+      "description": "Buyer address line 2 - an additional address line in an address that can be used to give further details supplementing the main line.",
+      "resolution_annex_mapping": "5.2 Address as per Article 53(5)(e) of the VAT Implementing Regulation",
+      "category": "Buyer address",
+      "group_id": "BG-8",
+      "term_id": "BT-51",
+      "ubl_path": "cac:AccountingCustomerParty / cac:Party / cac:PostalAddress / cbc:AdditionalStreetName",
+      "cardinality": "0..1",
+      "data_type": "Text",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-F-06"
+      ],
+      "ksa_status": {
+        "tax_invoice": "O",
+        "tax_debit_note": "O",
+        "tax_credit_note": "O",
+        "simplified_invoice": "O",
+        "simplified_debit_note": "O",
+        "simplified_credit_note": "O"
+      },
+      "ksa_format": null,
+      "min_chars_standard": 0,
+      "min_chars_simplified": 0,
+      "max_chars": 127,
+      "example": "PO Box 14",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 35"
+    },
+    {
+      "row": 36,
+      "name": "Address - Building number",
+      "description": "Buyer address building number",
+      "resolution_annex_mapping": "5.2 Address as per Article 53(5)(e) of the VAT Implementing Regulation",
+      "category": "Buyer address",
+      "group_id": "BG-8",
+      "term_id": "KSA-18",
+      "ubl_path": "cac:AccountingCustomerParty / cac:Party / cac:PostalAddress / cbc:BuildingNumber",
+      "cardinality": "0..1",
+      "data_type": "Text",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-63"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "O",
+        "simplified_debit_note": "O",
+        "simplified_credit_note": "O"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": null,
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 36"
+    },
+    {
+      "row": 37,
+      "name": "Address - Additional number",
+      "description": "Buyer address additional number",
+      "resolution_annex_mapping": "5.2 Address as per Article 53(5)(e) of the VAT Implementing Regulation",
+      "category": "Buyer address",
+      "group_id": "BG-8",
+      "term_id": "KSA-19",
+      "ubl_path": "cac:AccountingCustomerParty / cac:Party / cac:PostalAddress / cbc:PlotIdentification",
+      "cardinality": "0..1",
+      "data_type": "Text",
+      "en16931_rules": [],
+      "ksa_rules": [],
+      "ksa_status": {
+        "tax_invoice": "O",
+        "tax_debit_note": "O",
+        "tax_credit_note": "O",
+        "simplified_invoice": "O",
+        "simplified_debit_note": "O",
+        "simplified_credit_note": "O"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": null,
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 37"
+    },
+    {
+      "row": 38,
+      "name": "Address - City",
+      "description": "The common name of the city, town or village, where the Buyer's address is located.",
+      "resolution_annex_mapping": "5.2 Address as per Article 53(5)(e) of the VAT Implementing Regulation",
+      "category": "Buyer address",
+      "group_id": "BG-8",
+      "term_id": "BT-52",
+      "ubl_path": "cac:AccountingCustomerParty / cac:Party / cac:PostalAddress / cbc:CityName",
+      "cardinality": "0..1",
+      "data_type": "Text",
+      "en16931_rules": [
+        "BR-10"
+      ],
+      "ksa_rules": [
+        "BR-KSA-10",
+        "BR-KSA-63",
+        "BR-KSA-F-06"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "O",
+        "simplified_debit_note": "O",
+        "simplified_credit_note": "O"
+      },
+      "ksa_format": null,
+      "min_chars_standard": 1,
+      "min_chars_simplified": 0,
+      "max_chars": 127,
+      "example": "Riyadh",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 38"
+    },
+    {
+      "row": 39,
+      "name": "Address - Buyer postal code",
+      "description": "Buyer postal code",
+      "resolution_annex_mapping": "5.2 Address as per Article 53(5)(e) of the VAT Implementing Regulation",
+      "category": "Buyer address",
+      "group_id": "BG-8",
+      "term_id": "BT-53",
+      "ubl_path": "cac:AccountingCustomerParty / cac:Party / cac:PostalAddress / cbc:PostalZone",
+      "cardinality": "0..1",
+      "data_type": "Text",
+      "en16931_rules": [
+        "BR-10"
+      ],
+      "ksa_rules": [
+        "BR-KSA-63",
+        "BR-KSA-67"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "O",
+        "simplified_debit_note": "O",
+        "simplified_credit_note": "O"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": null,
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 39"
+    },
+    {
+      "row": 40,
+      "name": "Address - Province/State",
+      "description": "Buyer country subdivision",
+      "resolution_annex_mapping": "5.2 Address as per Article 53(5)(e) of the VAT Implementing Regulation",
+      "category": "Buyer address",
+      "group_id": "BG-8",
+      "term_id": "BT-54",
+      "ubl_path": "cac:AccountingCustomerParty / cac:Party / cac:PostalAddress / cbc:CountrySubentity",
+      "cardinality": "0..1",
+      "data_type": "Text",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-F-06"
+      ],
+      "ksa_status": {
+        "tax_invoice": "O",
+        "tax_debit_note": "O",
+        "tax_credit_note": "O",
+        "simplified_invoice": "O",
+        "simplified_debit_note": "O",
+        "simplified_credit_note": "O"
+      },
+      "ksa_format": null,
+      "min_chars_standard": 0,
+      "min_chars_simplified": 0,
+      "max_chars": 127,
+      "example": "Riyadh Region",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 40"
+    },
+    {
+      "row": 41,
+      "name": "Address - District",
+      "description": "The name of the subdivision of the Buyer city, town, or village in which its address is located, such as the name of its district or borough.",
+      "resolution_annex_mapping": "5.2 Address as per Article 53(5)(e) of the VAT Implementing Regulation",
+      "category": "Buyer address",
+      "group_id": "BG-8",
+      "term_id": "KSA-4",
+      "ubl_path": "cac:AccountingCustomerParty / cac:Party / cac:PostalAddress / cbc:CitySubdivisionName",
+      "cardinality": "0..1",
+      "data_type": "Text",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-63",
+        "BR-KSA-F-06"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "O",
+        "simplified_debit_note": "O",
+        "simplified_credit_note": "O"
+      },
+      "ksa_format": null,
+      "min_chars_standard": 1,
+      "min_chars_simplified": 0,
+      "max_chars": 127,
+      "example": "District B",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 41"
+    },
+    {
+      "row": 42,
+      "name": "Address - Country code",
+      "description": "Buyer country code",
+      "resolution_annex_mapping": "5.2 Address as per Article 53(5)(e) of the VAT Implementing Regulation",
+      "category": "Buyer address",
+      "group_id": "BG-8",
+      "term_id": "BT-55",
+      "ubl_path": "cac:AccountingCustomerParty / cac:Party / cac:PostalAddress / cac:Country / cbc:IdentificationCode",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Code",
+      "en16931_rules": [
+        "BR-CL-14",
+        "BR-10"
+      ],
+      "ksa_rules": [
+        "BR-KSA-10",
+        "BR-KSA-63"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "O",
+        "simplified_debit_note": "O",
+        "simplified_credit_note": "O"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "SA",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 42"
+    },
+    {
+      "row": 43,
+      "name": "VAT number (registered) or Group VAT number",
+      "description": "The Buyer's VAT identifier (also known as Buyer VAT identification number).",
+      "resolution_annex_mapping": "5.3 VAT registration number (if applicable) for the buye rand in case the buyer is part of a VAT group then the VAT group Registration number should be entered",
+      "category": "Buyer identification",
+      "group_id": "BG-7",
+      "term_id": "BT-48",
+      "ubl_path": "cac:AccountingCustomerParty / cac:Party / cac:PartyTaxScheme / cbc:CompanyID where cac:AccountingCustomerParty / cac:Party / cac:PartyTaxScheme / cac:TaxScheme = VAT",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Identifier",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-44",
+        "BR-KSA-46"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "O",
+        "simplified_debit_note": "O",
+        "simplified_credit_note": "O"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "3xxxxxxxxx00003",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 43"
+    },
+    {
+      "row": 44,
+      "name": "Buyer name",
+      "description": "The full name of the Buyer.",
+      "resolution_annex_mapping": "5.1 Name, as per Article 53 of the VAT Implementing Regulation",
+      "category": "Buyer identification",
+      "group_id": "BG-7",
+      "term_id": "BT-44",
+      "ubl_path": "cac:AccountingCustomerParty / cac:Party / cac:PartyLegalEntity / cbc:RegistrationName",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Text",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-25",
+        "BR-KSA-42",
+        "BR-KSA-71",
+        "BR-KSA-F-06"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": null,
+      "min_chars_standard": 1,
+      "min_chars_simplified": 0,
+      "max_chars": 1000,
+      "example": "BUYER SA",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 44"
+    },
+    {
+      "row": 45,
+      "name": "Supply date (gregorian calendar)",
+      "description": "The date when the supply is performed For credit and debit notes , it acts as the original supply date.",
+      "resolution_annex_mapping": "3.3 Supply Date",
+      "category": "Delivery dates",
+      "group_id": "BG-13",
+      "term_id": "KSA-5",
+      "ubl_path": "cac:Delivery / cbc:ActualDeliveryDate",
+      "cardinality": "0..1",
+      "data_type": "Date",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-15",
+        "BR-KSA-F-01",
+        "BR-KSA-72"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "2021-02-26",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 45"
+    },
+    {
+      "row": 46,
+      "name": "Supply end date",
+      "description": "Calendar field \"End Date\" for Continuous Supplies.",
+      "resolution_annex_mapping": "3.3 Supply Date",
+      "category": "Delivery dates",
+      "group_id": null,
+      "term_id": "KSA-24",
+      "ubl_path": "cac:Delivery / cbc:LatestDeliveryDate",
+      "cardinality": "0..1",
+      "data_type": "Date",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-F-01",
+        "BR-KSA-35",
+        "BR-KSA-36",
+        "BR-KSA-72"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "2021-02-26",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 46"
+    },
+    {
+      "row": 47,
+      "name": "Payment means type code",
+      "description": "The means, expressed as code, for how a payment is expected to be or has been settled. Entries from the UNTDID 4461 code list",
+      "resolution_annex_mapping": "9.1 Payment means, to specify if mode of payment is cash, credit/debit cards, bank transfer, credit, and/or others.",
+      "category": "Payment instructions - Payment mean",
+      "group_id": "BG-16",
+      "term_id": "BT-81",
+      "ubl_path": "cac:PaymentMeans / cbc:PaymentMeansCode",
+      "cardinality": "1..n",
+      "data_type": "Code",
+      "en16931_rules": [
+        "BR-49",
+        "BR-CL-16"
+      ],
+      "ksa_rules": [
+        "BR-KSA-16"
+      ],
+      "ksa_status": {
+        "tax_invoice": "O",
+        "tax_debit_note": "O",
+        "tax_credit_note": "O",
+        "simplified_invoice": "O",
+        "simplified_debit_note": "O",
+        "simplified_credit_note": "O"
+      },
+      "ksa_format": "subset of UNTDID 4461",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "30",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 47"
+    },
+    {
+      "row": 48,
+      "name": "Reasons for issuance of credit / debit note",
+      "description": "Reasons for issuance of credit / debit note as per Article 40 (paragraph 1) and Article 54 (3) of KSA VAT regulations, a Credit and Debit Note is issued for these 5 instances: - Cancellation or suspension of the supplies after its occurrence either wholly or partially (تم إلغاء أو وقف التوريد بعد حدوثه أو اعتباره كلياً أو جزئياً) - In case of essential change or amendment in the supply, which leads to the change of the VAT due (وجود تغيير أو تعديل جوهري في طبيعة التوريد بحيث يؤدي الى تغيير الضريبة المستحقة) - Amendment of the supply value which is pre-agreed upon between the supplier and consumer (تم الاتفاق على تعديل قيمة التوريد مسبقاً) - In case of goods or services refund. (عند ترجيع السلع أو الخدمات) - In case of change in Seller's or Buyer's information (عند التعديل على بيانات المورد أو المشتري)",
+      "resolution_annex_mapping": "13.2 Reason for issuance of credit / debit note as per the VAT Implementing Regulation",
+      "category": "Payment instructions - credit / debit note reason",
+      "group_id": null,
+      "term_id": "KSA-10",
+      "ubl_path": "cac:PaymentMeans / cbc:InstructionNote",
+      "cardinality": "0..*",
+      "data_type": "Text",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-17",
+        "BR-KSA-F-06"
+      ],
+      "ksa_status": {
+        "tax_invoice": "NA",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "NA",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": "string",
+      "min_chars_standard": 1,
+      "min_chars_simplified": 1,
+      "max_chars": 1000,
+      "example": "Cancellation or suspension of the supplies after its occurrence either wholly or partially",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 48"
+    },
+    {
+      "row": 49,
+      "name": "Payment terms",
+      "description": "The payment terms, if mode of payment is credit. Free text",
+      "resolution_annex_mapping": "9.2 Payment Terms, if mode of payment is by credit.",
+      "category": "Payment instructions - Credit transfer",
+      "group_id": "BG-17",
+      "term_id": "KSA-22",
+      "ubl_path": "cac:PaymentMeans / cac:PayeeFinancialAccount / cbc:PaymentNote",
+      "cardinality": "0..1",
+      "data_type": "Text",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-F-06"
+      ],
+      "ksa_status": {
+        "tax_invoice": "O",
+        "tax_debit_note": "O",
+        "tax_credit_note": "O",
+        "simplified_invoice": "O",
+        "simplified_debit_note": "O",
+        "simplified_credit_note": "O"
+      },
+      "ksa_format": null,
+      "min_chars_standard": 0,
+      "min_chars_simplified": 0,
+      "max_chars": 1000,
+      "example": "Payment by credit",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 49"
+    },
+    {
+      "row": 50,
+      "name": "Payment account identifier",
+      "description": "The account number, IBAN, to which the transfer should be made. In the case of factoring this account is owned by the factor.",
+      "resolution_annex_mapping": "9.3 Supplier’s Bank Account details, if mode of payment is by credit.",
+      "category": "Payment instructions - Credit transfer",
+      "group_id": "BG-17",
+      "term_id": "BT-84",
+      "ubl_path": "cac:PaymentMeans / cac:PayeeFinancialAccount / cbc:ID",
+      "cardinality": "0..1",
+      "data_type": "Text",
+      "en16931_rules": [
+        "BR-61"
+      ],
+      "ksa_rules": [
+        "BR-KSA-F-06"
+      ],
+      "ksa_status": {
+        "tax_invoice": "O",
+        "tax_debit_note": "O",
+        "tax_credit_note": "O",
+        "simplified_invoice": "O",
+        "simplified_debit_note": "O",
+        "simplified_credit_note": "O"
+      },
+      "ksa_format": null,
+      "min_chars_standard": 0,
+      "min_chars_simplified": 0,
+      "max_chars": 127,
+      "example": "SA000000000000001",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 50"
+    },
+    {
+      "row": 51,
+      "name": "Document level allowance indicator",
+      "description": "An indicator that this AllowanceCharge describes a discount. The value of this tag indicating discount (Allowance) must be \"false\".",
+      "resolution_annex_mapping": "NA",
+      "category": "Allowance (discount) at document level",
+      "group_id": "BG-20",
+      "term_id": "-",
+      "ubl_path": "cac:AllowanceCharge / cbc:ChargeIndicator",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "boolean",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-F-02"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "Fixed value \"false\"",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 51"
+    },
+    {
+      "row": 52,
+      "name": "Document level allowance percentage",
+      "description": "The percentage that may be used, in conjunction with the document level allowance base amount, to calculate the document level allowance amount.",
+      "resolution_annex_mapping": "8.1 Discount or rebate percentage, if discount is provided at invoice level",
+      "category": "Allowance (discount) at document level",
+      "group_id": "BG-20",
+      "term_id": "BT-94",
+      "ubl_path": "cac:AllowanceCharge / cbc:MultiplierFactorNumeric With cbc:ChargeIndicator=\"false\"",
+      "cardinality": "0..1",
+      "data_type": "Percentage",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-DEC-01",
+        "BR-KSA-EN16931-03",
+        "BR-KSA-EN16931-04",
+        "BR-KSA-EN16931-05"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": "Upto 2 decimal places, in Arabic numerals (The following numerals: 1234567890) Value between 0.00 and 100.00",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "20",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 52"
+    },
+    {
+      "row": 53,
+      "name": "Document level allowance amount",
+      "description": "The amount of an allowance, without VAT.",
+      "resolution_annex_mapping": "8.2 Discount or rebate amount, if discount is provided at invoice level as per Article 53 of the VAT Implementing Regulation",
+      "category": "Allowance (discount) at document level",
+      "group_id": "BG-20",
+      "term_id": "BT-92",
+      "ubl_path": "cac:AllowanceCharge / cbc:Amount With cbc:ChargeIndicator=\"false\"",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Amount",
+      "en16931_rules": [
+        "BR-31",
+        "BR-DEC-01"
+      ],
+      "ksa_rules": [
+        "BR-KSA-F-04",
+        "BR-KSA-EN16931-03"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": "Up to 2 decimal places, Arabic numerals (EX: 123456) Maximum 14 characters",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "24",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 53"
+    },
+    {
+      "row": 54,
+      "name": "Currency for document level allowance amount",
+      "description": "Currency for document level allowance amount",
+      "resolution_annex_mapping": "8.2 Discount or rebate amount, if discount is provided at invoice level as per Article 53 of the VAT Implementing Regulation",
+      "category": "Allowance (discount) at document level",
+      "group_id": "BG-20",
+      "term_id": "BT-5",
+      "ubl_path": "cac:AllowanceCharge / cbc:Amount @currencyID",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Code",
+      "en16931_rules": [
+        "BR-CL-03"
+      ],
+      "ksa_rules": [
+        "BR-KSA-CL-02"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "SAR",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 54"
+    },
+    {
+      "row": 55,
+      "name": "Document level allowance base amount",
+      "description": "The base amount that may be used, in conjunction with the document level allowance percentage, to calculate the document level allowance amount.",
+      "resolution_annex_mapping": "8.1 Discount or rebate percentage, if discount is provided at invoice level",
+      "category": "Allowance (discount) at document level",
+      "group_id": "BG-20",
+      "term_id": "BT-93",
+      "ubl_path": "cac:AllowanceCharge / cbc:BaseAmount With cbc:ChargeIndicator=\"false\"",
+      "cardinality": "0..1",
+      "data_type": "Amount",
+      "en16931_rules": [
+        "BR-DEC-02"
+      ],
+      "ksa_rules": [
+        "BR-KSA-F-04",
+        "BR-KSA-EN16931-03",
+        "BR-KSA-EN16931-04",
+        "BR-KSA-EN16931-05"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": "Up to 2 decimal places, Arabic numerals (EX: 123456) Maximum 14 characters",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "120",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 55"
+    },
+    {
+      "row": 56,
+      "name": "Currency for document level allowance base amount",
+      "description": "Currency for document level allowance base amount.",
+      "resolution_annex_mapping": "8.1 Discount or rebate percentage, if discount is provided at invoice level",
+      "category": "Allowance (discount) at document level",
+      "group_id": "BG-20",
+      "term_id": "BT-5",
+      "ubl_path": "cac:AllowanceCharge / cbc:BaseAmount @currencyID",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Code",
+      "en16931_rules": [
+        "BR-CL-03"
+      ],
+      "ksa_rules": [
+        "BR-KSA-CL-02"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "SAR",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 56"
+    },
+    {
+      "row": 57,
+      "name": "Document level allowance VAT category code",
+      "description": "A coded identification of what VAT category applies to the document level allowance.",
+      "resolution_annex_mapping": "8.1 Discount or rebate percentage, if discount is provided at invoice level OR 8.2 Discount or rebate amount, if discount is provided at invoice level as per Article 53 of the VAT Implementing Regulation",
+      "category": "Allowance (discount) at document level",
+      "group_id": "BG-20",
+      "term_id": "BT-95",
+      "ubl_path": "cac:AllowanceCharge / cac:TaxCategory / cbc:ID With cbc:ChargeIndicator=\"false\"",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Code",
+      "en16931_rules": [
+        "BR-32",
+        "BR-O-13",
+        "BR-CL-18"
+      ],
+      "ksa_rules": [
+        "BR-KSA-18"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": "Subset of UNCL5305 as specified in 11.2.4 of the XML implementation standards",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "S",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 57"
+    },
+    {
+      "row": 58,
+      "name": "Document level allowance VAT rate",
+      "description": "The VAT rate, represented as percentage that applies to the document level allowance.",
+      "resolution_annex_mapping": "8.1 Discount or rebate percentage, if discount is provided at invoice level OR 8.2 Discount or rebate amount, if discount is provided at invoice level as per Article 53 of the VAT Implementing Regulation",
+      "category": "Allowance (discount) at document level",
+      "group_id": "BG-20",
+      "term_id": "BT-96",
+      "ubl_path": "cac:AllowanceCharge / cac:TaxCategory / cbc:Percent With cbc:ChargeIndicator=\"false\"",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Percentage",
+      "en16931_rules": [
+        "BR-S-06",
+        "BR-Z-06",
+        "BR-E-06"
+      ],
+      "ksa_rules": [
+        "BR-KSA-12",
+        "BR-KSA-DEC-02"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": "Upto 2 decimal places, in Arabic numerals (EX: 123456) Value between 0.00 and 100.00",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "20",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 58"
+    },
+    {
+      "row": 59,
+      "name": "Reason for the document level allowance",
+      "description": "Each document-level allowance must have the reason for the document-level allowance",
+      "resolution_annex_mapping": "NA",
+      "category": "Allowance (discount) at document level",
+      "group_id": "BG-20",
+      "term_id": "BT-97",
+      "ubl_path": "cac:AllowanceCharge/cbc:AllowanceChargeReason With cbc:ChargeIndicator=\"false\"",
+      "cardinality": "0..1",
+      "data_type": "Text",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-F-06"
+      ],
+      "ksa_status": {
+        "tax_invoice": "O",
+        "tax_debit_note": "O",
+        "tax_credit_note": "O",
+        "simplified_invoice": "O",
+        "simplified_debit_note": "O",
+        "simplified_credit_note": "O"
+      },
+      "ksa_format": null,
+      "min_chars_standard": 0,
+      "min_chars_simplified": 0,
+      "max_chars": 1000,
+      "example": "Discount",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 59"
+    },
+    {
+      "row": 60,
+      "name": "Code for the reason for document level allowance",
+      "description": "A reason code corresponding to the reason for the document-level allowance.",
+      "resolution_annex_mapping": "NA",
+      "category": "Allowance (discount) at document level",
+      "group_id": "BG-20",
+      "term_id": "BT-98",
+      "ubl_path": "cac:AllowanceCharge/cbc:AllowanceChargeReasonCode With cbc:ChargeIndicator=\"false\"",
+      "cardinality": "0..1",
+      "data_type": "Code",
+      "en16931_rules": [],
+      "ksa_rules": [],
+      "ksa_status": {
+        "tax_invoice": "O",
+        "tax_debit_note": "O",
+        "tax_credit_note": "O",
+        "simplified_invoice": "O",
+        "simplified_debit_note": "O",
+        "simplified_credit_note": "O"
+      },
+      "ksa_format": "Use UNTDID 5189 code list entries. The code which describes reason for the document-level discount, and the reason for the document-level discount must apply to the same document-level discount reason.",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "95",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 60"
+    },
+    {
+      "row": 61,
+      "name": "Tax scheme ID",
+      "description": "Mandatory element. Use “VAT”",
+      "resolution_annex_mapping": "NA",
+      "category": "Allowance (discount) at document level",
+      "group_id": "BG-20",
+      "term_id": "KSA-21",
+      "ubl_path": "cac:AllowanceCharge / cac:TaxCategory / cac:TaxScheme / cbc:ID",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "string",
+      "en16931_rules": [],
+      "ksa_rules": [],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "VAT",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 61"
+    },
+    {
+      "row": 62,
+      "name": "Document level charge indicator",
+      "description": "An indicator that this AllowanceCharge describes a Charge. The value of this tag indicating Charge must be \"true\".",
+      "resolution_annex_mapping": "NA",
+      "category": "Charge at document level",
+      "group_id": "BG-21",
+      "term_id": "-",
+      "ubl_path": "cac:AllowanceCharge / cbc:ChargeIndicator",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "boolean",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-F-02"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "Fixed value \"true\"",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 62"
+    },
+    {
+      "row": 63,
+      "name": "Document level charge percentage",
+      "description": "The percentage that may be used, in conjunction with the document level charge base amount to calculate the document level charge amount .",
+      "resolution_annex_mapping": "NA",
+      "category": "Charge at document level",
+      "group_id": "BG-21",
+      "term_id": "BT-101",
+      "ubl_path": "cac:AllowanceCharge / cbc:MultiplierFactorNumeric With cbc:ChargeIndicator=\"true\"",
+      "cardinality": "0..1",
+      "data_type": "Percentage",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-EN16931-03",
+        "BR-KSA-EN16931-04",
+        "BR-KSA-EN16931-05"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": "Up to 2 decimal places, in Arabic numerals (The following numerals: 1234567890)",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "2",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 63"
+    },
+    {
+      "row": 64,
+      "name": "Document level charge amount",
+      "description": "The amount of a charge, without VAT.",
+      "resolution_annex_mapping": "8.6 Charge amount, without VAT if charge is applied at document level",
+      "category": "Charge at document level",
+      "group_id": "BG-21",
+      "term_id": "BT-99",
+      "ubl_path": "cac:AllowanceCharge / cbc:Amount With cbc:ChargeIndicator=\"true\"",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Amount",
+      "en16931_rules": [
+        "BR-36",
+        "BR-DEC-05"
+      ],
+      "ksa_rules": [
+        "BR-KSA-F-04",
+        "BR-KSA-EN16931-03"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": "Up to 2 decimal places, Arabic numerals (EX: 123456) Maximum 14 characters",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "20",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 64"
+    },
+    {
+      "row": 65,
+      "name": "Currency for document level charge amount",
+      "description": "Currency for document level charge amount",
+      "resolution_annex_mapping": "8.6 Charge amount, without VAT if charge is applied at document level",
+      "category": "Charge at document level",
+      "group_id": "BG-21",
+      "term_id": "BT-5",
+      "ubl_path": "cac:AllowanceCharge / cbc:Amount @currencyID",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Code",
+      "en16931_rules": [
+        "BR-CL-03"
+      ],
+      "ksa_rules": [
+        "BR-KSA-CL-02"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "SAR",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 65"
+    },
+    {
+      "row": 66,
+      "name": "Document level charge base amount",
+      "description": "The base amount that may be used, in conjunction with the document level charge percentage to calculate the document level charge amount.",
+      "resolution_annex_mapping": "NA",
+      "category": "Charge at document level",
+      "group_id": "BG-21",
+      "term_id": "BT-100",
+      "ubl_path": "cac:AllowanceCharge / cbc:BaseAmount With cbc:ChargeIndicator=\"true\"",
+      "cardinality": "0..1",
+      "data_type": "Amount",
+      "en16931_rules": [
+        "BR-DEC-06"
+      ],
+      "ksa_rules": [
+        "BR-KSA-F-04",
+        "BR-KSA-EN16931-03",
+        "BR-KSA-EN16931-04",
+        "BR-KSA-EN16931-05"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": "Up to 2 decimal places, Arabic numerals (EX: 123456) Maximum 14 characters",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "1000",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 66"
+    },
+    {
+      "row": 67,
+      "name": "Currency for document level charge base amount",
+      "description": "The currency of the document level charge base amount.",
+      "resolution_annex_mapping": "NA",
+      "category": "Charge at document level",
+      "group_id": "BG-21",
+      "term_id": "BT-5",
+      "ubl_path": "cac:AllowanceCharge / cbc:BaseAmount @currencyID",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Code",
+      "en16931_rules": [
+        "BR-CL-03"
+      ],
+      "ksa_rules": [
+        "BR-KSA-CL-02"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "SAR",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 67"
+    },
+    {
+      "row": 68,
+      "name": "Document level Charge VAT category code",
+      "description": "A coded identification of what VAT category applies to the document level charge.",
+      "resolution_annex_mapping": "NA",
+      "category": "Charge at document level",
+      "group_id": "BG-21",
+      "term_id": "BT-102",
+      "ubl_path": "cac:AllowanceCharge / cac:TaxCategory / cbc:ID With cbc:ChargeIndicator=\"true\"",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Code",
+      "en16931_rules": [
+        "BR-37",
+        "BR-CL-18"
+      ],
+      "ksa_rules": [
+        "BR-KSA-18"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": "Subset of UNCL5305 as specified in 11.2.4 of the XML implementation standards",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "S",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 68"
+    },
+    {
+      "row": 69,
+      "name": "Document level Charge VAT rate",
+      "description": "The VAT rate, represented as percentage that applies to the document level charge.",
+      "resolution_annex_mapping": "NA",
+      "category": "Charge at document level",
+      "group_id": "BG-21",
+      "term_id": "BT-103",
+      "ubl_path": "cac:AllowanceCharge / cac:TaxCategory / cbc:Percent With cbc:ChargeIndicator=\"true\"",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Percentage",
+      "en16931_rules": [
+        "BR-S-07",
+        "BR-Z-07",
+        "BR-E-07"
+      ],
+      "ksa_rules": [
+        "BR-KSA-13",
+        "BR-KSA-DEC-02"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": "Upto 2 decimal places, in Arabic numerals (EX: 123456) Value between 0.00 and 100.00",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "15",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 69"
+    },
+    {
+      "row": 70,
+      "name": "Reason for the document level charge",
+      "description": "The reason of the document level charge",
+      "resolution_annex_mapping": "NA",
+      "category": "Charge at document level",
+      "group_id": "BG-21",
+      "term_id": "BT-104",
+      "ubl_path": "cac:AllowanceCharge / cbc:AllowanceChargeReason With cbc:ChargeIndicator=\"true\"",
+      "cardinality": "0..1",
+      "data_type": "Text",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-21",
+        "BR-KSA-F-06"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": null,
+      "min_chars_standard": 0,
+      "min_chars_simplified": 0,
+      "max_chars": 1000,
+      "example": "Cleaning",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 70"
+    },
+    {
+      "row": 71,
+      "name": "Code for the reason for document level charge",
+      "description": "A reason code corresponding to the reason for the document-level charge.",
+      "resolution_annex_mapping": "NA",
+      "category": "Charge at document level",
+      "group_id": "BG-21",
+      "term_id": "BT-105",
+      "ubl_path": "cac:AllowanceCharge / cbc:AllowanceChargeReasonCode With cbc:ChargeIndicator=\"true\"",
+      "cardinality": "0..1",
+      "data_type": "Code",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-19",
+        "BR-KSA-CL-06"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": "Use the list of codes UNTDID 7161. The code for reason for an itemlevel Charge and the reason for item-level Charge must refer to the same reason for the Charge.",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "CG",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 71"
+    },
+    {
+      "row": 72,
+      "name": "Tax scheme ID",
+      "description": "Mandatory element. Use “VAT”",
+      "resolution_annex_mapping": "NA",
+      "category": "Charge at document level",
+      "group_id": "BG-21",
+      "term_id": "KSA-21",
+      "ubl_path": "cac:AllowanceCharge / cac:TaxCategory / cac:TaxScheme / cbc:ID",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "string",
+      "en16931_rules": [],
+      "ksa_rules": [],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "VAT",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 72"
+    },
+    {
+      "row": 73,
+      "name": "Sum of Invoice line net amount",
+      "description": "Sum of all Invoice line net amounts in the Invoice without VAT",
+      "resolution_annex_mapping": "NA",
+      "category": "Invoice total amounts - Sum of Invoice line net amount",
+      "group_id": "BG-22",
+      "term_id": "BT-106",
+      "ubl_path": "cac:LegalMonetaryTotal / cbc:LineExtensionAmount",
+      "cardinality": "1..1",
+      "data_type": "Amount",
+      "en16931_rules": [
+        "BR-CO-10",
+        "BR-DEC-09"
+      ],
+      "ksa_rules": [
+        "BR-KSA-F-04"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": "In Arabic numerals (The following numerals: 1234567890)",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "4200.00",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 73"
+    },
+    {
+      "row": 74,
+      "name": "Currency for sum of invoice line net amount",
+      "description": "Currency for invoicetotal amount",
+      "resolution_annex_mapping": "NA",
+      "category": "Invoice total amounts - Sum of Invoice line net amount",
+      "group_id": "BG-22",
+      "term_id": "BT-5",
+      "ubl_path": "cac:LegalMonetaryTotal / cbc:LineExtensionAmount @currencyID",
+      "cardinality": "1..1",
+      "data_type": "Code",
+      "en16931_rules": [
+        "BR-CL-03"
+      ],
+      "ksa_rules": [
+        "BR-KSA-CL-02"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "SAR",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 74"
+    },
+    {
+      "row": 75,
+      "name": "Sum of allowances on document level",
+      "description": "Sum of all allowances on document level in the Invoice. Allowances on line level are included in the Invoice line net amount which is summed up into the Sum of Invoice line net amount.",
+      "resolution_annex_mapping": "NA",
+      "category": "Sum of allowances (discounts) at document level",
+      "group_id": "BG-22",
+      "term_id": "BT-107",
+      "ubl_path": "cac:LegalMonetaryTotal / cbc:AllowanceTotalAmount",
+      "cardinality": "0..1",
+      "data_type": "Amount",
+      "en16931_rules": [
+        "BR-CO-11",
+        "BR-DEC-10"
+      ],
+      "ksa_rules": [
+        "BR-KSA-F-04"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": "In Arabic numerals (The following numerals: 1234567890)",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "300",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 75"
+    },
+    {
+      "row": 76,
+      "name": "Currency for sum of allowances on document level",
+      "description": "Currency for invoice total amount without VAT",
+      "resolution_annex_mapping": "NA",
+      "category": "Sum of allowances (discounts) at document level",
+      "group_id": "BG-22",
+      "term_id": "BT-5",
+      "ubl_path": "cac:LegalMonetaryTotal / cbc:AllowanceTotalAmount @currencyID",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Code",
+      "en16931_rules": [
+        "BR-CL-03"
+      ],
+      "ksa_rules": [
+        "BR-KSA-CL-02"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "SAR",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 76"
+    },
+    {
+      "row": 77,
+      "name": "Sum of charges on document level",
+      "description": "Sum of all charges on document level in the Invoice. Charges on line level are included in the Invoice line net amount which is summed up into the Sum of Invoice line net amount.",
+      "resolution_annex_mapping": "NA",
+      "category": "Sum of charges at document level",
+      "group_id": "BG-22",
+      "term_id": "BT-108",
+      "ubl_path": "cac:LegalMonetaryTotal / cbc:ChargeTotalAmount",
+      "cardinality": "0..1",
+      "data_type": "Amount",
+      "en16931_rules": [
+        "BR-CO-12",
+        "BR-DEC-11"
+      ],
+      "ksa_rules": [
+        "BR-KSA-F-04"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": "In Arabic numerals (The following numerals: 1234567890)",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "300",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 77"
+    },
+    {
+      "row": 78,
+      "name": "Currency for sum of charges on document level",
+      "description": "Currency for invoice total amount without VAT",
+      "resolution_annex_mapping": "NA",
+      "category": "Sum of charges at document level",
+      "group_id": "BG-22",
+      "term_id": "BT-5",
+      "ubl_path": "cac:LegalMonetaryTotal / cbc:ChargeTotalAmount @currencyID",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Code",
+      "en16931_rules": [
+        "BR-CL-03"
+      ],
+      "ksa_rules": [
+        "BR-KSA-CL-02"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "SAR",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 78"
+    },
+    {
+      "row": 79,
+      "name": "Invoice total amount without VAT",
+      "description": "The total amount of the Invoice without VAT.",
+      "resolution_annex_mapping": "8.3 Invoice Taxable Amount per rate or exemption as per Article 53 of the VAT Implementing Regulation",
+      "category": "Invoice total amounts - Total amount without VAT",
+      "group_id": "BG-22",
+      "term_id": "BT-109",
+      "ubl_path": "cac:LegalMonetaryTotal / cbc:TaxExclusiveAmount",
+      "cardinality": "1..1",
+      "data_type": "Amount",
+      "en16931_rules": [
+        "BR-13",
+        "BR-CO-13",
+        "BR-DEC-12"
+      ],
+      "ksa_rules": [
+        "BR-KSA-F-04"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": "In Arabic numerals (The following numerals: 1234567890)",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "4000.00",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 79"
+    },
+    {
+      "row": 80,
+      "name": "Currency for invoice total amount without VAT",
+      "description": "Currency for invoice total amount without VAT",
+      "resolution_annex_mapping": "8.3 Invoice Taxable Amount per rate or exemption as per Article 53 of the VAT Implementing Regulation",
+      "category": "Invoice total amounts - Total amount without VAT",
+      "group_id": "BG-22",
+      "term_id": "BT-5",
+      "ubl_path": "cac:LegalMonetaryTotal / cbc:TaxExclusiveAmount @currencyID",
+      "cardinality": "1..1",
+      "data_type": "Code",
+      "en16931_rules": [
+        "BR-CL-03"
+      ],
+      "ksa_rules": [
+        "BR-KSA-CL-02"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "SAR",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 80"
+    },
+    {
+      "row": 81,
+      "name": "Invoice total VAT amount",
+      "description": "The total VAT amount for the Invoice. The Invoice total VAT amount is the sum of all VAT category tax amounts.",
+      "resolution_annex_mapping": "8.4 VAT Total as per Article 53(5)(j) of the VAT Implementing Regulation OR 8.4 VAT Total as per Article 53(8)(e) of the VAT Implementing Regulation",
+      "category": "Invoice total amounts - Total VAT amount",
+      "group_id": "BG-22",
+      "term_id": "BT-110",
+      "ubl_path": "cac:TaxTotal / cbc:TaxAmount",
+      "cardinality": "1..1",
+      "data_type": "Amount",
+      "en16931_rules": [
+        "BR-CO-14",
+        "BR-DEC-13"
+      ],
+      "ksa_rules": [
+        "BR-KSA-EN16931-08",
+        "BR-KSA-EN16931-09",
+        "BR-KSA-F-04"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": "In Arabic numerals (The following numerals: 1234567890)",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "800.00",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 81"
+    },
+    {
+      "row": 82,
+      "name": "Currency for total VAT amount",
+      "description": "Currency for total VAT amount",
+      "resolution_annex_mapping": "8.4 VAT Total as per Article 53(5)(j) of the VAT Implementing Regulation OR 8.4 VAT Total as per Article 53(8)(e) of the VAT Implementing Regulation",
+      "category": "Invoice total amounts - Total VAT amount",
+      "group_id": "BG-22",
+      "term_id": "BT-5",
+      "ubl_path": "cac:TaxTotal / cbc:TaxAmount @currencyID",
+      "cardinality": "1..1",
+      "data_type": "Code",
+      "en16931_rules": [
+        "BR-CL-03"
+      ],
+      "ksa_rules": [
+        "BR-KSA-CL-02"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "SAR",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 82"
+    },
+    {
+      "row": 83,
+      "name": "Invoice total VAT amount in accounting currency",
+      "description": "The VAT total amount expressed in the accounting currency accepted or required in the country of the Seller. To be used when the VAT accounting currency (BT-6) differs from the Invoice currency code (BT-5). The VAT amount in accounting currency is not used in the calculation of the Invoice totals.",
+      "resolution_annex_mapping": "8.4 VAT Total as per Article 53(5)(j) of the VAT Implementing Regulation OR 8.4 VAT Total as per Article 53(8)(e) of the VAT Implementing Regulation",
+      "category": "Invoice total amounts - Total VAT amount in accounting currency",
+      "group_id": "BG-22",
+      "term_id": "BT-111",
+      "ubl_path": "cac:TaxTotal / cbc:TaxAmount",
+      "cardinality": "1..1",
+      "data_type": "Amount",
+      "en16931_rules": [
+        "BR-53",
+        "BR-DEC-15"
+      ],
+      "ksa_rules": [
+        "BR-KSA-EN16931-08",
+        "BR-KSA-EN16931-09",
+        "BR-KSA-F-04"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "800.00",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 83"
+    },
+    {
+      "row": 84,
+      "name": "Currency for invoice total VAT amount in accounting currency",
+      "description": "Currency for invoice total VAT amount in accounting currency",
+      "resolution_annex_mapping": "8.4 VAT Total as per Article 53(5)(j) of the VAT Implementing Regulation OR 8.4 VAT Total as per Article 53(8)(e) of the VAT Implementing Regulation",
+      "category": "Invoice total amounts - Total VAT amount in accounting currency",
+      "group_id": "BG-22",
+      "term_id": "BT-6",
+      "ubl_path": "cac:TaxTotal / cbc:TaxAmount @currencyID",
+      "cardinality": "1..1",
+      "data_type": "Code",
+      "en16931_rules": [
+        "BR-CL-03"
+      ],
+      "ksa_rules": [
+        "BR-KSA-CL-02"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": "In Arabic numerals (The following numerals: 1234567890)",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "SAR",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 84"
+    },
+    {
+      "row": 85,
+      "name": "Invoice total amount with VAT",
+      "description": "The total amount of the Invoice with VAT. The Invoice total amount with VAT is the Invoice total amount without VAT plus the Invoice total VAT amount.",
+      "resolution_annex_mapping": "8.5 Invoice Gross Total (inclusive of VAT) OR 8.5 Invoice Gross Total (inclusive of VAT) as per Article 53(8)(d) of the VAT Implementing Regulation If VAT total is not entered, Gross Total to be entered Statement - \"Amount includes VAT\"",
+      "category": "Invoice total amounts - Total amount with VAT",
+      "group_id": "BG-22",
+      "term_id": "BT-112",
+      "ubl_path": "cac:LegalMonetaryTotal / cbc:TaxInclusiveAmount",
+      "cardinality": "1..1",
+      "data_type": "Amount",
+      "en16931_rules": [
+        "BR-14",
+        "BR-CO-15",
+        "BR-DEC-14"
+      ],
+      "ksa_rules": [
+        "BR-KSA-F-04"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": "In Arabic numerals (The following numerals: 1234567890)",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "4800.00",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 85"
+    },
+    {
+      "row": 86,
+      "name": "Currency for invoice total amount with VAT",
+      "description": "Currency for invoice total amount with VAT",
+      "resolution_annex_mapping": "8.5 Invoice Gross Total (inclusive of VAT) OR 8.5 Invoice Gross Total (inclusive of VAT) as per Article 53(8)(d) of the VAT Implementing Regulation If VAT total is not entered, Gross Total to be entered Statement - \"Amount includes VAT\"",
+      "category": "Invoice total amounts - Total amount with VAT",
+      "group_id": "BG-22",
+      "term_id": "BT-5",
+      "ubl_path": "cac:LegalMonetaryTotal / cbc:TaxInclusiveAmount @currencyID",
+      "cardinality": "1..1",
+      "data_type": "Code",
+      "en16931_rules": [
+        "BR-CL-03"
+      ],
+      "ksa_rules": [
+        "BR-KSA-CL-02"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "SAR",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 86"
+    },
+    {
+      "row": 87,
+      "name": "Pre-Paid amount",
+      "description": "The sum of amounts which have been paid in advance including VAT. This amount is subtracted from the invoice total amount with VAT to calculate the amount due for payment.",
+      "resolution_annex_mapping": "8.7 Advanced payment adjustment amount (inclusive of VAT)",
+      "category": "Invoice total amounts - Pre-Paid amount",
+      "group_id": "BG-22",
+      "term_id": "BT-113",
+      "ubl_path": "cac:LegalMonetaryTotal / cbc:PrepaidAmount",
+      "cardinality": "0..1",
+      "data_type": "Amount",
+      "en16931_rules": [
+        "BR-DEC-16"
+      ],
+      "ksa_rules": [
+        "BR-KSA-73"
+      ],
+      "ksa_status": {
+        "tax_invoice": "O",
+        "tax_debit_note": "O",
+        "tax_credit_note": "O",
+        "simplified_invoice": "O",
+        "simplified_debit_note": "O",
+        "simplified_credit_note": "O"
+      },
+      "ksa_format": "In Arabic numerals (The following numerals: 1234567890)",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "100",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 87"
+    },
+    {
+      "row": 88,
+      "name": "Currency for pre-paid amount",
+      "description": "Currency for pre-paid amount",
+      "resolution_annex_mapping": "8.7 Advanced payment adjustment amount (inclusive of VAT)",
+      "category": "Invoice total amounts - Pre-Paid amount",
+      "group_id": "BG-22",
+      "term_id": "BT-5",
+      "ubl_path": "cac:LegalMonetaryTotal / cbc:PrepaidAmount @currencyID",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Code",
+      "en16931_rules": [
+        "BR-CL-03"
+      ],
+      "ksa_rules": [
+        "BR-KSA-CL-02"
+      ],
+      "ksa_status": {
+        "tax_invoice": "O",
+        "tax_debit_note": "O",
+        "tax_credit_note": "O",
+        "simplified_invoice": "O",
+        "simplified_debit_note": "O",
+        "simplified_credit_note": "O"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "SAR",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 88"
+    },
+    {
+      "row": 89,
+      "name": "Rounding amount",
+      "description": "Amount which must be added to total in order to round off the payment amount.",
+      "resolution_annex_mapping": "8.8 Rounding Amount",
+      "category": "Invoice total amounts - Rounding Amount",
+      "group_id": "BG-22",
+      "term_id": "BT-114",
+      "ubl_path": "cac:LegalMonetaryTotal/cbc:PayableRoundingAmount",
+      "cardinality": "0..1",
+      "data_type": "Amount",
+      "en16931_rules": [
+        "BR-DEC-17"
+      ],
+      "ksa_rules": [],
+      "ksa_status": {
+        "tax_invoice": "O",
+        "tax_debit_note": "O",
+        "tax_credit_note": "O",
+        "simplified_invoice": "O",
+        "simplified_debit_note": "O",
+        "simplified_credit_note": "O"
+      },
+      "ksa_format": "In Arabic numerals (The following numerals: 1234567890)",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "0.04",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 89"
+    },
+    {
+      "row": 90,
+      "name": "Currency for Rounding amount",
+      "description": "Currency for Rounding amount",
+      "resolution_annex_mapping": "8.8 Rounding Amount",
+      "category": "Invoice total amounts - Rounding Amount",
+      "group_id": "BG-22",
+      "term_id": "BT-5",
+      "ubl_path": "cac:LegalMonetaryTotal/cbc:PayableRoundingAmount @currencyID",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Code",
+      "en16931_rules": [
+        "BR-CL-03"
+      ],
+      "ksa_rules": [
+        "BR-KSA-CL-02"
+      ],
+      "ksa_status": {
+        "tax_invoice": "O",
+        "tax_debit_note": "O",
+        "tax_credit_note": "O",
+        "simplified_invoice": "O",
+        "simplified_debit_note": "O",
+        "simplified_credit_note": "O"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "SAR",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 90"
+    },
+    {
+      "row": 91,
+      "name": "Amount due for payment",
+      "description": "The outstanding amount that is requested to be paid. This amount is the Invoice total amount with VAT minus the pre-paid amount that has been paid in advance plus Rounding Amount. The amount is zero in case of a fully paid Invoice.",
+      "resolution_annex_mapping": "8.9 Amount due for payment",
+      "category": "Invoice total amounts - Payable amount",
+      "group_id": "BG-22",
+      "term_id": "BT-115",
+      "ubl_path": "cac:LegalMonetaryTotal / cbc:PayableAmount",
+      "cardinality": "1..1",
+      "data_type": "Amount",
+      "en16931_rules": [
+        "BR-15",
+        "BR-CO-16",
+        "BR-DEC-18"
+      ],
+      "ksa_rules": [],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": "In Arabic numerals (The following numerals: 1234567890)",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "4701.52",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 91"
+    },
+    {
+      "row": 92,
+      "name": "Currency for amount due for payment",
+      "description": "Currency for amount due for payment",
+      "resolution_annex_mapping": "NA",
+      "category": "Invoice total amounts - Payable amount",
+      "group_id": "BG-22",
+      "term_id": "BT-5",
+      "ubl_path": "cac:LegalMonetaryTotal / cbc:PayableAmount @currencyID",
+      "cardinality": "1..1",
+      "data_type": "Code",
+      "en16931_rules": [
+        "BR-CL-03"
+      ],
+      "ksa_rules": [
+        "BR-KSA-CL-02"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "SAR",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 92"
+    },
+    {
+      "row": 93,
+      "name": "VAT category taxable amount",
+      "description": "Sum of all taxable amounts subject to a specific VAT category code and VAT category rate (if the VAT category rate is applicable). The sum of Invoice line net amount minus allowances on document level which are subject to a specific VAT category code and VAT category rate (if the VAT category rate is applicable).",
+      "resolution_annex_mapping": "NA",
+      "category": "VAT breakdown",
+      "group_id": "BG-23",
+      "term_id": "BT-116",
+      "ubl_path": "cac:TaxTotal / cac:TaxSubtotal / cbc:TaxableAmount",
+      "cardinality": "1..1",
+      "data_type": "Amount",
+      "en16931_rules": [
+        "BR-45",
+        "BR-DEC-19",
+        "BR-S-08",
+        "BR-E-08",
+        "BR-Z-08",
+        "BR-O-08",
+        "BR-CO-18"
+      ],
+      "ksa_rules": [
+        "BR-KSA-F-04"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": "In Arabic numerals (The following numerals: 1234567890)",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "200",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 93"
+    },
+    {
+      "row": 94,
+      "name": "Currency for VAT category taxable amount",
+      "description": "Currency for VAT category taxable amount",
+      "resolution_annex_mapping": "NA",
+      "category": "VAT breakdown",
+      "group_id": "BG-23",
+      "term_id": "BT-5",
+      "ubl_path": "cac:TaxTotal / cac:TaxSubtotal / cbc:TaxableAmount /@currencyID",
+      "cardinality": "1..1",
+      "data_type": "Code",
+      "en16931_rules": [
+        "BR-CL-03"
+      ],
+      "ksa_rules": [
+        "BR-KSA-CL-02"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "SAR",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 94"
+    },
+    {
+      "row": 95,
+      "name": "VAT category tax amount",
+      "description": "Calculated by multiplying the VAT category taxable amount with the VAT category rate for the relevant VAT category.",
+      "resolution_annex_mapping": "NA",
+      "category": "VAT breakdown",
+      "group_id": "BG-23",
+      "term_id": "BT-117",
+      "ubl_path": "cac:TaxTotal / cac:TaxSubtotal / cbc:TaxAmount",
+      "cardinality": "1..1",
+      "data_type": "Amount",
+      "en16931_rules": [
+        "BR-46",
+        "BR-CO-17",
+        "BR-S-09",
+        "BR-Z-09",
+        "BR-E-09",
+        "BR-O-09",
+        "BR-DEC-20",
+        "BR-CO-18"
+      ],
+      "ksa_rules": [
+        "BR-KSA-F-04"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": "In Arabic numerals (The following numerals: 1234567890)",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "40",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 95"
+    },
+    {
+      "row": 96,
+      "name": "Currency for category tax amount",
+      "description": "Currency for category tax amount",
+      "resolution_annex_mapping": "NA",
+      "category": "VAT breakdown",
+      "group_id": "BG-23",
+      "term_id": "BT-5",
+      "ubl_path": "cac:TaxTotal / cac:TaxSubtotal / cbc:TaxAmount /@currencyID",
+      "cardinality": "1..1",
+      "data_type": "Code",
+      "en16931_rules": [
+        "BR-CL-03",
+        "BR-CO-18"
+      ],
+      "ksa_rules": [
+        "BR-KSA-CL-02"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "SAR",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 96"
+    },
+    {
+      "row": 97,
+      "name": "VAT category code",
+      "description": "Coded identification of a VAT category.",
+      "resolution_annex_mapping": "NA",
+      "category": "VAT breakdown",
+      "group_id": "BG-23",
+      "term_id": "BT-118",
+      "ubl_path": "cac:TaxTotal / cac:TaxSubtotal / cac:TaxCategory / cbc:ID",
+      "cardinality": "1..1",
+      "data_type": "Code",
+      "en16931_rules": [
+        "BR-47",
+        "BR-Z-01",
+        "BR-E-01",
+        "BR-O-01",
+        "BR-CO-18",
+        "BR-CL-18"
+      ],
+      "ksa_rules": [
+        "BR-KSA-18"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": "Subset of UNCL5305 as specified in 11.2.4 of the XML implementation standards",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "S",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 97"
+    },
+    {
+      "row": 98,
+      "name": "VAT category rate",
+      "description": "The VAT rate, represented as percentage that applies for the relevant VAT category.",
+      "resolution_annex_mapping": "NA",
+      "category": "VAT breakdown",
+      "group_id": "BG-23",
+      "term_id": "BT-119",
+      "ubl_path": "cac:TaxTotal / cac:TaxSubtotal / cac:TaxCategory / cbc:Percent",
+      "cardinality": "1..1",
+      "data_type": "Percentage",
+      "en16931_rules": [
+        "BR-48",
+        "BR-CO-18"
+      ],
+      "ksa_rules": [
+        "BR-KSA-DEC-02"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": "Upto 2 decimal places, in Arabic numerals (EX: 123456) Value between 0.00 and 100.00",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "20.00",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 98"
+    },
+    {
+      "row": 99,
+      "name": "VAT exemption reason code",
+      "description": "A coded statement of the reason for why the amount is exempted from VAT.",
+      "resolution_annex_mapping": "NA",
+      "category": "VAT breakdown",
+      "group_id": "BG-23",
+      "term_id": "BT-121",
+      "ubl_path": "cac:TaxTotal / cac:TaxSubtotal / cac:TaxCategory / cbc:TaxExemptionReasonCode",
+      "cardinality": "0..1",
+      "data_type": "Code",
+      "en16931_rules": [
+        "BR-S-10"
+      ],
+      "ksa_rules": [
+        "BR-KSA-23",
+        "BR-KSA-24",
+        "BR-KSA-69",
+        "BR-KSA-CL-04"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": null,
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 99"
+    },
+    {
+      "row": 100,
+      "name": "VAT exemption reason text",
+      "description": "A textual statement of the reason why the amount is exempted from VAT or why no VAT is being charged",
+      "resolution_annex_mapping": "11.1 Where Tax is not charged at the standard rate, this field should have a narration “Tax treatment applied to the supply” as per Article 53 of the VAT Implementing Regulation",
+      "category": "VAT breakdown",
+      "group_id": "BG-23",
+      "term_id": "BT-120",
+      "ubl_path": "cac:TaxTotal / cac:TaxSubtotal /cac:TaxCategory / cbc:TaxExemptionReason",
+      "cardinality": "0..1",
+      "data_type": "Text",
+      "en16931_rules": [
+        "BR-S-10"
+      ],
+      "ksa_rules": [
+        "BR-KSA-83",
+        "BR-KSA-F-06"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": null,
+      "min_chars_standard": 1,
+      "min_chars_simplified": 1,
+      "max_chars": 1000,
+      "example": "Exemption reason",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 100"
+    },
+    {
+      "row": 101,
+      "name": "Tax scheme ID",
+      "description": "Mandatory element. Use “VAT”",
+      "resolution_annex_mapping": "NA",
+      "category": "VAT breakdown",
+      "group_id": "BG-23",
+      "term_id": "KSA-21",
+      "ubl_path": "cac:TaxTotal / cac:TaxSubtotal / cac:TaxCategory / cac:TaxScheme / cbc:ID",
+      "cardinality": "1..1",
+      "data_type": "string",
+      "en16931_rules": [
+        "BR-CO-18"
+      ],
+      "ksa_rules": [],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "VAT",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 101"
+    },
+    {
+      "row": 102,
+      "name": "Invoice line identifier",
+      "description": "A unique identifier for the individual line within the Invoice. This value should be only numeric value between 1 and 999,999",
+      "resolution_annex_mapping": "NA",
+      "category": "Line items - ID",
+      "group_id": "BG-25",
+      "term_id": "BT-126",
+      "ubl_path": "cac:InvoiceLine / cbc:ID",
+      "cardinality": "1..1",
+      "data_type": "Identifier",
+      "en16931_rules": [
+        "BR-21",
+        "BR-16"
+      ],
+      "ksa_rules": [
+        "BR-KSA-F-06"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": "numeric",
+      "min_chars_standard": 1,
+      "min_chars_simplified": 1,
+      "max_chars": 6,
+      "example": "1",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 102"
+    },
+    {
+      "row": 103,
+      "name": "Prepayment ID",
+      "description": "The sequential number (Invoice number BT-1) of the associated Prepayment invoice(s).",
+      "resolution_annex_mapping": "NA",
+      "category": "Reference to prepayment invoice(s)",
+      "group_id": null,
+      "term_id": "KSA-26",
+      "ubl_path": "cac:InvoiceLine / cac:DocumentReference / cbc:ID",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Text",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-73"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "12345678",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 103"
+    },
+    {
+      "row": 104,
+      "name": "Prepayment UUID",
+      "description": "A unique reference identifying the invoice (KSA-1) of the associated Prepayment invoice(s).",
+      "resolution_annex_mapping": "NA",
+      "category": "Reference to prepayment invoice(s)",
+      "group_id": null,
+      "term_id": "KSA-27",
+      "ubl_path": "cac:InvoiceLine / cac:DocumentReference / cbc:UUID",
+      "cardinality": "0..1",
+      "data_type": "Identifier",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-73"
+      ],
+      "ksa_status": {
+        "tax_invoice": "O",
+        "tax_debit_note": "O",
+        "tax_credit_note": "O",
+        "simplified_invoice": "O",
+        "simplified_debit_note": "O",
+        "simplified_credit_note": "O"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "3cf5ee18-ee25-44ea-a444-2c37ba7f28be",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 104"
+    },
+    {
+      "row": 105,
+      "name": "Prepayment Issue Date",
+      "description": "Issue Date (BT-2) of the associated Prepayment invoice(s).",
+      "resolution_annex_mapping": "NA",
+      "category": "Reference to prepayment invoice(s)",
+      "group_id": null,
+      "term_id": "KSA-28",
+      "ubl_path": "cac:InvoiceLine / cac:DocumentReference / cbc:IssueDate",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Date",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-73",
+        "BR-KSA-F-01"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "2021-02-28",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 105"
+    },
+    {
+      "row": 106,
+      "name": "Prepayment Issue Time",
+      "description": "Issue Time (KSA-25) of the associated Prepayment invoice(s).",
+      "resolution_annex_mapping": "NA",
+      "category": "Reference to prepayment invoice(s)",
+      "group_id": null,
+      "term_id": "KSA-29",
+      "ubl_path": "cac:InvoiceLine / cac:DocumentReference / cbc:IssueTime",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Time",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-73",
+        "BR-KSA-F-05"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "18:50:30",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 106"
+    },
+    {
+      "row": 107,
+      "name": "Prepayment Document Type Code",
+      "description": "Invoice type code (BT-3) of the associated Prepayment invoice(s). The only acceptable value is '386'.",
+      "resolution_annex_mapping": "NA",
+      "category": "Reference to prepayment invoice(s)",
+      "group_id": null,
+      "term_id": "KSA-30",
+      "ubl_path": "cac:InvoiceLine / cac:DocumentReference / cbc:DocumentTypeCode",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "String",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-73",
+        "BR-KSA-74"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "386",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 107"
+    },
+    {
+      "row": 108,
+      "name": "Invoiced quantity",
+      "description": "The quantity of items (goods or services) that is charged in the Invoice line.",
+      "resolution_annex_mapping": "7.4 Quantity as per Article 53 of the VAT Implementing Regulation",
+      "category": "Line items - Quantity",
+      "group_id": "BG-25",
+      "term_id": "BT-129",
+      "ubl_path": "cac:InvoiceLine / cbc:InvoicedQuantity",
+      "cardinality": "0..1",
+      "data_type": "Quantity",
+      "en16931_rules": [
+        "BR-22"
+      ],
+      "ksa_rules": [
+        "BR-KSA-F-04"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": "In Arabic numerals (The following numerals: 1234567890)",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "4",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 108"
+    },
+    {
+      "row": 109,
+      "name": "Invoiced quantity unit of measure",
+      "description": "The unit of measure that applies to the invoiced quantity.",
+      "resolution_annex_mapping": "7.4 Quantity as per Article 53 of the VAT Implementing Regulation",
+      "category": "Line items - Quantity",
+      "group_id": "BG-25",
+      "term_id": "BT-130",
+      "ubl_path": "cac:InvoiceLine / cbc:InvoicedQuantity @ unitCode",
+      "cardinality": "0..1",
+      "data_type": "string",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-F-06"
+      ],
+      "ksa_status": {
+        "tax_invoice": "O",
+        "tax_debit_note": "O",
+        "tax_credit_note": "O",
+        "simplified_invoice": "O",
+        "simplified_debit_note": "O",
+        "simplified_credit_note": "O"
+      },
+      "ksa_format": "Units of measurement code are recommended to be from UN/ECE Recommendation 20, Revision 16 (2020)",
+      "min_chars_standard": 0,
+      "min_chars_simplified": 0,
+      "max_chars": 127,
+      "example": "PCE",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 109"
+    },
+    {
+      "row": 110,
+      "name": "Invoice line net amount",
+      "description": "The total amount of the Invoice line, including allowances (discounts). It is the item net price multiplied with the quantity. The amount is “net” without VAT.",
+      "resolution_annex_mapping": "7.7 Subtotal (exclusive of VAT)",
+      "category": "Line items - Line extension amount",
+      "group_id": "BG-25",
+      "term_id": "BT-131",
+      "ubl_path": "cac:InvoiceLine / cbc:LineExtensionAmount",
+      "cardinality": "1..1",
+      "data_type": "Amount",
+      "en16931_rules": [
+        "BR-24",
+        "BR-DEC-23"
+      ],
+      "ksa_rules": [
+        "BR-KSA-EN16931-11",
+        "BR-KSA-F-04",
+        "BR-KSA-82"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": "Up to 2 decimal places, Arabic numerals (EX: 123456) Maximum 14 characters",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "2000",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 110"
+    },
+    {
+      "row": 111,
+      "name": "Currency for invoice line net amount",
+      "description": "Currency for invoice line net amount",
+      "resolution_annex_mapping": "7.7 Subtotal (exclusive of VAT)",
+      "category": "Line items - Line extension amount",
+      "group_id": "BG-25",
+      "term_id": "BT-5",
+      "ubl_path": "cac:InvoiceLine / cbc:LineExtensionAmount @currencyID",
+      "cardinality": "1..1",
+      "data_type": "Code",
+      "en16931_rules": [
+        "BR-CL-03"
+      ],
+      "ksa_rules": [
+        "BR-KSA-CL-02"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "SAR",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 111"
+    },
+    {
+      "row": 112,
+      "name": "Invoice line allowance indicator",
+      "description": "An indicator that this AllowanceCharge describes a discount. The value of this tag indicating discount (Allowance) must be \"false\".",
+      "resolution_annex_mapping": "NA",
+      "category": "Line items - Allowance (discount) at line level",
+      "group_id": "BG-27",
+      "term_id": "-",
+      "ubl_path": "cac:InvoiceLine / cac:AllowanceCharge / cbc:ChargeIndicator",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "boolean",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-F-02"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "Fixed value \"false\"",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 112"
+    },
+    {
+      "row": 113,
+      "name": "Invoice line allowance percentage",
+      "description": "The percentage that may be used, in conjunction with the Invoice line allowance base amount, to calculate the Invoice line allowance amount.",
+      "resolution_annex_mapping": "7.5 Discount or rebate percentage, if discount is provided at line item level",
+      "category": "Line items - Allowance (discount) at line level",
+      "group_id": "BG-27",
+      "term_id": "BT-138",
+      "ubl_path": "cac:InvoiceLine / cac:AllowanceCharge / cbc:MultiplierFactorNumeric With cbc:ChargeIndicator=\"false\"",
+      "cardinality": "0..1",
+      "data_type": "Percentage",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-DEC-01",
+        "BR-KSA-EN16931-03",
+        "BR-KSA-EN16931-05",
+        "BR-KSA-EN16931-04"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": "Upto 2 decimal places, in Arabic numerals (EX: 123456) Value between 0.00 and 100.00",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "20.00",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 113"
+    },
+    {
+      "row": 114,
+      "name": "Reason for the invoice line allowance",
+      "description": "The reason for allowance on line item-level",
+      "resolution_annex_mapping": "NA",
+      "category": "Line items - Allowance (discount) at line level",
+      "group_id": "BG-27",
+      "term_id": "BT-139",
+      "ubl_path": "cac:InvoiceLine / cac:AllowanceCharge / cbc:AllowanceChargeReason With cbc:ChargeIndicator=\"false\"",
+      "cardinality": "0..1",
+      "data_type": "Text",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-F-06"
+      ],
+      "ksa_status": {
+        "tax_invoice": "O",
+        "tax_debit_note": "O",
+        "tax_credit_note": "O",
+        "simplified_invoice": "O",
+        "simplified_debit_note": "O",
+        "simplified_credit_note": "O"
+      },
+      "ksa_format": null,
+      "min_chars_standard": 0,
+      "min_chars_simplified": 0,
+      "max_chars": 1000,
+      "example": "Discount",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 114"
+    },
+    {
+      "row": 115,
+      "name": "Code for the reason for invoice line allowance",
+      "description": "A reason code corresponding to the reason for allowance on line item-level",
+      "resolution_annex_mapping": "NA",
+      "category": "Line items - Allowance (discount) at line level",
+      "group_id": "BG-27",
+      "term_id": "BT-140",
+      "ubl_path": "cac:InvoiceLine / cac:AllowanceCharge / cbc:AllowanceChargeReasonCode With cbc:ChargeIndicator=\"false\"",
+      "cardinality": "0..1",
+      "data_type": "Code",
+      "en16931_rules": [],
+      "ksa_rules": [],
+      "ksa_status": {
+        "tax_invoice": "O",
+        "tax_debit_note": "O",
+        "tax_credit_note": "O",
+        "simplified_invoice": "O",
+        "simplified_debit_note": "O",
+        "simplified_credit_note": "O"
+      },
+      "ksa_format": "Use UNTDID 5189 code list entries. The code which describes reason for the document-level discount, and the reason for the document-level discount must apply to the same document-level discount reason.",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "95",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 115"
+    },
+    {
+      "row": 116,
+      "name": "Invoice line allowance amount (discount or rebate amount)",
+      "description": "The amount of an allowance, without VAT.",
+      "resolution_annex_mapping": "7.6 Discount or rebate amount, if discount is provided at line item level as per Article 53(5)(h) of the VAT Implementing Regulation",
+      "category": "Line items - Allowance (discount) at line level",
+      "group_id": "BG-27",
+      "term_id": "BT-136",
+      "ubl_path": "cac:InvoiceLine / cac:AllowanceCharge / cbc:Amount With cbc:ChargeIndicator=\"false\"",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Amount",
+      "en16931_rules": [
+        "BR-41",
+        "BR-DEC-24"
+      ],
+      "ksa_rules": [
+        "BR-KSA-F-04",
+        "BR-KSA-EN16931-03",
+        "BR-KSA-82"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": "Up to 2 decimal places, Arabic numerals (EX: 123456) Maximum 14 characters",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "24.34",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 116"
+    },
+    {
+      "row": 117,
+      "name": "Currency for line allowance amount",
+      "description": "Currency for line allowance amount",
+      "resolution_annex_mapping": "7.6 Discount or rebate amount, if discount is provided at line item level as per Article 53(5)(h) of the VAT Implementing Regulation",
+      "category": "Line items - Allowance (discount) at line level",
+      "group_id": "BG-27",
+      "term_id": "BT-5",
+      "ubl_path": "cac:InvoiceLine / cac:AllowanceCharge / cbc:Amount @currencyID",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Code",
+      "en16931_rules": [
+        "BR-CL-03"
+      ],
+      "ksa_rules": [
+        "BR-KSA-CL-02"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "SAR",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 117"
+    },
+    {
+      "row": 118,
+      "name": "Invoice line allowance base amount",
+      "description": "The base amount that may be used, in conjunction with the Invoice line allowance percentage, to calculate the Invoice line allowance amount.",
+      "resolution_annex_mapping": "7.5 Discount or rebate percentage, if discount is provided at line item level",
+      "category": "Line items - Allowance (discount) at line level",
+      "group_id": "BG-27",
+      "term_id": "BT-137",
+      "ubl_path": "cac:InvoiceLine / cac:AllowanceCharge / cbc:BaseAmount With cbc:ChargeIndicator=\"false\"",
+      "cardinality": "0..1",
+      "data_type": "Amount",
+      "en16931_rules": [
+        "BR-DEC-25"
+      ],
+      "ksa_rules": [
+        "BR-KSA-F-04",
+        "BR-KSA-EN16931-03",
+        "BR-KSA-EN16931-04",
+        "BR-KSA-EN16931-05"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": "Up to 2 decimal places, Arabic numerals (EX: 123456) Maximum 14 characters",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "120.34",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 118"
+    },
+    {
+      "row": 119,
+      "name": "Currency for invoice line allowance base amount",
+      "description": "Currency for invoice line allowance base amount",
+      "resolution_annex_mapping": "7.5 Discount or rebate percentage, if discount is provided at line item level",
+      "category": "Line items - Allowance (discount) at line level",
+      "group_id": "BG-27",
+      "term_id": "BT-5",
+      "ubl_path": "cac:InvoiceLine / cac:AllowanceCharge / cbc:BaseAmount @currencyID",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Code",
+      "en16931_rules": [
+        "BR-CL-03"
+      ],
+      "ksa_rules": [
+        "BR-KSA-CL-02"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "SAR",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 119"
+    },
+    {
+      "row": 120,
+      "name": "Invoice line Charge indicator",
+      "description": "An indicator that this AllowanceCharge describes a Charge. The value of this tag indicating Charge (Allowance) must be \"true\".",
+      "resolution_annex_mapping": "NA",
+      "category": "Line items - Charge at line level",
+      "group_id": "BG-28",
+      "term_id": "-",
+      "ubl_path": "cac:InvoiceLine / cac:AllowanceCharge / cbc:ChargeIndicator",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "boolean",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-F-02"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "Fixed value \"true\"",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 120"
+    },
+    {
+      "row": 121,
+      "name": "Invoice line charge percentage",
+      "description": "The percentage that may be used, in conjunction with the Invoice line charge base amount, to calculate the Invoice line charge amount",
+      "resolution_annex_mapping": "NA",
+      "category": "Line items - Charge at line level",
+      "group_id": "BG-28",
+      "term_id": "BT-143",
+      "ubl_path": "cac:InvoiceLine / cac:AllowanceCharge / cbc:MultiplierFactorNumeric With cbc:ChargeIndicator=\"true\"",
+      "cardinality": "0..1",
+      "data_type": "Percentage",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-EN16931-03",
+        "BR-KSA-EN16931-04",
+        "BR-KSA-EN16931-05"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": "Upto 2 decimal places, in Arabic numerals (EX: 123456) Value between 0.00 and 100.00",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "2",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 121"
+    },
+    {
+      "row": 122,
+      "name": "Invoice line charge amount",
+      "description": "The amount of a charge, without VAT.",
+      "resolution_annex_mapping": "7.12 Charge amount, without VAT if charge is provided at line item level",
+      "category": "Line items - Charge at line level",
+      "group_id": "BG-28",
+      "term_id": "BT-141",
+      "ubl_path": "cac:InvoiceLine / cac:AllowanceCharge / cbc:Amount With cbc:ChargeIndicator=\"true\"",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Amount",
+      "en16931_rules": [
+        "BR-43",
+        "BR-DEC-27"
+      ],
+      "ksa_rules": [
+        "BR-KSA-F-04",
+        "BR-KSA-EN16931-03",
+        "BR-KSA-82"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": "Up to 2 decimal places, Arabic numerals (EX: 123456) Maximum 14 characters",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "20",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 122"
+    },
+    {
+      "row": 123,
+      "name": "Currency for Invoice line charge amount",
+      "description": "The currency of the Invoice line charge amount",
+      "resolution_annex_mapping": "7.12 Charge amount, without VAT if charge is provided at line item level",
+      "category": "Line items - Charge at line level",
+      "group_id": "BG-28",
+      "term_id": "BT-5",
+      "ubl_path": "cac:InvoiceLine / cac:AllowanceCharge / cbc:Amount @currencyID",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Code",
+      "en16931_rules": [
+        "BR-CL-03"
+      ],
+      "ksa_rules": [
+        "BR-KSA-CL-02"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "SAR",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 123"
+    },
+    {
+      "row": 124,
+      "name": "Invoice line charge base amount",
+      "description": "The base amount that may be used, in conjunction with the invoice line charge percentage to calculate the Invoice line charge amount.",
+      "resolution_annex_mapping": "NA",
+      "category": "Line items - Charge at line level",
+      "group_id": "BG-28",
+      "term_id": "BT-142",
+      "ubl_path": "cac:InvoiceLine / cac:AllowanceCharge / cbc:BaseAmount With cbc:ChargeIndicator=\"true\"",
+      "cardinality": "0..1",
+      "data_type": "Amount",
+      "en16931_rules": [
+        "BR-DEC-28"
+      ],
+      "ksa_rules": [
+        "BR-KSA-F-04",
+        "BR-KSA-EN16931-03",
+        "BR-KSA-EN16931-04",
+        "BR-KSA-EN16931-05"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": "Up to 2 decimal places, Arabic numerals (EX: 123456) Maximum 14 characters",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "1000",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 124"
+    },
+    {
+      "row": 125,
+      "name": "Currency for invoice line charge base amount",
+      "description": "The currency of the invoice line charge base amount",
+      "resolution_annex_mapping": "NA",
+      "category": "Line items - Charge at line level",
+      "group_id": "BG-28",
+      "term_id": "BT-5",
+      "ubl_path": "cac:InvoiceLine / cac:AllowanceCharge / cbc:BaseAmount @currencyID",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Code",
+      "en16931_rules": [
+        "BR-CL-03"
+      ],
+      "ksa_rules": [
+        "BR-KSA-CL-02"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": "Up to 2 decimal places, Arabic numerals (EX: 123456) Maximum 14 characters",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "SAR",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 125"
+    },
+    {
+      "row": 126,
+      "name": "Reason for invoice line charge",
+      "description": "The reason of Invoice line level charge.",
+      "resolution_annex_mapping": "NA",
+      "category": "Line items - Charge at line level",
+      "group_id": "BG-28",
+      "term_id": "BT-144",
+      "ubl_path": "cac:InvoiceLine / cac:AllowanceCharge / cbc:AllowanceChargeReason With cbc:ChargeIndicator=\"true\"",
+      "cardinality": "0..1",
+      "data_type": "Text",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-22",
+        "BR-KSA-F-06"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": null,
+      "min_chars_standard": 0,
+      "min_chars_simplified": 0,
+      "max_chars": 1000,
+      "example": "Cleaning",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 126"
+    },
+    {
+      "row": 127,
+      "name": "Code for the reason for invoice line charge",
+      "description": "A Reason code corresponding to the 'reason' of line level charge.",
+      "resolution_annex_mapping": "NA",
+      "category": "Line items - Charge at line level",
+      "group_id": "BG-28",
+      "term_id": "BT-145",
+      "ubl_path": "cac:InvoiceLine / cac:AllowanceCharge / cbc:AllowanceChargeReasonCode With cbc:ChargeIndicator=\"true\"",
+      "cardinality": "0..1",
+      "data_type": "Code",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-20",
+        "BR-KSA-CL-06"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": "Use the list of codes UNTDID 7161. The code for reason for an itemlevel Charge and the reason for item-level Charge must refer to the same reason for the Charge.",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "CG",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 127"
+    },
+    {
+      "row": 128,
+      "name": "VAT line amount",
+      "description": "VAT amount as per Article 53",
+      "resolution_annex_mapping": "7.10 VAT amount as per Article 53(5)(j) of the VAT Implementing Regulation OR 7.10 VAT amount as per Article 53(8)(e) of the VAT Implementing Regulation",
+      "category": "Line items - Line VAT amount",
+      "group_id": null,
+      "term_id": "KSA-11",
+      "ubl_path": "cac:InvoiceLine / cac:TaxTotal / cbc:TaxAmount",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Amount",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-DEC-03",
+        "BR-KSA-F-04",
+        "BR-KSA-52",
+        "BR-KSA-82"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "O",
+        "simplified_debit_note": "O",
+        "simplified_credit_note": "O"
+      },
+      "ksa_format": "Upto 2 decimal places, in SAR, in Arabic numerals (EX: 123456)",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "20.04",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 128"
+    },
+    {
+      "row": 129,
+      "name": "Currency for VAT line amount",
+      "description": "Currency for VAT line amount",
+      "resolution_annex_mapping": "7.10 VAT amount as per Article 53(5)(j) of the VAT Implementing Regulation OR 7.10 VAT amount as per Article 53(8)(e) of the VAT Implementing Regulation",
+      "category": "Line items - Line VAT amount",
+      "group_id": null,
+      "term_id": "BT-5",
+      "ubl_path": "cac:InvoiceLine / cac:TaxTotal / cbc:TaxAmount @currencyID",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Code",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-CL-01",
+        "BR-KSA-CL-02"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "O",
+        "simplified_debit_note": "O",
+        "simplified_credit_note": "O"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "SAR",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 129"
+    },
+    {
+      "row": 130,
+      "name": "Line amount inclusive VAT",
+      "description": "Line amount inclusive VAT",
+      "resolution_annex_mapping": "7.11 Subtotal (inclusive of VAT) OR 7.11 Subtotal (inclusive of VAT) as per Article 53(8)(d) of the VAT Implementing Regulation with a statement saying “inclusive of VAT”",
+      "category": "Line items - Line amount with VAT",
+      "group_id": null,
+      "term_id": "KSA-12",
+      "ubl_path": "cac:InvoiceLine / cac:TaxTotal / cbc:RoundingAmount",
+      "cardinality": "0..1",
+      "data_type": "Amount",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-DEC-04",
+        "BR-KSA-F-04",
+        "BR-KSA-51",
+        "BR-KSA-53",
+        "BR-KSA-82"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": "Upto 2 decimal places, in SAR, in Arabic numerals (EX: 123456)",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "20.04",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 130"
+    },
+    {
+      "row": 131,
+      "name": "Currency for line amount inclusive VAT",
+      "description": "Currency for line amount inclusive VAT",
+      "resolution_annex_mapping": "7.11 Subtotal (inclusive of VAT) OR 7.11 Subtotal (inclusive of VAT) as per Article 53(8)(d) of the VAT Implementing Regulation with a statement saying “inclusive of VAT”",
+      "category": "Line items - Line amount with VAT",
+      "group_id": null,
+      "term_id": "BT-5",
+      "ubl_path": "cac:InvoiceLine / cac:TaxTotal / cbc:RoundingAmount @curencyID",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Code",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-CL-01",
+        "BR-KSA-CL-02"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "SAR",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 131"
+    },
+    {
+      "row": 132,
+      "name": "Prepayment VAT Category Taxable Amount",
+      "description": "The sum total of VAT category taxable amount (BT-116) subject to specific VAT Category code of the associated Prepayment invoice(s).",
+      "resolution_annex_mapping": "7.13 prepayment subtotal (Exclusive of VAT) per Rate or exemption",
+      "category": "Line items - Prepayment amount",
+      "group_id": null,
+      "term_id": "KSA-31",
+      "ubl_path": "cac:InvoiceLine / cac:TaxTotal / cac:TaxSubtotal / cbc:TaxableAmount",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Amount",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-75",
+        "BR-KSA-79",
+        "BR-KSA-80",
+        "BR-KSA-DEC-06",
+        "BR-KSA-F-04"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": "Up to 2 decimal places, Arabic numerals (EX: 123456) Maximum 14 characters",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "1000",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 132"
+    },
+    {
+      "row": 133,
+      "name": "Currency for Prepayment VAT category Taxable Amount",
+      "description": "Currency for Prepayment VAT Category Taxable Amount",
+      "resolution_annex_mapping": "7.13 prepayment subtotal (Exclusive of VAT) per Rate or exemption",
+      "category": "Line items - Prepayment amount",
+      "group_id": null,
+      "term_id": "BT-5",
+      "ubl_path": "cac:InvoiceLine / cac:TaxTotal / cac:TaxSubtotal / cbc:TaxableAmount @currencyID",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Code",
+      "en16931_rules": [
+        "BR-CL-03"
+      ],
+      "ksa_rules": [
+        "BR-KSA-CL-01",
+        "BR-KSA-CL-02"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "SAR",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 133"
+    },
+    {
+      "row": 134,
+      "name": "Prepayment VAT Category Tax Amount",
+      "description": "The sum total of VAT category tax amount (BT-117) subject to specific VAT Category code of the associated Prepayment invoice(s).",
+      "resolution_annex_mapping": "7.14 prepayment VAT amount per Rate or exemption”",
+      "category": "Line items - Prepayment amount",
+      "group_id": null,
+      "term_id": "KSA-32",
+      "ubl_path": "cac:InvoiceLine / cac:TaxTotal / cac:TaxSubtotal / cbc:TaxAmount",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Amount",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-75",
+        "BR-KSA-79",
+        "BR-KSA-80",
+        "BR-KSA-DEC-06",
+        "BR-KSA-F-04"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": "Upto 2 decimal places, in SAR, in Arabic numerals (EX: 123456)",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "150",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 134"
+    },
+    {
+      "row": 135,
+      "name": "Currency for Prepayment VAT Category Tax Amount",
+      "description": "Currency for Prepayment VAT Category Tax Amount",
+      "resolution_annex_mapping": "7.14 prepayment VAT amount per Rate or exemption”",
+      "category": "Line items - Prepayment amount",
+      "group_id": null,
+      "term_id": "BT-5",
+      "ubl_path": "cac:InvoiceLine / cac:TaxTotal / cac:TaxSubtotal / cbc:TaxAmount @currencyID",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Code",
+      "en16931_rules": [
+        "BR-CL-03"
+      ],
+      "ksa_rules": [
+        "BR-KSA-CL-01",
+        "BR-KSA-CL-02"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "SAR",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 135"
+    },
+    {
+      "row": 136,
+      "name": "Item name",
+      "description": "The description of goods or services as per Article 53 of the VAT Implementing Regulation.",
+      "resolution_annex_mapping": "7.1 Goods or Service Description as per Article 53(5)(f) of the VAT Implementing Regulation OR 7.1 Goods or Service Description as per Article 53(8)(c) of the VAT Implementing Regulation",
+      "category": "Line items - Description",
+      "group_id": "BG-31",
+      "term_id": "BT-153",
+      "ubl_path": "cac:InvoiceLine / cac:Item / cbc:Name",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Text",
+      "en16931_rules": [
+        "BR-25"
+      ],
+      "ksa_rules": [
+        "BR-KSA-F-06"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": null,
+      "min_chars_standard": 1,
+      "min_chars_simplified": 1,
+      "max_chars": 1000,
+      "example": "Item name",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 136"
+    },
+    {
+      "row": 137,
+      "name": "Item Buyer's identifier",
+      "description": "An identifier, assigned by the Buyer, for the item.",
+      "resolution_annex_mapping": "7.2 Goods or Service Code",
+      "category": "Line items - Identifiers",
+      "group_id": "BG-31",
+      "term_id": "BT-156",
+      "ubl_path": "cac:InvoiceLine / cac:Item / cac:BuyersItemIdentification / cbc:ID",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Identifier",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-F-06"
+      ],
+      "ksa_status": {
+        "tax_invoice": "O",
+        "tax_debit_note": "O",
+        "tax_credit_note": "O",
+        "simplified_invoice": "O",
+        "simplified_debit_note": "O",
+        "simplified_credit_note": "O"
+      },
+      "ksa_format": null,
+      "min_chars_standard": 0,
+      "min_chars_simplified": 0,
+      "max_chars": 127,
+      "example": "1234567",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 137"
+    },
+    {
+      "row": 138,
+      "name": "Item Seller's identifier",
+      "description": "An identifier, assigned by the Seller, for the item.",
+      "resolution_annex_mapping": "7.2 Goods or Service Code",
+      "category": "Line items - Identifiers",
+      "group_id": "BG-31",
+      "term_id": "BT-155",
+      "ubl_path": "cac:InvoiceLine / cac:Item / cac:SellersItemIdentification / cbc:ID",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Identifier",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-F-06"
+      ],
+      "ksa_status": {
+        "tax_invoice": "O",
+        "tax_debit_note": "O",
+        "tax_credit_note": "O",
+        "simplified_invoice": "O",
+        "simplified_debit_note": "O",
+        "simplified_credit_note": "O"
+      },
+      "ksa_format": null,
+      "min_chars_standard": 0,
+      "min_chars_simplified": 0,
+      "max_chars": 127,
+      "example": "123456",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 138"
+    },
+    {
+      "row": 139,
+      "name": "Item standard identifier",
+      "description": "An item identifier based on a registered scheme. This should include the product code type and the actual code. This list includes UPC (11 digit, 12 digit, 13 digit EAN), GTIN (14 digit), Customs HS Code and multiple other codes",
+      "resolution_annex_mapping": "7.2 Goods or Service Code",
+      "category": "Line items - Identifiers",
+      "group_id": "BG-31",
+      "term_id": "BT-157",
+      "ubl_path": "cac:InvoiceLine / cac:Item / cac:StandardItemIdentification / cbc:ID",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Identifier",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-F-06"
+      ],
+      "ksa_status": {
+        "tax_invoice": "O",
+        "tax_debit_note": "O",
+        "tax_credit_note": "O",
+        "simplified_invoice": "O",
+        "simplified_debit_note": "O",
+        "simplified_credit_note": "O"
+      },
+      "ksa_format": null,
+      "min_chars_standard": 0,
+      "min_chars_simplified": 0,
+      "max_chars": 127,
+      "example": "1234567891234",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 139"
+    },
+    {
+      "row": 140,
+      "name": "Item net price",
+      "description": "The price of an item, exclusive of VAT, after subtracting item price discount. The Item net price has to be equal with the Item gross price minus the Item price discount.",
+      "resolution_annex_mapping": "7.3 Unit Price as per Article 53(5)(h) of the VAT Implementing Regulation",
+      "category": "Line items - Item price",
+      "group_id": "BG-29",
+      "term_id": "BT-146",
+      "ubl_path": "cac:InvoiceLine / cac:Price / cbc:PriceAmount",
+      "cardinality": "1..1",
+      "data_type": "Amount",
+      "en16931_rules": [
+        "BR-26"
+      ],
+      "ksa_rules": [
+        "BR-KSA-EN16931-07",
+        "BR-KSA-F-04",
+        "BR-KSA-82"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": "Arabic numerals (EX: 123456) Maximum 14 characters",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "50.24",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 140"
+    },
+    {
+      "row": 141,
+      "name": "Currency for item net price",
+      "description": "Currency for item net price",
+      "resolution_annex_mapping": "7.3 Unit Price as per Article 53(5)(h) of the VAT Implementing Regulation",
+      "category": "Line items - Item price",
+      "group_id": "BG-29",
+      "term_id": "BT-5",
+      "ubl_path": "cac:InvoiceLine / cac:Price / cbc:PriceAmount @ currencyID",
+      "cardinality": "1..1",
+      "data_type": "Code",
+      "en16931_rules": [
+        "BR-CL-03"
+      ],
+      "ksa_rules": [
+        "BR-KSA-CL-02"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "SAR",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 141"
+    },
+    {
+      "row": 142,
+      "name": "Invoiced item VAT category code",
+      "description": "The VAT category code for the invoiced item.",
+      "resolution_annex_mapping": "7.9 VAT category code",
+      "category": "Line items - VAT",
+      "group_id": "BG-30",
+      "term_id": "BT-151",
+      "ubl_path": "cac:InvoiceLine / cac:Item / cac:ClassifiedTaxCategory / cbc:ID",
+      "cardinality": "1..1",
+      "data_type": "Code",
+      "en16931_rules": [
+        "BR-CO-04",
+        "BR-CL-18"
+      ],
+      "ksa_rules": [
+        "BR-KSA-18"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": "Subset of UNCL5305 as specified in 11.2.4 of the XML implementation standards",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "S",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 142"
+    },
+    {
+      "row": 143,
+      "name": "Invoiced item VAT rate",
+      "description": "The VAT rate, represented as percentage that applies to the invoiced item as per Article 53 of the VAT Implementing Regulation",
+      "resolution_annex_mapping": "7.8 VAT rate as per Article 53(5)(i) of the VAT Implementing Regulation",
+      "category": "Line items - VAT",
+      "group_id": "BG-30",
+      "term_id": "BT-152",
+      "ubl_path": "cac:InvoiceLine / cac:Item / cac:ClassifiedTaxCategory / cbc:Percent",
+      "cardinality": "1..1",
+      "data_type": "Percentage",
+      "en16931_rules": [
+        "BR-Z-05",
+        "BR-E-05"
+      ],
+      "ksa_rules": [
+        "BR-KSA-11",
+        "BR-KSA-DEC-02",
+        "BR-KSA-F-04"
+      ],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": "Upto 2 decimal places, in Arabic numerals (EX: 123456) Value between 0.00 and 100.00",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "20",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 143"
+    },
+    {
+      "row": 144,
+      "name": "Prepayment VAT Category Code",
+      "description": "The VAT category code (BT-118) of the associated Prepayment invoice(s).",
+      "resolution_annex_mapping": "NA",
+      "category": "Line items - Prepayment amount",
+      "group_id": null,
+      "term_id": "KSA-33",
+      "ubl_path": "cac:InvoiceLine / cac:TaxTotal / cac:TaxSubtotal / cac:TaxCategory / cbc:ID",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Code",
+      "en16931_rules": [
+        "BR-CL-18"
+      ],
+      "ksa_rules": [
+        "BR-KSA-75",
+        "BR-KSA-18"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "S",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 144"
+    },
+    {
+      "row": 145,
+      "name": "Prepayment VAT rate",
+      "description": "The VAT rate (BT-119) of the specific VAT category code of the associated Prepayment invoice(s).",
+      "resolution_annex_mapping": "7.15 prepayment VAT rate, per Rate or exemption",
+      "category": "Line items - Prepayment amount",
+      "group_id": null,
+      "term_id": "KSA-34",
+      "ubl_path": "cac:InvoiceLine / cac:TaxTotal / cac:TaxSubtotal / cac:TaxCategory / cbc:Percent",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Percentage",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-75",
+        "BR-KSA-76",
+        "BR-KSA-77",
+        "BR-KSA-78",
+        "BR-KSA-DEC-02"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": "Upto 2 decimal places, in Arabic numerals (EX: 123456) Value between 0.00 and 100.00",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "15",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 145"
+    },
+    {
+      "row": 146,
+      "name": "Tax scheme ID",
+      "description": "Mandatory element. Use “VAT”",
+      "resolution_annex_mapping": "NA",
+      "category": "Line items - VAT",
+      "group_id": "BG-30",
+      "term_id": "KSA-21",
+      "ubl_path": "cac:InvoiceLine / cac:Item / cac:ClassifiedTaxCategory / cac:TaxScheme / cbc:ID",
+      "cardinality": "1..1",
+      "data_type": "string",
+      "en16931_rules": [],
+      "ksa_rules": [],
+      "ksa_status": {
+        "tax_invoice": "M",
+        "tax_debit_note": "M",
+        "tax_credit_note": "M",
+        "simplified_invoice": "M",
+        "simplified_debit_note": "M",
+        "simplified_credit_note": "M"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "VAT",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 146"
+    },
+    {
+      "row": 147,
+      "name": "Item price base quantity",
+      "description": "The number of item units to which the price applies.",
+      "resolution_annex_mapping": "7.4 Quantity as per Article 53 of the VAT Implementing Regulation",
+      "category": "Line items - Item price",
+      "group_id": "BG-29",
+      "term_id": "BT-149",
+      "ubl_path": "cac:InvoiceLine / cac:Price / cbc:BaseQuantity",
+      "cardinality": "0..1",
+      "data_type": "Quantity",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-F-04"
+      ],
+      "ksa_status": {
+        "tax_invoice": "O",
+        "tax_debit_note": "O",
+        "tax_credit_note": "O",
+        "simplified_invoice": "O",
+        "simplified_debit_note": "O",
+        "simplified_credit_note": "O"
+      },
+      "ksa_format": "In Arabic numerals (The following numerals: 1234567890)",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "1",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 147"
+    },
+    {
+      "row": 148,
+      "name": "Item price base quantity unit code",
+      "description": "Item price base quantity unit code",
+      "resolution_annex_mapping": "7.4 Quantity as per Article 53 of the VAT Implementing Regulation",
+      "category": "Line items - Item price",
+      "group_id": "BG-29",
+      "term_id": "BT-150",
+      "ubl_path": "cac:InvoiceLine / cac:Price / cbc:BaseQuantity @unitCode",
+      "cardinality": "0..1",
+      "data_type": "Code",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-F-06"
+      ],
+      "ksa_status": {
+        "tax_invoice": "O",
+        "tax_debit_note": "O",
+        "tax_credit_note": "O",
+        "simplified_invoice": "O",
+        "simplified_debit_note": "O",
+        "simplified_credit_note": "O"
+      },
+      "ksa_format": null,
+      "min_chars_standard": 0,
+      "min_chars_simplified": 0,
+      "max_chars": 127,
+      "example": "PCE",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 148"
+    },
+    {
+      "row": 149,
+      "name": "Price allowance indicator",
+      "description": "An indicator that this AllowanceCharge describes a discount/Charge. The value of this tag indicating discount (Allowance) must be \"false\".",
+      "resolution_annex_mapping": "NA",
+      "category": "Line items - Item price",
+      "group_id": "BG-29",
+      "term_id": "-",
+      "ubl_path": "cac:InvoiceLine / cac:Price / cac:AllowanceCharge / cbc:ChargeIdicator",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Boolean",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-EN16931-06"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "Fixed value \"false\"",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 149"
+    },
+    {
+      "row": 150,
+      "name": "Item price discount",
+      "description": "The total discount subtracted from the Item gross price to calculate the Item net price. Only applies if the discount is provided per unit and if it is not included in the Item gross price. This is in the context of the line item price level (not the line item level).",
+      "resolution_annex_mapping": "7.6 Discount or rebate amount, if discount is provided at line item level as per Article 53(5)(h) of the VAT Implementing Regulation",
+      "category": "Line items - Item price",
+      "group_id": "BG-29",
+      "term_id": "BT-147",
+      "ubl_path": "cac:InvoiceLine / cac:Price / cac:AllowanceCharge / cbc:Amount",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Amount",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-F-04"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": "In Arabic numerals (The following numerals: 1234567890)",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "10",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 150"
+    },
+    {
+      "row": 151,
+      "name": "Currency for item price discount",
+      "description": "Currency for item price discount",
+      "resolution_annex_mapping": "7.6 Discount or rebate amount, if discount is provided at line item level as per Article 53(5)(h) of the VAT Implementing Regulation",
+      "category": "Line items - Item price",
+      "group_id": "BG-29",
+      "term_id": "BT-5",
+      "ubl_path": "cac:InvoiceLine / cac:Price / cac:AllowanceCharge / cbc:Amount @ currencyID",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Code",
+      "en16931_rules": [
+        "BR-CL-03"
+      ],
+      "ksa_rules": [
+        "BR-KSA-CL-02"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "SAR",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 151"
+    },
+    {
+      "row": 152,
+      "name": "Item gross price",
+      "description": "The unit price, exclusive of VAT, before subtracting Item price discount.",
+      "resolution_annex_mapping": "7.3 Unit Price as per Article 53 of the VAT Implementing Regulation",
+      "category": "Line items - Item price",
+      "group_id": "BG-29",
+      "term_id": "BT-148",
+      "ubl_path": "cac:InvoiceLine / cac:Price / cac:AllowanceCharge / cbc:BaseAmount",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Amount",
+      "en16931_rules": [],
+      "ksa_rules": [
+        "BR-KSA-F-04"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": "In Arabic numerals (The following numerals: 1234567890)",
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "60.25",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 152"
+    },
+    {
+      "row": 153,
+      "name": "Currency for item gross prices",
+      "description": "Currency for item gross prices. This is in the context of the line item price level (not the line item level).",
+      "resolution_annex_mapping": "7.3 Unit Price as per Article 53 of the VAT Implementing Regulation",
+      "category": "Line items - Item price",
+      "group_id": "BG-29",
+      "term_id": "BT-5",
+      "ubl_path": "cac:InvoiceLine / cac:Price / cac:AllowanceCharge / cbc:BaseAmount @ currencyID",
+      "cardinality": "1..1 if its parent context exists",
+      "data_type": "Code",
+      "en16931_rules": [
+        "BR-CL-03"
+      ],
+      "ksa_rules": [
+        "BR-KSA-CL-02"
+      ],
+      "ksa_status": {
+        "tax_invoice": "C",
+        "tax_debit_note": "C",
+        "tax_credit_note": "C",
+        "simplified_invoice": "C",
+        "simplified_debit_note": "C",
+        "simplified_credit_note": "C"
+      },
+      "ksa_format": null,
+      "min_chars_standard": null,
+      "min_chars_simplified": null,
+      "max_chars": null,
+      "example": "SAR",
+      "source_id": "SRC-DD-2023-05-19",
+      "source_locator": "Sheet 'Data dictionary', row 153"
+    }
+  ]
+}

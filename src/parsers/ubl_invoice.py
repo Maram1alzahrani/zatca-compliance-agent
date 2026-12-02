@@ -1,8 +1,13 @@
-"""Securely parse UBL Invoice XML into the compliance-neutral canonical model."""
+"""Hardened UBL 2.1 Invoice parsing and a read-only summary model.
+
+Validation rules operate directly on the XML tree with namespace-aware XPath,
+the same model the official ZATCA Schematron uses. The canonical summary is
+for display, reporting and correction targeting only.
+"""
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from lxml import etree
@@ -14,7 +19,16 @@ NS = {
     "ubl": "urn:oasis:names:specification:ubl:schema:xsd:Invoice-2",
     "cac": "urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2",
     "cbc": "urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2",
+    "ext": "urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2",
+    "sig": "urn:oasis:names:specification:ubl:schema:xsd:CommonSignatureComponents-2",
+    "sac": "urn:oasis:names:specification:ubl:schema:xsd:SignatureAggregateComponents-2",
+    "sbc": "urn:oasis:names:specification:ubl:schema:xsd:SignatureBasicComponents-2",
+    "ds": "http://www.w3.org/2000/09/xmldsig#",
+    "xades": "http://uri.etsi.org/01903/v1.3.2#",
 }
+
+INVOICE_TAG = f"{{{NS['ubl']}}}Invoice"
+MAX_INPUT_BYTES = 5 * 1024 * 1024
 
 
 @dataclass(frozen=True, slots=True)
@@ -22,9 +36,22 @@ class ParseOutcome:
     invoice: CanonicalInvoice | None
     document: etree._ElementTree | None
     error: str | None
+    warnings: tuple[str, ...] = field(default_factory=tuple)
 
 
-def _text(node: etree._Element, path: str) -> str | None:
+def secure_parser() -> etree.XMLParser:
+    return etree.XMLParser(
+        resolve_entities=False,
+        load_dtd=False,
+        dtd_validation=False,
+        no_network=True,
+        huge_tree=False,
+        remove_comments=False,
+        remove_pis=False,
+    )
+
+
+def text(node: etree._Element, path: str) -> str | None:
     values = node.xpath(path, namespaces=NS)
     if not values:
         return None
@@ -37,103 +64,111 @@ def _text(node: etree._Element, path: str) -> str | None:
     return normalized or None
 
 
-def _sum_optional(node: etree._Element, path: str) -> str | None:
-    values = [str(value).strip() for value in node.xpath(path, namespaces=NS)]
-    values = [value for value in values if value]
-    if not values:
-        return None
-    if len(values) == 1:
-        return values[0]
-    # Multiple allowances/charges are outside the frozen profile. Preserve a
-    # parseable marker instead of silently combining business values.
-    return "MULTIPLE:" + "|".join(values)
-
-
-def parse_invoice(path: Path) -> ParseOutcome:
-    parser = etree.XMLParser(
-        resolve_entities=False,
-        load_dtd=False,
-        no_network=True,
-        huge_tree=False,
-        remove_comments=False,
+def _party(root: etree._Element, role: str) -> InvoiceParty:
+    base = f"cac:{role}/cac:Party"
+    return InvoiceParty(
+        name=text(root, f"{base}/cac:PartyLegalEntity/cbc:RegistrationName"),
+        vat_number=text(root, f"{base}/cac:PartyTaxScheme[cac:TaxScheme/cbc:ID='VAT']/cbc:CompanyID"),
+        other_id=text(root, f"{base}/cac:PartyIdentification/cbc:ID"),
+        other_id_scheme=text(root, f"{base}/cac:PartyIdentification/cbc:ID/@schemeID"),
+        street=text(root, f"{base}/cac:PostalAddress/cbc:StreetName"),
+        building_number=text(root, f"{base}/cac:PostalAddress/cbc:BuildingNumber"),
+        district=text(root, f"{base}/cac:PostalAddress/cbc:CitySubdivisionName"),
+        city=text(root, f"{base}/cac:PostalAddress/cbc:CityName"),
+        postal_code=text(root, f"{base}/cac:PostalAddress/cbc:PostalZone"),
+        country_code=text(root, f"{base}/cac:PostalAddress/cac:Country/cbc:IdentificationCode"),
     )
-    try:
-        document = etree.parse(str(path), parser)
-    except (etree.XMLSyntaxError, OSError) as exc:
-        return ParseOutcome(None, None, str(exc))
 
-    root = document.getroot()
-    if root.tag != f"{{{NS['ubl']}}}Invoice":
-        return ParseOutcome(None, document, "Root element is not UBL Invoice-2")
 
-    seller = InvoiceParty(
-        name=_text(root, "cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName"),
-        vat_number=_text(root, "cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/cbc:ID='VAT']/cbc:CompanyID"),
-    )
-    buyer = InvoiceParty(
-        name=_text(root, "cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName"),
-        vat_number=_text(root, "cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/cbc:ID='VAT']/cbc:CompanyID"),
-    )
+def summarize(root: etree._Element) -> CanonicalInvoice:
     lines = []
     for line in root.xpath("cac:InvoiceLine", namespaces=NS):
         lines.append(
             InvoiceLine(
-                line_id=_text(line, "cbc:ID"),
-                quantity=_text(line, "cbc:InvoicedQuantity"),
-                unit_code=_text(line, "cbc:InvoicedQuantity/@unitCode"),
-                item_name=_text(line, "cac:Item/cbc:Name"),
-                net_price=_text(line, "cac:Price/cbc:PriceAmount"),
-                price_base_quantity=_text(line, "cac:Price/cbc:BaseQuantity"),
-                allowance_amount=_sum_optional(line, "cac:AllowanceCharge[cbc:ChargeIndicator='false']/cbc:Amount/text()"),
-                charge_amount=_sum_optional(line, "cac:AllowanceCharge[cbc:ChargeIndicator='true']/cbc:Amount/text()"),
-                net_amount=_text(line, "cbc:LineExtensionAmount"),
-                vat_category_code=_text(line, "cac:Item/cac:ClassifiedTaxCategory/cbc:ID"),
-                vat_rate=_text(line, "cac:Item/cac:ClassifiedTaxCategory/cbc:Percent"),
-                vat_amount=_text(line, "cac:TaxTotal/cbc:TaxAmount"),
-                amount_with_vat=_text(line, "cac:TaxTotal/cbc:RoundingAmount"),
+                line_id=text(line, "cbc:ID"),
+                quantity=text(line, "cbc:InvoicedQuantity"),
+                unit_code=text(line, "cbc:InvoicedQuantity/@unitCode"),
+                item_name=text(line, "cac:Item/cbc:Name"),
+                net_price=text(line, "cac:Price/cbc:PriceAmount"),
+                price_base_quantity=text(line, "cac:Price/cbc:BaseQuantity"),
+                net_amount=text(line, "cbc:LineExtensionAmount"),
+                vat_category_code=text(line, "cac:Item/cac:ClassifiedTaxCategory/cbc:ID"),
+                vat_rate=text(line, "cac:Item/cac:ClassifiedTaxCategory/cbc:Percent"),
+                vat_amount=text(line, "cac:TaxTotal/cbc:TaxAmount"),
+                amount_with_vat=text(line, "cac:TaxTotal/cbc:RoundingAmount"),
+                is_prepayment=bool(line.xpath("cac:DocumentReference", namespaces=NS)),
             )
         )
-    breakdowns = []
-    for subtotal in root.xpath("cac:TaxTotal/cac:TaxSubtotal", namespaces=NS):
-        breakdowns.append(
-            VatBreakdown(
-                category_code=_text(subtotal, "cac:TaxCategory/cbc:ID"),
-                rate=_text(subtotal, "cac:TaxCategory/cbc:Percent"),
-                taxable_amount=_text(subtotal, "cbc:TaxableAmount"),
-                tax_amount=_text(subtotal, "cbc:TaxAmount"),
-            )
+    breakdowns = tuple(
+        VatBreakdown(
+            category_code=text(node, "cac:TaxCategory/cbc:ID"),
+            rate=text(node, "cac:TaxCategory/cbc:Percent"),
+            taxable_amount=text(node, "cbc:TaxableAmount"),
+            tax_amount=text(node, "cbc:TaxAmount"),
+            exemption_reason_code=text(node, "cac:TaxCategory/cbc:TaxExemptionReasonCode"),
+            exemption_reason=text(node, "cac:TaxCategory/cbc:TaxExemptionReason"),
         )
+        for node in root.xpath("cac:TaxTotal/cac:TaxSubtotal", namespaces=NS)
+    )
     totals_node = root.find("cac:LegalMonetaryTotal", namespaces=NS)
     totals = None
     if totals_node is not None:
         totals = InvoiceTotals(
-            line_extension_amount=_text(totals_node, "cbc:LineExtensionAmount"),
-            allowance_total_amount=_text(totals_node, "cbc:AllowanceTotalAmount"),
-            charge_total_amount=_text(totals_node, "cbc:ChargeTotalAmount"),
-            tax_exclusive_amount=_text(totals_node, "cbc:TaxExclusiveAmount"),
-            tax_amount=_text(root, "cac:TaxTotal[not(cac:TaxSubtotal)]/cbc:TaxAmount"),
-            tax_inclusive_amount=_text(totals_node, "cbc:TaxInclusiveAmount"),
-            prepaid_amount=_text(totals_node, "cbc:PrepaidAmount"),
-            payable_rounding_amount=_text(totals_node, "cbc:PayableRoundingAmount"),
-            payable_amount=_text(totals_node, "cbc:PayableAmount"),
+            line_extension_amount=text(totals_node, "cbc:LineExtensionAmount"),
+            allowance_total_amount=text(totals_node, "cbc:AllowanceTotalAmount"),
+            charge_total_amount=text(totals_node, "cbc:ChargeTotalAmount"),
+            tax_exclusive_amount=text(totals_node, "cbc:TaxExclusiveAmount"),
+            tax_amount=text(root, "cac:TaxTotal[cac:TaxSubtotal]/cbc:TaxAmount"),
+            tax_amount_in_tax_currency=text(root, "cac:TaxTotal[not(cac:TaxSubtotal)]/cbc:TaxAmount"),
+            tax_inclusive_amount=text(totals_node, "cbc:TaxInclusiveAmount"),
+            prepaid_amount=text(totals_node, "cbc:PrepaidAmount"),
+            payable_rounding_amount=text(totals_node, "cbc:PayableRoundingAmount"),
+            payable_amount=text(totals_node, "cbc:PayableAmount"),
         )
-
-    invoice_type_nodes = root.xpath("cbc:InvoiceTypeCode", namespaces=NS)
-    transaction_code = invoice_type_nodes[0].get("name") if invoice_type_nodes else None
-    invoice = CanonicalInvoice(
-        invoice_number=_text(root, "cbc:ID"),
-        uuid=_text(root, "cbc:UUID"),
-        issue_date=_text(root, "cbc:IssueDate"),
-        issue_time=_text(root, "cbc:IssueTime"),
-        invoice_type_code=_text(root, "cbc:InvoiceTypeCode"),
-        transaction_code=transaction_code,
-        document_currency_code=_text(root, "cbc:DocumentCurrencyCode"),
-        tax_currency_code=_text(root, "cbc:TaxCurrencyCode"),
-        seller=seller,
-        buyer=buyer,
+    return CanonicalInvoice(
+        profile_id=text(root, "cbc:ProfileID"),
+        invoice_number=text(root, "cbc:ID"),
+        uuid=text(root, "cbc:UUID"),
+        issue_date=text(root, "cbc:IssueDate"),
+        issue_time=text(root, "cbc:IssueTime"),
+        invoice_type_code=text(root, "cbc:InvoiceTypeCode"),
+        transaction_code=text(root, "cbc:InvoiceTypeCode/@name"),
+        document_currency_code=text(root, "cbc:DocumentCurrencyCode"),
+        tax_currency_code=text(root, "cbc:TaxCurrencyCode"),
+        billing_reference=text(root, "cac:BillingReference/cac:InvoiceDocumentReference/cbc:ID"),
+        invoice_counter=text(root, "cac:AdditionalDocumentReference[cbc:ID='ICV']/cbc:UUID"),
+        supply_date=text(root, "cac:Delivery/cbc:ActualDeliveryDate"),
+        seller=_party(root, "AccountingSupplierParty"),
+        buyer=_party(root, "AccountingCustomerParty"),
         lines=tuple(lines),
-        vat_breakdowns=tuple(breakdowns),
+        vat_breakdowns=breakdowns,
         totals=totals,
     )
-    return ParseOutcome(invoice, document, None)
 
+
+def parse_bytes(payload: bytes) -> ParseOutcome:
+    if len(payload) > MAX_INPUT_BYTES:
+        return ParseOutcome(None, None, f"Input exceeds {MAX_INPUT_BYTES} bytes.")
+    head = payload[:4096].upper()
+    if b"<!DOCTYPE" in head or b"<!ENTITY" in payload.upper():
+        return ParseOutcome(None, None, "DOCTYPE and entity declarations are not accepted.")
+    try:
+        root = etree.fromstring(payload, secure_parser())
+    except etree.XMLSyntaxError as exc:
+        return ParseOutcome(None, None, str(exc))
+    document = root.getroottree()
+    if root.tag != INVOICE_TAG:
+        return ParseOutcome(
+            None,
+            document,
+            "Root element is not a UBL 2.1 Invoice (urn:oasis:names:specification:ubl:schema:xsd:Invoice-2).",
+        )
+    return ParseOutcome(summarize(root), document, None)
+
+
+def parse_invoice(path: Path) -> ParseOutcome:
+    try:
+        payload = Path(path).read_bytes()
+    except OSError as exc:
+        return ParseOutcome(None, None, str(exc))
+    return parse_bytes(payload)

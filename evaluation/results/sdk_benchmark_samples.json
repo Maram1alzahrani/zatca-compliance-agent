@@ -1,0 +1,380 @@
+{
+  "schema_version": "2.0.0",
+  "oracle": "ZATCA SDK local execution",
+  "interpretation": "Agreement compares the SDK global result with this engine's overall result. Rule-level differences list rule IDs the SDK printed but this engine did not flag (only_sdk) and the reverse (only_engine). The SDK prints warnings as well as errors, so only_sdk can include warnings.",
+  "summary": {
+    "cases": 15,
+    "agreements": 5,
+    "agreement_rate": 0.3333333333333333,
+    "sdk_pass": 5,
+    "sdk_fail": 10,
+    "poc_pass": 15,
+    "poc_fail": 0,
+    "disagreements": [
+      {
+        "invoice": "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/export_zero_rated.xml",
+        "sdk_status": "FAILED",
+        "poc_selected_checks_pass": true,
+        "failed_rule_ids": []
+      },
+      {
+        "invoice": "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/line_allowance_charge.xml",
+        "sdk_status": "FAILED",
+        "poc_selected_checks_pass": true,
+        "failed_rule_ids": []
+      },
+      {
+        "invoice": "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/mixed_categories.xml",
+        "sdk_status": "FAILED",
+        "poc_selected_checks_pass": true,
+        "failed_rule_ids": []
+      },
+      {
+        "invoice": "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/prepayment_invoice.xml",
+        "sdk_status": "FAILED",
+        "poc_selected_checks_pass": true,
+        "failed_rule_ids": []
+      },
+      {
+        "invoice": "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/simplified_credit_note.xml",
+        "sdk_status": "FAILED",
+        "poc_selected_checks_pass": true,
+        "failed_rule_ids": []
+      },
+      {
+        "invoice": "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/simplified_debit_note.xml",
+        "sdk_status": "NO_RESULT",
+        "poc_selected_checks_pass": true,
+        "failed_rule_ids": []
+      },
+      {
+        "invoice": "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/simplified_invoice.xml",
+        "sdk_status": "FAILED",
+        "poc_selected_checks_pass": true,
+        "failed_rule_ids": []
+      },
+      {
+        "invoice": "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/simplified_private_education.xml",
+        "sdk_status": "NO_RESULT",
+        "poc_selected_checks_pass": true,
+        "failed_rule_ids": []
+      },
+      {
+        "invoice": "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/simplified_summary.xml",
+        "sdk_status": "FAILED",
+        "poc_selected_checks_pass": true,
+        "failed_rule_ids": []
+      },
+      {
+        "invoice": "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/with_document_allowance_and_charge.xml",
+        "sdk_status": "FAILED",
+        "poc_selected_checks_pass": true,
+        "failed_rule_ids": []
+      }
+    ]
+  },
+  "cases": [
+    {
+      "invoice": "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/export_zero_rated.xml",
+      "sdk_status": "FAILED",
+      "poc_selected_checks_pass": true,
+      "agreement": false,
+      "failed_rule_ids": [],
+      "sdk_rule_ids": [
+        "BR-KSA-62"
+      ],
+      "only_sdk": [
+        "BR-KSA-62"
+      ],
+      "only_engine": [],
+      "command": [
+        "bash",
+        "scripts/zatca_sdk_validate.sh",
+        "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/export_zero_rated.xml"
+      ],
+      "returncode": 0,
+      "stdout": "********** Welcome to ZATCA E-Invoice Java SDK 3.0.8 *********************\nThis SDK uses Java to call the SDK (jar) passing it an invoice XML file.\nIt can take a Standard or Simplified XML, Credit Note, or Debit Note.\nIt returns if the validation is successful or shows errors where the XML validation fails.\nIt checks for syntax and content as well.\n\n****************************************************************\n2026-11-29 20:20:25,526 [INFO] XsdValidator - Validate XSD for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/export_zero_rated.xml\n2026-11-29 20:20:25,866 [INFO] ValidationProcessorImpl - [XSD] validation result : PASSED\n2026-11-29 20:20:25,867 [INFO] SchematronValidator - Validate Schematron using /Users/maramal-zahrani/Desktop/zatca-envoice-sdk-203/Data/Rules/schematrons/CEN-EN16931-UBL.xsl for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/export_zero_rated.xml\n2026-11-29 20:20:26,467 [INFO] ValidationProcessorImpl - [EN] validation result : PASSED\n2026-11-29 20:20:26,467 [INFO] SchematronValidator - Validate Schematron using /Users/maramal-zahrani/Desktop/zatca-envoice-sdk-203/Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/export_zero_rated.xml\n2026-11-29 20:20:26,649 [INFO] ValidationProcessorImpl - [KSA] validation result : FAILED\n2026-11-29 20:20:26,649 [ERROR] ValidationProcessorImpl - ksa validation errors : \n2026-11-29 20:20:26,649 [ERROR] ValidationProcessorImpl - CODE : BR-KSA-62, MESSAGE : If the buyer country code (BT-55) exists in the invoice, and If it is not an export invoice (KSA-2, position 5 is false), then the country code (BT-55) must be \"SA\"\n2026-11-29 20:20:26,649 [INFO] InvoiceValidationService -  *** GLOBAL VALIDATION RESULT = FAILED \n",
+      "stderr": ""
+    },
+    {
+      "invoice": "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/final_invoice_with_prepayment.xml",
+      "sdk_status": "PASSED",
+      "poc_selected_checks_pass": true,
+      "agreement": true,
+      "failed_rule_ids": [],
+      "sdk_rule_ids": [],
+      "only_sdk": [],
+      "only_engine": [],
+      "command": [
+        "bash",
+        "scripts/zatca_sdk_validate.sh",
+        "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/final_invoice_with_prepayment.xml"
+      ],
+      "returncode": 0,
+      "stdout": "********** Welcome to ZATCA E-Invoice Java SDK 3.0.8 *********************\nThis SDK uses Java to call the SDK (jar) passing it an invoice XML file.\nIt can take a Standard or Simplified XML, Credit Note, or Debit Note.\nIt returns if the validation is successful or shows errors where the XML validation fails.\nIt checks for syntax and content as well.\n\n****************************************************************\n2026-11-29 20:20:27,033 [INFO] XsdValidator - Validate XSD for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/final_invoice_with_prepayment.xml\n2026-11-29 20:20:27,328 [INFO] ValidationProcessorImpl - [XSD] validation result : PASSED\n2026-11-29 20:20:27,329 [INFO] SchematronValidator - Validate Schematron using /Users/maramal-zahrani/Desktop/zatca-envoice-sdk-203/Data/Rules/schematrons/CEN-EN16931-UBL.xsl for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/final_invoice_with_prepayment.xml\n2026-11-29 20:20:27,958 [INFO] ValidationProcessorImpl - [EN] validation result : PASSED\n2026-11-29 20:20:27,958 [INFO] SchematronValidator - Validate Schematron using /Users/maramal-zahrani/Desktop/zatca-envoice-sdk-203/Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/final_invoice_with_prepayment.xml\n2026-11-29 20:20:28,079 [INFO] ValidationProcessorImpl - [KSA] validation result : PASSED\n2026-11-29 20:20:28,103 [INFO] ValidationProcessorImpl - [PIH] validation result : PASSED\n2026-11-29 20:20:28,103 [INFO] InvoiceValidationService -  *** GLOBAL VALIDATION RESULT = PASSED \n",
+      "stderr": ""
+    },
+    {
+      "invoice": "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/foreign_currency.xml",
+      "sdk_status": "PASSED",
+      "poc_selected_checks_pass": true,
+      "agreement": true,
+      "failed_rule_ids": [],
+      "sdk_rule_ids": [],
+      "only_sdk": [],
+      "only_engine": [],
+      "command": [
+        "bash",
+        "scripts/zatca_sdk_validate.sh",
+        "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/foreign_currency.xml"
+      ],
+      "returncode": 0,
+      "stdout": "********** Welcome to ZATCA E-Invoice Java SDK 3.0.8 *********************\nThis SDK uses Java to call the SDK (jar) passing it an invoice XML file.\nIt can take a Standard or Simplified XML, Credit Note, or Debit Note.\nIt returns if the validation is successful or shows errors where the XML validation fails.\nIt checks for syntax and content as well.\n\n****************************************************************\n2026-11-29 20:20:28,412 [INFO] XsdValidator - Validate XSD for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/foreign_currency.xml\n2026-11-29 20:20:28,688 [INFO] ValidationProcessorImpl - [XSD] validation result : PASSED\n2026-11-29 20:20:28,689 [INFO] SchematronValidator - Validate Schematron using /Users/maramal-zahrani/Desktop/zatca-envoice-sdk-203/Data/Rules/schematrons/CEN-EN16931-UBL.xsl for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/foreign_currency.xml\n2026-11-29 20:20:29,276 [INFO] ValidationProcessorImpl - [EN] validation result : PASSED\n2026-11-29 20:20:29,276 [INFO] SchematronValidator - Validate Schematron using /Users/maramal-zahrani/Desktop/zatca-envoice-sdk-203/Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/foreign_currency.xml\n2026-11-29 20:20:29,413 [INFO] ValidationProcessorImpl - [KSA] validation result : PASSED\n2026-11-29 20:20:29,439 [INFO] ValidationProcessorImpl - [PIH] validation result : PASSED\n2026-11-29 20:20:29,439 [INFO] InvoiceValidationService -  *** GLOBAL VALIDATION RESULT = PASSED \n",
+      "stderr": ""
+    },
+    {
+      "invoice": "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/line_allowance_charge.xml",
+      "sdk_status": "FAILED",
+      "poc_selected_checks_pass": true,
+      "agreement": false,
+      "failed_rule_ids": [],
+      "sdk_rule_ids": [],
+      "only_sdk": [],
+      "only_engine": [],
+      "command": [
+        "bash",
+        "scripts/zatca_sdk_validate.sh",
+        "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/line_allowance_charge.xml"
+      ],
+      "returncode": 0,
+      "stdout": "********** Welcome to ZATCA E-Invoice Java SDK 3.0.8 *********************\nThis SDK uses Java to call the SDK (jar) passing it an invoice XML file.\nIt can take a Standard or Simplified XML, Credit Note, or Debit Note.\nIt returns if the validation is successful or shows errors where the XML validation fails.\nIt checks for syntax and content as well.\n\n****************************************************************\n2026-11-29 20:20:29,746 [INFO] XsdValidator - Validate XSD for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/line_allowance_charge.xml\n2026-11-29 20:20:30,037 [INFO] ValidationProcessorImpl - [XSD] validation result : PASSED\n2026-11-29 20:20:30,038 [INFO] SchematronValidator - Validate Schematron using /Users/maramal-zahrani/Desktop/zatca-envoice-sdk-203/Data/Rules/schematrons/CEN-EN16931-UBL.xsl for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/line_allowance_charge.xml\n2026-11-29 20:20:30,548 [INFO] ValidationProcessorImpl - [EN] validation result : PASSED\n2026-11-29 20:20:30,548 [INFO] SchematronValidator - Validate Schematron using /Users/maramal-zahrani/Desktop/zatca-envoice-sdk-203/Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/line_allowance_charge.xml\n2026-11-29 20:20:30,674 [ERROR] SchematronValidator - Error Happen : A sequence of more than one item is not allowed as the first argument of fn:string-length() (\"100.00\", \"25.00\") \n2026-11-29 20:20:30,674 [INFO] ValidationProcessorImpl - [KSA] validation result : FAILED\n2026-11-29 20:20:30,674 [ERROR] ValidationProcessorImpl - ksa validation errors : \n2026-11-29 20:20:30,674 [ERROR] ValidationProcessorImpl - CODE : SaxonApiException, MESSAGE : A sequence of more than one item is not allowed as the first argument of fn:string-length() (\"100.00\", \"25.00\") \n2026-11-29 20:20:30,674 [INFO] InvoiceValidationService -  *** GLOBAL VALIDATION RESULT = FAILED \n",
+      "stderr": "Type error at char 88 in expression in xsl:if/@test on line 2943 column 160 of 20210819_ZATCA_E-invoice_Validation_Rules.xsl:\n  XPTY0004  A sequence of more than one item is not allowed as the first argument of\n  fn:string-length() (\"100.00\", \"25.00\") \n  In template rule with match=\"/ubl:Invoice\" on line 2900 of 20210819_ZATCA_E-invoice_Validation_Rules.xsl\n     invoked by xsl:next-match at file:/Users/maramal-zahrani/Desktop/zatca-envoice-sdk-203/Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl#547\n  In template rule with match=\"/ubl:Invoice \" on line 333 of 20210819_ZATCA_E-invoice_Validation_Rules.xsl\n     invoked by built-in template rule (text-only)\n  In template rule with match=\"/\" on line 42 of 20210819_ZATCA_E-invoice_Validation_Rules.xsl\n     invoked by xsl:apply-templates at file:/Users/maramal-zahrani/Desktop/zatca-envoice-sdk-203/Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl#331\nat template d7e29 on line 123 of 20210819_ZATCA_E-invoice_Validation_Rules.xsl:\n     invoked by xsl:call-template at file:/Users/maramal-zahrani/Desktop/zatca-envoice-sdk-203/Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl#81\n  In template rule with match=\"/\" on line 42 of 20210819_ZATCA_E-invoice_Validation_Rules.xsl\n"
+    },
+    {
+      "invoice": "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/mixed_categories.xml",
+      "sdk_status": "FAILED",
+      "poc_selected_checks_pass": true,
+      "agreement": false,
+      "failed_rule_ids": [],
+      "sdk_rule_ids": [
+        "BR-O-02",
+        "BR-O-05",
+        "BR-O-11",
+        "BR-O-12",
+        "BR-S-10"
+      ],
+      "only_sdk": [
+        "BR-O-02",
+        "BR-O-05",
+        "BR-O-11",
+        "BR-O-12",
+        "BR-S-10"
+      ],
+      "only_engine": [],
+      "command": [
+        "bash",
+        "scripts/zatca_sdk_validate.sh",
+        "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/mixed_categories.xml"
+      ],
+      "returncode": 0,
+      "stdout": "********** Welcome to ZATCA E-Invoice Java SDK 3.0.8 *********************\nThis SDK uses Java to call the SDK (jar) passing it an invoice XML file.\nIt can take a Standard or Simplified XML, Credit Note, or Debit Note.\nIt returns if the validation is successful or shows errors where the XML validation fails.\nIt checks for syntax and content as well.\n\n****************************************************************\n2026-11-29 20:20:30,995 [INFO] XsdValidator - Validate XSD for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/mixed_categories.xml\n2026-11-29 20:20:31,335 [INFO] ValidationProcessorImpl - [XSD] validation result : PASSED\n2026-11-29 20:20:31,336 [INFO] SchematronValidator - Validate Schematron using /Users/maramal-zahrani/Desktop/zatca-envoice-sdk-203/Data/Rules/schematrons/CEN-EN16931-UBL.xsl for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/mixed_categories.xml\n2026-11-29 20:20:32,009 [INFO] ValidationProcessorImpl - [EN] validation result : FAILED\n2026-11-29 20:20:32,010 [ERROR] ValidationProcessorImpl - en validation errors : \n2026-11-29 20:20:32,010 [ERROR] ValidationProcessorImpl - CODE : BR-O-05, MESSAGE : [BR-O-05]-An Invoice line (BG-2525) where the VAT category code (BT-151151) is \"Not subject to VAT\" shall not contain an Invoiced item VAT rate (BT-152152).\n2026-11-29 20:20:32,010 [ERROR] ValidationProcessorImpl - CODE : BR-O-02, MESSAGE : [BR-O-02]-An Invoice that contains an Invoice line (BG-25) where the Invoiced item VAT category code (BT-151) is \"Not subject to VAT\"\" shall not contain the Seller VAT registration number (BT-31), or the Buyer VAT registration number (BT-48).\n2026-11-29 20:20:32,010 [ERROR] ValidationProcessorImpl - CODE : BR-O-12, MESSAGE : [BR-O-12]-An Invoice that contains a VAT breakdown group (BG-23) with a VAT category code (BT-118) \"Not subject to VAT\" shall not contain an Invoice line (BG-25) where the Invoiced item VAT category code (BT-151) is not \"Not subject to VAT\".\n2026-11-29 20:20:32,010 [ERROR] ValidationProcessorImpl - CODE : BR-O-11, MESSAGE : [BR-O-11]-An Invoice that contains a VAT breakdown group (BG-23) with a VAT category code (BT-118) \"Not subject to VAT\" shall not contain other VAT breakdown groups (BG-23).\n2026-11-29 20:20:32,010 [ERROR] ValidationProcessorImpl - CODE : BR-S-10, MESSAGE : [BR-S-10]-A VAT breakdown (BG-23) with VAT Category code (BT-118) \"Standard rate\" shall not have a VAT exemption reason code (BT-121) or VAT exemption reason text (BT-120).\n2026-11-29 20:20:32,010 [INFO] InvoiceValidationService -  *** GLOBAL VALIDATION RESULT = FAILED \n",
+      "stderr": ""
+    },
+    {
+      "invoice": "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/prepayment_invoice.xml",
+      "sdk_status": "FAILED",
+      "poc_selected_checks_pass": true,
+      "agreement": false,
+      "failed_rule_ids": [],
+      "sdk_rule_ids": [
+        "BR-KSA-05"
+      ],
+      "only_sdk": [
+        "BR-KSA-05"
+      ],
+      "only_engine": [],
+      "command": [
+        "bash",
+        "scripts/zatca_sdk_validate.sh",
+        "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/prepayment_invoice.xml"
+      ],
+      "returncode": 0,
+      "stdout": "********** Welcome to ZATCA E-Invoice Java SDK 3.0.8 *********************\nThis SDK uses Java to call the SDK (jar) passing it an invoice XML file.\nIt can take a Standard or Simplified XML, Credit Note, or Debit Note.\nIt returns if the validation is successful or shows errors where the XML validation fails.\nIt checks for syntax and content as well.\n\n****************************************************************\n2026-11-29 20:20:32,335 [INFO] XsdValidator - Validate XSD for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/prepayment_invoice.xml\n2026-11-29 20:20:32,601 [INFO] ValidationProcessorImpl - [XSD] validation result : PASSED\n2026-11-29 20:20:32,601 [INFO] SchematronValidator - Validate Schematron using /Users/maramal-zahrani/Desktop/zatca-envoice-sdk-203/Data/Rules/schematrons/CEN-EN16931-UBL.xsl for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/prepayment_invoice.xml\n2026-11-29 20:20:33,175 [INFO] ValidationProcessorImpl - [EN] validation result : PASSED\n2026-11-29 20:20:33,175 [INFO] SchematronValidator - Validate Schematron using /Users/maramal-zahrani/Desktop/zatca-envoice-sdk-203/Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/prepayment_invoice.xml\n2026-11-29 20:20:33,341 [INFO] ValidationProcessorImpl - [KSA] validation result : FAILED\n2026-11-29 20:20:33,341 [ERROR] ValidationProcessorImpl - ksa validation errors : \n2026-11-29 20:20:33,341 [ERROR] ValidationProcessorImpl - CODE : BR-KSA-05, MESSAGE : [BR-KSA-05]-The invoice type code (BT-3) must be equal to one of value from the subset of UN/CEFACT code list 1001, D.16B agreed for KSA electronic invoices.\n2026-11-29 20:20:33,341 [INFO] InvoiceValidationService -  *** GLOBAL VALIDATION RESULT = FAILED \n",
+      "stderr": ""
+    },
+    {
+      "invoice": "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/simplified_credit_note.xml",
+      "sdk_status": "FAILED",
+      "poc_selected_checks_pass": true,
+      "agreement": false,
+      "failed_rule_ids": [],
+      "sdk_rule_ids": [
+        "BR-KSA-50"
+      ],
+      "only_sdk": [
+        "BR-KSA-50"
+      ],
+      "only_engine": [],
+      "command": [
+        "bash",
+        "scripts/zatca_sdk_validate.sh",
+        "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/simplified_credit_note.xml"
+      ],
+      "returncode": 0,
+      "stdout": "********** Welcome to ZATCA E-Invoice Java SDK 3.0.8 *********************\nThis SDK uses Java to call the SDK (jar) passing it an invoice XML file.\nIt can take a Standard or Simplified XML, Credit Note, or Debit Note.\nIt returns if the validation is successful or shows errors where the XML validation fails.\nIt checks for syntax and content as well.\n\n****************************************************************\n2026-11-29 20:20:33,690 [INFO] XsdValidator - Validate XSD for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/simplified_credit_note.xml\n2026-11-29 20:20:33,942 [INFO] ValidationProcessorImpl - [XSD] validation result : PASSED\n2026-11-29 20:20:33,942 [INFO] SchematronValidator - Validate Schematron using /Users/maramal-zahrani/Desktop/zatca-envoice-sdk-203/Data/Rules/schematrons/CEN-EN16931-UBL.xsl for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/simplified_credit_note.xml\n2026-11-29 20:20:34,577 [INFO] ValidationProcessorImpl - [EN] validation result : PASSED\n2026-11-29 20:20:34,578 [INFO] SchematronValidator - Validate Schematron using /Users/maramal-zahrani/Desktop/zatca-envoice-sdk-203/Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/simplified_credit_note.xml\n2026-11-29 20:20:34,739 [INFO] ValidationProcessorImpl - [KSA] validation result : FAILED\n2026-11-29 20:20:34,739 [ERROR] ValidationProcessorImpl - ksa validation errors : \n2026-11-29 20:20:34,739 [ERROR] ValidationProcessorImpl - CODE : BR-KSA-50, MESSAGE : [BR-KSA-50]-The line VAT amount (KSA-11) must be Invoice line net amount (BT-131) x (Line VAT rate (BT-152)/100).\n2026-11-29 20:20:34,739 [INFO] InvoiceValidationService -  *** GLOBAL VALIDATION RESULT = FAILED \n",
+      "stderr": ""
+    },
+    {
+      "invoice": "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/simplified_debit_note.xml",
+      "sdk_status": "NO_RESULT",
+      "poc_selected_checks_pass": true,
+      "agreement": false,
+      "failed_rule_ids": [],
+      "sdk_rule_ids": [],
+      "only_sdk": [],
+      "only_engine": [],
+      "command": [
+        "bash",
+        "scripts/zatca_sdk_validate.sh",
+        "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/simplified_debit_note.xml"
+      ],
+      "returncode": 0,
+      "stdout": "********** Welcome to ZATCA E-Invoice Java SDK 3.0.8 *********************\nThis SDK uses Java to call the SDK (jar) passing it an invoice XML file.\nIt can take a Standard or Simplified XML, Credit Note, or Debit Note.\nIt returns if the validation is successful or shows errors where the XML validation fails.\nIt checks for syntax and content as well.\n\n****************************************************************\n2026-11-29 20:20:35,100 [INFO] XsdValidator - Validate XSD for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/simplified_debit_note.xml\n2026-11-29 20:20:35,351 [INFO] ValidationProcessorImpl - [XSD] validation result : PASSED\n2026-11-29 20:20:35,352 [INFO] SchematronValidator - Validate Schematron using /Users/maramal-zahrani/Desktop/zatca-envoice-sdk-203/Data/Rules/schematrons/CEN-EN16931-UBL.xsl for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/simplified_debit_note.xml\n2026-11-29 20:20:36,127 [INFO] ValidationProcessorImpl - [EN] validation result : PASSED\n2026-11-29 20:20:36,127 [INFO] SchematronValidator - Validate Schematron using /Users/maramal-zahrani/Desktop/zatca-envoice-sdk-203/Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/simplified_debit_note.xml\n2026-11-29 20:20:36,414 [INFO] ValidationProcessorImpl - [KSA] validation result : PASSED\n2026-11-29 20:20:36,500 [ERROR] QrGenerationService - failed to generate qr [unable to get signature from invoice]\n2026-11-29 20:20:36,500 [ERROR] InvoiceValidationService - failed to validate invoice - null\n",
+      "stderr": ""
+    },
+    {
+      "invoice": "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/simplified_invoice.xml",
+      "sdk_status": "FAILED",
+      "poc_selected_checks_pass": true,
+      "agreement": false,
+      "failed_rule_ids": [],
+      "sdk_rule_ids": [
+        "BR-KSA-50"
+      ],
+      "only_sdk": [
+        "BR-KSA-50"
+      ],
+      "only_engine": [],
+      "command": [
+        "bash",
+        "scripts/zatca_sdk_validate.sh",
+        "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/simplified_invoice.xml"
+      ],
+      "returncode": 0,
+      "stdout": "********** Welcome to ZATCA E-Invoice Java SDK 3.0.8 *********************\nThis SDK uses Java to call the SDK (jar) passing it an invoice XML file.\nIt can take a Standard or Simplified XML, Credit Note, or Debit Note.\nIt returns if the validation is successful or shows errors where the XML validation fails.\nIt checks for syntax and content as well.\n\n****************************************************************\n2026-11-29 20:20:36,901 [INFO] XsdValidator - Validate XSD for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/simplified_invoice.xml\n2026-11-29 20:20:37,191 [INFO] ValidationProcessorImpl - [XSD] validation result : PASSED\n2026-11-29 20:20:37,192 [INFO] SchematronValidator - Validate Schematron using /Users/maramal-zahrani/Desktop/zatca-envoice-sdk-203/Data/Rules/schematrons/CEN-EN16931-UBL.xsl for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/simplified_invoice.xml\n2026-11-29 20:20:37,873 [INFO] ValidationProcessorImpl - [EN] validation result : PASSED\n2026-11-29 20:20:37,873 [INFO] SchematronValidator - Validate Schematron using /Users/maramal-zahrani/Desktop/zatca-envoice-sdk-203/Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/simplified_invoice.xml\n2026-11-29 20:20:38,092 [INFO] ValidationProcessorImpl - [KSA] validation result : FAILED\n2026-11-29 20:20:38,092 [ERROR] ValidationProcessorImpl - ksa validation errors : \n2026-11-29 20:20:38,093 [ERROR] ValidationProcessorImpl - CODE : BR-KSA-50, MESSAGE : [BR-KSA-50]-The line VAT amount (KSA-11) must be Invoice line net amount (BT-131) x (Line VAT rate (BT-152)/100).\n2026-11-29 20:20:38,093 [INFO] InvoiceValidationService -  *** GLOBAL VALIDATION RESULT = FAILED \n",
+      "stderr": ""
+    },
+    {
+      "invoice": "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/simplified_private_education.xml",
+      "sdk_status": "NO_RESULT",
+      "poc_selected_checks_pass": true,
+      "agreement": false,
+      "failed_rule_ids": [],
+      "sdk_rule_ids": [],
+      "only_sdk": [],
+      "only_engine": [],
+      "command": [
+        "bash",
+        "scripts/zatca_sdk_validate.sh",
+        "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/simplified_private_education.xml"
+      ],
+      "returncode": 0,
+      "stdout": "********** Welcome to ZATCA E-Invoice Java SDK 3.0.8 *********************\nThis SDK uses Java to call the SDK (jar) passing it an invoice XML file.\nIt can take a Standard or Simplified XML, Credit Note, or Debit Note.\nIt returns if the validation is successful or shows errors where the XML validation fails.\nIt checks for syntax and content as well.\n\n****************************************************************\n2026-11-29 20:20:38,424 [INFO] XsdValidator - Validate XSD for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/simplified_private_education.xml\n2026-11-29 20:20:38,729 [INFO] ValidationProcessorImpl - [XSD] validation result : PASSED\n2026-11-29 20:20:38,730 [INFO] SchematronValidator - Validate Schematron using /Users/maramal-zahrani/Desktop/zatca-envoice-sdk-203/Data/Rules/schematrons/CEN-EN16931-UBL.xsl for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/simplified_private_education.xml\n2026-11-29 20:20:39,333 [INFO] ValidationProcessorImpl - [EN] validation result : PASSED\n2026-11-29 20:20:39,333 [INFO] SchematronValidator - Validate Schematron using /Users/maramal-zahrani/Desktop/zatca-envoice-sdk-203/Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/simplified_private_education.xml\n2026-11-29 20:20:39,476 [INFO] ValidationProcessorImpl - [KSA] validation result : PASSED\n2026-11-29 20:20:39,511 [ERROR] QrGenerationService - failed to generate qr [unable to get signature from invoice]\n2026-11-29 20:20:39,511 [ERROR] InvoiceValidationService - failed to validate invoice - null\n",
+      "stderr": ""
+    },
+    {
+      "invoice": "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/simplified_summary.xml",
+      "sdk_status": "FAILED",
+      "poc_selected_checks_pass": true,
+      "agreement": false,
+      "failed_rule_ids": [],
+      "sdk_rule_ids": [
+        "BR-KSA-50"
+      ],
+      "only_sdk": [
+        "BR-KSA-50"
+      ],
+      "only_engine": [],
+      "command": [
+        "bash",
+        "scripts/zatca_sdk_validate.sh",
+        "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/simplified_summary.xml"
+      ],
+      "returncode": 0,
+      "stdout": "********** Welcome to ZATCA E-Invoice Java SDK 3.0.8 *********************\nThis SDK uses Java to call the SDK (jar) passing it an invoice XML file.\nIt can take a Standard or Simplified XML, Credit Note, or Debit Note.\nIt returns if the validation is successful or shows errors where the XML validation fails.\nIt checks for syntax and content as well.\n\n****************************************************************\n2026-11-29 20:20:39,844 [INFO] XsdValidator - Validate XSD for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/simplified_summary.xml\n2026-11-29 20:20:40,164 [INFO] ValidationProcessorImpl - [XSD] validation result : PASSED\n2026-11-29 20:20:40,165 [INFO] SchematronValidator - Validate Schematron using /Users/maramal-zahrani/Desktop/zatca-envoice-sdk-203/Data/Rules/schematrons/CEN-EN16931-UBL.xsl for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/simplified_summary.xml\n2026-11-29 20:20:40,741 [INFO] ValidationProcessorImpl - [EN] validation result : PASSED\n2026-11-29 20:20:40,741 [INFO] SchematronValidator - Validate Schematron using /Users/maramal-zahrani/Desktop/zatca-envoice-sdk-203/Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/simplified_summary.xml\n2026-11-29 20:20:40,870 [INFO] ValidationProcessorImpl - [KSA] validation result : FAILED\n2026-11-29 20:20:40,871 [ERROR] ValidationProcessorImpl - ksa validation errors : \n2026-11-29 20:20:40,871 [ERROR] ValidationProcessorImpl - CODE : BR-KSA-50, MESSAGE : [BR-KSA-50]-The line VAT amount (KSA-11) must be Invoice line net amount (BT-131) x (Line VAT rate (BT-152)/100).\n2026-11-29 20:20:40,871 [INFO] InvoiceValidationService -  *** GLOBAL VALIDATION RESULT = FAILED \n",
+      "stderr": ""
+    },
+    {
+      "invoice": "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/standard_credit_note.xml",
+      "sdk_status": "PASSED",
+      "poc_selected_checks_pass": true,
+      "agreement": true,
+      "failed_rule_ids": [],
+      "sdk_rule_ids": [],
+      "only_sdk": [],
+      "only_engine": [],
+      "command": [
+        "bash",
+        "scripts/zatca_sdk_validate.sh",
+        "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/standard_credit_note.xml"
+      ],
+      "returncode": 0,
+      "stdout": "********** Welcome to ZATCA E-Invoice Java SDK 3.0.8 *********************\nThis SDK uses Java to call the SDK (jar) passing it an invoice XML file.\nIt can take a Standard or Simplified XML, Credit Note, or Debit Note.\nIt returns if the validation is successful or shows errors where the XML validation fails.\nIt checks for syntax and content as well.\n\n****************************************************************\n2026-11-29 20:20:41,159 [INFO] XsdValidator - Validate XSD for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/standard_credit_note.xml\n2026-11-29 20:20:41,438 [INFO] ValidationProcessorImpl - [XSD] validation result : PASSED\n2026-11-29 20:20:41,439 [INFO] SchematronValidator - Validate Schematron using /Users/maramal-zahrani/Desktop/zatca-envoice-sdk-203/Data/Rules/schematrons/CEN-EN16931-UBL.xsl for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/standard_credit_note.xml\n2026-11-29 20:20:42,073 [INFO] ValidationProcessorImpl - [EN] validation result : PASSED\n2026-11-29 20:20:42,073 [INFO] SchematronValidator - Validate Schematron using /Users/maramal-zahrani/Desktop/zatca-envoice-sdk-203/Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/standard_credit_note.xml\n2026-11-29 20:20:42,223 [INFO] ValidationProcessorImpl - [KSA] validation result : PASSED\n2026-11-29 20:20:42,251 [INFO] ValidationProcessorImpl - [PIH] validation result : PASSED\n2026-11-29 20:20:42,251 [INFO] InvoiceValidationService -  *** GLOBAL VALIDATION RESULT = PASSED \n",
+      "stderr": ""
+    },
+    {
+      "invoice": "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/standard_debit_note.xml",
+      "sdk_status": "PASSED",
+      "poc_selected_checks_pass": true,
+      "agreement": true,
+      "failed_rule_ids": [],
+      "sdk_rule_ids": [],
+      "only_sdk": [],
+      "only_engine": [],
+      "command": [
+        "bash",
+        "scripts/zatca_sdk_validate.sh",
+        "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/standard_debit_note.xml"
+      ],
+      "returncode": 0,
+      "stdout": "********** Welcome to ZATCA E-Invoice Java SDK 3.0.8 *********************\nThis SDK uses Java to call the SDK (jar) passing it an invoice XML file.\nIt can take a Standard or Simplified XML, Credit Note, or Debit Note.\nIt returns if the validation is successful or shows errors where the XML validation fails.\nIt checks for syntax and content as well.\n\n****************************************************************\n2026-11-29 20:20:42,563 [INFO] XsdValidator - Validate XSD for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/standard_debit_note.xml\n2026-11-29 20:20:42,826 [INFO] ValidationProcessorImpl - [XSD] validation result : PASSED\n2026-11-29 20:20:42,828 [INFO] SchematronValidator - Validate Schematron using /Users/maramal-zahrani/Desktop/zatca-envoice-sdk-203/Data/Rules/schematrons/CEN-EN16931-UBL.xsl for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/standard_debit_note.xml\n2026-11-29 20:20:43,385 [INFO] ValidationProcessorImpl - [EN] validation result : PASSED\n2026-11-29 20:20:43,385 [INFO] SchematronValidator - Validate Schematron using /Users/maramal-zahrani/Desktop/zatca-envoice-sdk-203/Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/standard_debit_note.xml\n2026-11-29 20:20:43,510 [INFO] ValidationProcessorImpl - [KSA] validation result : PASSED\n2026-11-29 20:20:43,537 [INFO] ValidationProcessorImpl - [PIH] validation result : PASSED\n2026-11-29 20:20:43,537 [INFO] InvoiceValidationService -  *** GLOBAL VALIDATION RESULT = PASSED \n",
+      "stderr": ""
+    },
+    {
+      "invoice": "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/standard_invoice.xml",
+      "sdk_status": "PASSED",
+      "poc_selected_checks_pass": true,
+      "agreement": true,
+      "failed_rule_ids": [],
+      "sdk_rule_ids": [],
+      "only_sdk": [],
+      "only_engine": [],
+      "command": [
+        "bash",
+        "scripts/zatca_sdk_validate.sh",
+        "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/standard_invoice.xml"
+      ],
+      "returncode": 0,
+      "stdout": "********** Welcome to ZATCA E-Invoice Java SDK 3.0.8 *********************\nThis SDK uses Java to call the SDK (jar) passing it an invoice XML file.\nIt can take a Standard or Simplified XML, Credit Note, or Debit Note.\nIt returns if the validation is successful or shows errors where the XML validation fails.\nIt checks for syntax and content as well.\n\n****************************************************************\n2026-11-29 20:20:43,841 [INFO] XsdValidator - Validate XSD for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/standard_invoice.xml\n2026-11-29 20:20:44,108 [INFO] ValidationProcessorImpl - [XSD] validation result : PASSED\n2026-11-29 20:20:44,109 [INFO] SchematronValidator - Validate Schematron using /Users/maramal-zahrani/Desktop/zatca-envoice-sdk-203/Data/Rules/schematrons/CEN-EN16931-UBL.xsl for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/standard_invoice.xml\n2026-11-29 20:20:44,612 [INFO] ValidationProcessorImpl - [EN] validation result : PASSED\n2026-11-29 20:20:44,612 [INFO] SchematronValidator - Validate Schematron using /Users/maramal-zahrani/Desktop/zatca-envoice-sdk-203/Data/Rules/schematrons/20210819_ZATCA_E-invoice_Validation_Rules.xsl for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/standard_invoice.xml\n2026-11-29 20:20:44,787 [INFO] ValidationProcessorImpl - [KSA] validation result : PASSED\n2026-11-29 20:20:44,815 [INFO] ValidationProcessorImpl - [PIH] validation result : PASSED\n2026-11-29 20:20:44,815 [INFO] InvoiceValidationService -  *** GLOBAL VALIDATION RESULT = PASSED \n",
+      "stderr": ""
+    },
+    {
+      "invoice": "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/with_document_allowance_and_charge.xml",
+      "sdk_status": "FAILED",
+      "poc_selected_checks_pass": true,
+      "agreement": false,
+      "failed_rule_ids": [],
+      "sdk_rule_ids": [],
+      "only_sdk": [],
+      "only_engine": [],
+      "command": [
+        "bash",
+        "scripts/zatca_sdk_validate.sh",
+        "/Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/with_document_allowance_and_charge.xml"
+      ],
+      "returncode": 0,
+      "stdout": "********** Welcome to ZATCA E-Invoice Java SDK 3.0.8 *********************\nThis SDK uses Java to call the SDK (jar) passing it an invoice XML file.\nIt can take a Standard or Simplified XML, Credit Note, or Debit Note.\nIt returns if the validation is successful or shows errors where the XML validation fails.\nIt checks for syntax and content as well.\n\n****************************************************************\n2026-11-29 20:20:45,135 [INFO] XsdValidator - Validate XSD for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/with_document_allowance_and_charge.xml\n2026-11-29 20:20:45,442 [INFO] ValidationProcessorImpl - [XSD] validation result : PASSED\n2026-11-29 20:20:45,443 [INFO] SchematronValidator - Validate Schematron using /Users/maramal-zahrani/Desktop/zatca-envoice-sdk-203/Data/Rules/schematrons/CEN-EN16931-UBL.xsl for invoice : /Users/maramal-zahrani/Desktop/zatca-compliance-agent/external_fixtures/zatca_sdk/generated/with_document_allowance_and_charge.xml\n2026-11-29 20:20:45,970 [ERROR] SchematronValidator - Error Happen : A sequence of more than one item is not allowed as the first argument of fn:string-length() (\"false\", \"true\") \n2026-11-29 20:20:45,970 [INFO] ValidationProcessorImpl - [EN] validation result : FAILED\n2026-11-29 20:20:45,970 [ERROR] ValidationProcessorImpl - en validation errors : \n2026-11-29 20:20:45,971 [ERROR] ValidationProcessorImpl - CODE : SaxonApiException, MESSAGE : A sequence of more than one item is not allowed as the first argument of fn:string-length() (\"false\", \"true\") \n2026-11-29 20:20:45,971 [INFO] InvoiceValidationService -  *** GLOBAL VALIDATION RESULT = FAILED \n",
+      "stderr": "Type error at char 16 in expression in xsl:if/@test on line 957 column 944 of CEN-EN16931-UBL.xsl:\n  XPTY0004  A sequence of more than one item is not allowed as the first argument of\n  fn:string-length() (\"false\", \"true\") \n  In template rule with match=\"/ubl:Invoice \" on line 493 of CEN-EN16931-UBL.xsl\n     invoked by built-in template rule (text-only)\n  In template rule with match=\"/\" on line 36 of CEN-EN16931-UBL.xsl\n     invoked by xsl:apply-templates at file:/Users/maramal-zahrani/Desktop/zatca-envoice-sdk-203/Data/Rules/schematrons/CEN-EN16931-UBL.xsl#151\nat template d7e42 on line 109 of CEN-EN16931-UBL.xsl:\n     invoked by xsl:call-template at file:/Users/maramal-zahrani/Desktop/zatca-envoice-sdk-203/Data/Rules/schematrons/CEN-EN16931-UBL.xsl#75\n  In template rule with match=\"/\" on line 36 of CEN-EN16931-UBL.xsl\n"
+    }
+  ]
+}

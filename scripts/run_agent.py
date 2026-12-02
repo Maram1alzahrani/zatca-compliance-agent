@@ -19,7 +19,7 @@ from src.agent import ComplianceAgent, OpenAIExplanationProvider  # noqa: E402
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run the grounded compliance analysis and proposal workflow.")
     parser.add_argument("invoice", type=Path)
-    parser.add_argument("--validation-date", type=date.fromisoformat, required=True)
+    parser.add_argument("--validation-date", type=date.fromisoformat, default=date.today())
     parser.add_argument("--llm", action="store_true", help="Use the optional OpenAI structured narrative adapter.")
     parser.add_argument("--model", help="Explicit OpenAI model name; required with --llm.")
     parser.add_argument("--language", choices=("ar", "en"), default="ar")
@@ -31,7 +31,7 @@ def main() -> None:
         args.invoice,
         validation_date=args.validation_date,
     )
-    print(json.dumps(result.to_dict(), ensure_ascii=False, indent=2))
+    print(json.dumps(result.to_dict(), ensure_ascii=False, indent=2, default=str))
 
 
 if __name__ == "__main__":

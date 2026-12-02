@@ -1,4 +1,4 @@
-"""Adapter for comparing selected POC checks with an external ZATCA SDK result.
+"""Compare this engine with the official ZATCA SDK on the same XML files.
 
 This module does not package, download, or redistribute the SDK. The caller supplies
 an installed SDK command template and invoice fixtures obtained independently from
@@ -19,8 +19,9 @@ from typing import Iterable
 from src.validators import CheckStatus, validate_invoice
 
 
+_RULE_ID = re.compile(r"\b(BR-(?:KSA-)?[A-Z0-9]+(?:-[A-Z0-9]+)*)\b")
 _GLOBAL_RESULT = re.compile(
-    r"GLOBAL\s+VALIDATION\s+RESULT\s*-\s*(PASSED|FAILED)",
+    r"GLOBAL\s+VALIDATION\s+RESULT\s*[-=:]\s*(PASSED|FAILED)",
     re.IGNORECASE,
 )
 
@@ -32,6 +33,7 @@ class SdkOracleResult:
     poc_selected_checks_pass: bool
     agreement: bool
     failed_rule_ids: tuple[str, ...]
+    sdk_rule_ids: tuple[str, ...]
     command: tuple[str, ...]
     returncode: int
     stdout: str
@@ -44,6 +46,9 @@ class SdkOracleResult:
             "poc_selected_checks_pass": self.poc_selected_checks_pass,
             "agreement": self.agreement,
             "failed_rule_ids": list(self.failed_rule_ids),
+            "sdk_rule_ids": list(self.sdk_rule_ids),
+            "only_sdk": sorted(set(self.sdk_rule_ids) - set(self.failed_rule_ids)),
+            "only_engine": sorted(set(self.failed_rule_ids) - set(self.sdk_rule_ids)),
             "command": list(self.command),
             "returncode": self.returncode,
             "stdout": self.stdout,
@@ -62,12 +67,18 @@ def parse_sdk_global_result(output: str) -> str:
     return next(iter(normalized))
 
 
+def parse_sdk_rule_ids(output: str) -> tuple[str, ...]:
+    """Rule identifiers mentioned in SDK output (errors and warnings)."""
+    return tuple(sorted(set(_RULE_ID.findall(output))))
+
+
 def build_sdk_command(command_template: str, invoice_path: Path) -> tuple[str, ...]:
     """Build a safe argv list from a template containing exactly one {invoice} token."""
     if command_template.count("{invoice}") != 1:
         raise ValueError("SDK command template must contain exactly one {invoice} placeholder.")
-    rendered = command_template.replace("{invoice}", str(Path(invoice_path).resolve()))
-    return tuple(shlex.split(rendered))
+    # Split the template first so a path containing spaces stays one argument.
+    invoice = str(Path(invoice_path).resolve())
+    return tuple(token.replace("{invoice}", invoice) for token in shlex.split(command_template))
 
 
 def run_sdk_oracle(
@@ -87,7 +98,10 @@ def run_sdk_oracle(
         timeout=timeout_seconds,
     )
     combined = "\n".join(part for part in (completed.stdout, completed.stderr) if part)
-    sdk_status = parse_sdk_global_result(combined)
+    try:
+        sdk_status = parse_sdk_global_result(combined)
+    except ValueError:
+        sdk_status = "NO_RESULT"  # the SDK crashed or printed no verdict; output is kept for review
 
     report = validate_invoice(invoice_path, validation_date=validation_date)
     failed_rule_ids = tuple(
@@ -100,6 +114,7 @@ def run_sdk_oracle(
         poc_selected_checks_pass=report.selected_checks_pass,
         agreement=sdk_pass == report.selected_checks_pass,
         failed_rule_ids=failed_rule_ids,
+        sdk_rule_ids=parse_sdk_rule_ids(combined),
         command=command,
         returncode=completed.returncode,
         stdout=completed.stdout,
@@ -136,12 +151,13 @@ def summarize(results: Iterable[SdkOracleResult]) -> dict:
 def write_benchmark_result(path: Path, results: Iterable[SdkOracleResult]) -> None:
     items = list(results)
     payload = {
-        "schema_version": "1.0.0",
+        "schema_version": "2.0.0",
         "oracle": "ZATCA SDK local execution",
         "interpretation": (
-            "Agreement compares the SDK global validation result with whether this POC "
-            "passes its selected checks. Disagreement does not by itself identify which "
-            "system is wrong because the POC intentionally covers only a subset of ZATCA rules."
+            "Agreement compares the SDK global result with this engine's overall result. "
+            "Rule-level differences list rule IDs the SDK printed but this engine did not flag "
+            "(only_sdk) and the reverse (only_engine). The SDK prints warnings as well as errors, "
+            "so only_sdk can include warnings."
         ),
         "summary": summarize(items),
         "cases": [item.to_dict() for item in items],
@@ -156,6 +172,7 @@ __all__ = [
     "SdkOracleResult",
     "build_sdk_command",
     "parse_sdk_global_result",
+    "parse_sdk_rule_ids",
     "run_sdk_oracle",
     "summarize",
     "write_benchmark_result",

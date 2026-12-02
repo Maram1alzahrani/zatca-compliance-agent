@@ -1,6 +1,5 @@
 """Secure XML parsers."""
 
-from .ubl_invoice import ParseOutcome, parse_invoice
+from .ubl_invoice import NS, ParseOutcome, parse_bytes, parse_invoice, secure_parser
 
-__all__ = ["ParseOutcome", "parse_invoice"]
-
+__all__ = ["NS", "ParseOutcome", "parse_bytes", "parse_invoice", "secure_parser"]

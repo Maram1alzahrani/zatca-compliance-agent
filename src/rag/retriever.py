@@ -1,9 +1,13 @@
-"""Small-corpus verified evidence retrieval without validation side effects."""
+"""Evidence retrieval over the official catalog.
+
+The corpus is built in memory from kb/catalog/*.json, which the catalog loader
+binds by SHA-256 to the ZATCA source files. Exact rule-ID lookup is the primary
+path (validators already return official IDs); BM25 lexical search with an
+Arabic-to-English query glossary supports exploratory questions.
+"""
 
 from __future__ import annotations
 
-import hashlib
-import json
 import math
 import re
 import unicodedata
@@ -13,19 +17,21 @@ from urllib.parse import urlparse
 
 import yaml
 
-from src.rag.models import RetrievalHit, RetrievalResponse, RuleEvidence
+from src.rag.models import EvidenceSource, RelatedTerm, RetrievalHit, RetrievalResponse, RuleEvidence
+from src.validators.catalog import data_dictionary, documents, official_rules, sdk_severity, security_requirements, xsd_source
+from src.validators.coverage import NOT_IMPLEMENTED
+from src.validators.engine import XSD_RULE_ID
+from src.validators.registry import REGISTRY
 
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_CORPUS = ROOT / "kb" / "index" / "retrieval_corpus.jsonl"
-DEFAULT_INDEX = ROOT / "kb" / "index" / "rule_index.json"
-DEFAULT_ALIASES = ROOT / "kb" / "index" / "retrieval_aliases.yaml"
-TOKEN_PATTERN = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*|[\u0600-\u06ff]+", re.IGNORECASE)
-ARABIC_DIACRITICS = re.compile(r"[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed]")
+DEFAULT_GLOSSARY = ROOT / "kb" / "catalog" / "arabic_query_glossary.yaml"
+TOKEN_PATTERN = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*|[؀-ۿ]+", re.IGNORECASE)
+ARABIC_DIACRITICS = re.compile(r"[ؐ-ًؚ-ٰٟۖ-ۭ]")
 
 
 class RetrievalError(ValueError):
-    """Raised when verified retrieval inputs or artifacts violate their contract."""
+    """Raised when retrieval inputs or catalog artefacts violate their contract."""
 
 
 def _normalize(text: str) -> str:
@@ -38,114 +44,158 @@ def _tokens(text: str) -> list[str]:
     return TOKEN_PATTERN.findall(_normalize(text))
 
 
-def _trusted_zatca_url(url: str) -> bool:
+def trusted_zatca_url(url: str) -> bool:
     parsed = urlparse(url)
     host = (parsed.hostname or "").lower()
     return parsed.scheme == "https" and (host == "zatca.gov.sa" or host.endswith(".zatca.gov.sa"))
 
 
-class VerifiedRuleRetriever:
-    def __init__(
-        self,
-        corpus_path: Path = DEFAULT_CORPUS,
-        index_path: Path = DEFAULT_INDEX,
-        aliases_path: Path = DEFAULT_ALIASES,
-    ) -> None:
-        corpus_bytes = corpus_path.read_bytes()
-        index = json.loads(index_path.read_text(encoding="utf-8"))
-        if hashlib.sha256(corpus_bytes).hexdigest() != index.get("corpus_sha256"):
-            raise RetrievalError("Retrieval corpus checksum does not match the KB index.")
-        policy = index.get("policy", {})
-        if policy.get("eligible_statuses") != ["VERIFIED"] or not policy.get("retrieval_only"):
-            raise RetrievalError("KB index does not enforce the verified retrieval-only policy.")
+def _implementation(rule_id: str) -> tuple[str, str | None]:
+    if rule_id in REGISTRY:
+        impl = REGISTRY[rule_id]
+        return f"IMPLEMENTED_{impl.coverage.value}", impl.note
+    if rule_id in NOT_IMPLEMENTED:
+        item = NOT_IMPLEMENTED[rule_id]
+        return f"NOT_IMPLEMENTED_{item['status']}", item["reason"]
+    return "NOT_IMPLEMENTED", None
 
-        raw_records = [json.loads(line) for line in corpus_bytes.decode("utf-8").splitlines() if line.strip()]
-        if len(raw_records) != index.get("rule_count"):
-            raise RetrievalError("KB rule count does not match the index.")
-        self._rules: dict[str, RuleEvidence] = {}
-        for record in raw_records:
-            evidence = RuleEvidence.from_dict(record)
-            self._validate_evidence(evidence)
-            if evidence.internal_rule_id in self._rules:
-                raise RetrievalError(f"Duplicate verified rule: {evidence.internal_rule_id}")
-            self._rules[evidence.internal_rule_id] = evidence
-        if [rule.chunk_id for rule in self._rules.values()] != index.get("chunk_ids"):
-            raise RetrievalError("KB chunk order or identities do not match the index.")
 
-        alias_data = yaml.safe_load(aliases_path.read_text(encoding="utf-8"))
-        if alias_data.get("authority") != "INTERNAL_RETRIEVAL_ONLY":
-            raise RetrievalError("Retrieval aliases must be explicitly marked internal-only.")
-        aliases = alias_data.get("aliases", {})
-        if set(aliases) != set(self._rules):
-            raise RetrievalError("Retrieval aliases must map exactly the verified rule set.")
-        self._aliases = {rule_id: tuple(values) for rule_id, values in aliases.items()}
-        self._documents = {rule_id: self._weighted_tokens(rule) for rule_id, rule in self._rules.items()}
-        self._document_frequency = Counter(
-            token for tokens in self._documents.values() for token in set(tokens)
+def build_corpus() -> dict[str, RuleEvidence]:
+    docs = documents()
+    xml_doc = docs["SRC-XML-1.2"]
+    dd_doc = docs["SRC-DD-2023-05-19"]
+    terms_by_rule: dict[str, list[dict]] = {}
+    for term in data_dictionary():
+        for rule_id in term["en16931_rules"] + term["ksa_rules"]:
+            terms_by_rule.setdefault(rule_id, []).append(term)
+
+    corpus: dict[str, RuleEvidence] = {}
+    for rule_id, rule in official_rules().items():
+        terms = terms_by_rule.get(rule_id, [])
+        related = tuple(
+            RelatedTerm(t["term_id"], t["name"], t["ubl_path"], t["ksa_status"], t["source_locator"]) for t in terms
         )
-        self._average_length = sum(map(len, self._documents.values())) / len(self._documents)
-
-    @staticmethod
-    def _validate_evidence(evidence: RuleEvidence) -> None:
-        if evidence.status != "VERIFIED" or evidence.decision_eligible is not True:
-            raise RetrievalError(f"Rule is not verified and decision eligible: {evidence.internal_rule_id}")
-        if evidence.chunk_id != f"rule::{evidence.internal_rule_id}":
-            raise RetrievalError(f"Invalid chunk identity: {evidence.internal_rule_id}")
-        if not evidence.official_identifiers or not evidence.sources:
-            raise RetrievalError(f"Rule evidence is incomplete: {evidence.internal_rule_id}")
-        for source in evidence.sources:
-            if not source.section.strip() or not _trusted_zatca_url(source.url):
-                raise RetrievalError(f"Untrusted or unlocated source in {evidence.internal_rule_id}")
-
-    def _weighted_tokens(self, evidence: RuleEvidence) -> list[str]:
-        fields = [
-            evidence.retrieval_text,
-            " ".join([evidence.internal_rule_id] * 6),
-            " ".join(evidence.official_identifiers * 5),
-            " ".join([evidence.name] * 3),
-            " ".join([evidence.meaning] * 2),
-            " ".join(self._aliases[evidence.internal_rule_id] * 4),
+        sources = [
+            EvidenceSource("SRC-XML-1.2", xml_doc["title"], xml_doc["version"], xml_doc["date"], rule["section"], str(rule["pdf_page"]), xml_doc["url"])
         ]
-        return _tokens(" ".join(fields))
+        if terms:
+            rows = ", ".join(str(t["row"]) for t in terms[:12])
+            sources.append(
+                EvidenceSource("SRC-DD-2023-05-19", dd_doc["title"], dd_doc["version"], dd_doc["date"], f"Data dictionary rows {rows}", None, dd_doc["url"])
+            )
+        implementation, note = _implementation(rule_id)
+        text = "\n".join(
+            [
+                f"{rule_id} ({rule['family']})",
+                rule["message"],
+                rule["official_text"],
+                " ".join(f"{t['term_id'] or ''} {t['name']}" for t in terms),
+            ]
+        )
+        corpus[rule_id] = RuleEvidence(
+            chunk_id=f"rule::{rule_id}",
+            rule_id=rule_id,
+            family=rule["family"],
+            message=rule["message"],
+            official_text=rule["official_text"],
+            implementation=implementation,
+            implementation_note=note,
+            sources=tuple(sources),
+            related_terms=related,
+            official_severity=sdk_severity(rule_id),
+            retrieval_text=text,
+        )
+    sec_doc = docs["SRC-SEC-1.2"]
+    for rule_id, rule in security_requirements().items():
+        implementation, note = _implementation(rule_id)
+        corpus[rule_id] = RuleEvidence(
+            chunk_id=f"rule::{rule_id}",
+            rule_id=rule_id,
+            family=rule["family"],
+            message=rule["message"],
+            official_text=rule["quote"],
+            implementation=implementation,
+            implementation_note=note,
+            sources=(EvidenceSource("SRC-SEC-1.2", sec_doc["title"], sec_doc["version"], sec_doc["date"], rule["section"], str(rule["pdf_page"]), sec_doc["url"]),),
+            retrieval_text=f"{rule_id} {rule['family']} cryptographic stamp signature QR code XAdES\n{rule['message']}\n{rule['quote']}",
+        )
+    xsd = xsd_source()
+    corpus[XSD_RULE_ID] = RuleEvidence(
+        chunk_id=f"rule::{XSD_RULE_ID}",
+        rule_id=XSD_RULE_ID,
+        family="XSD",
+        message="The invoice must be well-formed XML that is valid against the UBL 2.1 Invoice schema.",
+        official_text="The XML schemas used are: UBL Invoice 2.1 (main schema) with the target namespace urn:oasis:names:specification:ubl:schema:xsd:Invoice-2 and the OASIS UBL 2.1 common schemas.",
+        implementation="IMPLEMENTED_FULL",
+        implementation_note="Validated with the OASIS UBL 2.1 XSD set stored in resources/ubl21 (checksums in its README).",
+        sources=(EvidenceSource(xsd.source_id, xsd.title, xsd.version, xml_doc["date"], xsd.section, str(xsd.pdf_page), xsd.url),),
+        retrieval_text="UBL 2.1 XSD schema validation well-formed XML element order",
+    )
+    for evidence in corpus.values():
+        for source in evidence.sources:
+            if not trusted_zatca_url(source.url):
+                raise RetrievalError(f"Untrusted source URL for {evidence.rule_id}: {source.url}")
+    return corpus
+
+
+class VerifiedRuleRetriever:
+    def __init__(self, glossary_path: Path = DEFAULT_GLOSSARY) -> None:
+        self._rules = build_corpus()
+        glossary = yaml.safe_load(glossary_path.read_text(encoding="utf-8"))
+        if glossary.get("authority") != "INTERNAL_QUERY_EXPANSION_ONLY":
+            raise RetrievalError("The Arabic glossary must be marked as internal query expansion only.")
+        self._glossary = {_normalize(key): value for key, value in glossary["terms"].items()}
+        self._documents = {rule_id: _tokens(e.retrieval_text + " " + " ".join([rule_id] * 4)) for rule_id, e in self._rules.items()}
+        self._document_frequency = Counter(token for tokens in self._documents.values() for token in set(tokens))
+        self._average_length = sum(map(len, self._documents.values())) / len(self._documents)
 
     @property
     def rule_ids(self) -> tuple[str, ...]:
         return tuple(self._rules)
 
+    def evidence(self, rule_id: str) -> RuleEvidence | None:
+        return self._rules.get(rule_id.strip().upper())
+
     def retrieve_rule(self, rule_id: str) -> RetrievalResponse:
-        normalized = rule_id.strip().upper()
-        evidence = self._rules.get(normalized)
+        evidence = self.evidence(rule_id)
         hits = () if evidence is None else (RetrievalHit(1, 1.0, "exact_rule_id", evidence),)
         return RetrievalResponse(rule_id, "exact_rule_id", True, hits)
 
-    def search(self, query: str, top_k: int = 3) -> RetrievalResponse:
+    def expand_query(self, query: str) -> list[str]:
+        tokens = _tokens(query)
+        normalized = _normalize(query)
+        for phrase, expansion in self._glossary.items():
+            if phrase in normalized:
+                tokens.extend(_tokens(expansion))
+        return tokens
+
+    def search(self, query: str, top_k: int = 5) -> RetrievalResponse:
         if not query or not query.strip():
             raise RetrievalError("Search query must not be empty.")
-        if not 1 <= top_k <= len(self._rules):
-            raise RetrievalError(f"top_k must be between 1 and {len(self._rules)}.")
-        query_tokens = _tokens(query)
-        if not query_tokens:
-            return RetrievalResponse(query, "bm25_lexical", True, ())
-        query_counts = Counter(query_tokens)
+        if not 1 <= top_k <= 50:
+            raise RetrievalError("top_k must be between 1 and 50.")
+        direct = re.findall(r"\bBR-[A-Z0-9-]+\b", query.upper())
+        query_counts = Counter(self.expand_query(query))
         scored: list[tuple[float, str]] = []
-        total_docs = len(self._documents)
+        total = len(self._documents)
         for rule_id, tokens in self._documents.items():
             frequencies = Counter(tokens)
-            doc_length = len(tokens)
             score = 0.0
             for token, query_frequency in query_counts.items():
                 frequency = frequencies.get(token, 0)
                 if not frequency:
                     continue
-                document_frequency = self._document_frequency[token]
-                inverse_frequency = math.log(1 + (total_docs - document_frequency + 0.5) / (document_frequency + 0.5))
-                denominator = frequency + 1.5 * (1 - 0.75 + 0.75 * doc_length / self._average_length)
-                score += inverse_frequency * (frequency * 2.5 / denominator) * query_frequency
+                df = self._document_frequency[token]
+                idf = math.log(1 + (total - df + 0.5) / (df + 0.5))
+                denominator = frequency + 1.5 * (1 - 0.75 + 0.75 * len(tokens) / self._average_length)
+                score += idf * (frequency * 2.5 / denominator) * query_frequency
+            if rule_id in direct:
+                score += 100.0
             if score > 0:
                 scored.append((score, rule_id))
         scored.sort(key=lambda item: (-item[0], item[1]))
         hits = tuple(
-            RetrievalHit(rank, round(score, 8), "bm25_lexical", self._rules[rule_id])
+            RetrievalHit(rank, round(score, 6), "bm25_lexical", self._rules[rule_id])
             for rank, (score, rule_id) in enumerate(scored[:top_k], start=1)
         )
         return RetrievalResponse(query, "bm25_lexical", True, hits)

@@ -1,0 +1,882 @@
+{
+  "validation_date": "2026-11-29",
+  "implemented_rules": 189,
+  "rules_with_negative_tests": 189,
+  "xsd_negative_tests": true,
+  "rules_without_negative_tests": [],
+  "clean_documents": {
+    "total": 45,
+    "passed": 45,
+    "false_positive_rules": {}
+  },
+  "mutated_documents": {
+    "total": 576,
+    "target_detected": 576,
+    "target_recall": 1.0,
+    "misses": [],
+    "co_failing_rules_top": [
+      [
+        "UBL-2.1-XSD",
+        60
+      ],
+      [
+        "BR-S-08",
+        50
+      ],
+      [
+        "SFIS-QR-INVOICE-FIELDS",
+        45
+      ],
+      [
+        "SFIS-QR-STAMP-FIELDS",
+        27
+      ],
+      [
+        "BR-CO-15",
+        27
+      ],
+      [
+        "BR-CO-14",
+        27
+      ],
+      [
+        "BR-CO-13",
+        23
+      ],
+      [
+        "SFIS-STAMP-INVOICE-DIGEST",
+        21
+      ],
+      [
+        "BR-CO-17",
+        21
+      ],
+      [
+        "BR-CO-16",
+        18
+      ],
+      [
+        "BR-CO-11",
+        18
+      ],
+      [
+        "BR-CO-12",
+        18
+      ],
+      [
+        "BR-KSA-F-03",
+        12
+      ],
+      [
+        "BR-S-09",
+        12
+      ],
+      [
+        "BR-KSA-EN16931-05",
+        12
+      ]
+    ]
+  },
+  "per_rule": {
+    "BR-02": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-03": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-04": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-05": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-06": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-08": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-09": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-10": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-13": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-14": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-15": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-16": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-21": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-22": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-24": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-25": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-26": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-31": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-32": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-36": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-37": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-41": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-43": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-45": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-46": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-47": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-48": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-49": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-53": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-55": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-CL-01": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-CL-03": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-CL-04": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-CL-05": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-CL-14": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-CL-16": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-CL-18": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-CO-04": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-CO-10": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-CO-11": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-CO-12": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-CO-13": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-CO-14": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-CO-15": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-CO-16": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-CO-17": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-CO-18": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-DEC-01": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-DEC-02": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-DEC-05": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-DEC-06": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-DEC-09": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-DEC-10": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-DEC-11": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-DEC-12": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-DEC-13": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-DEC-14": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-DEC-15": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-DEC-16": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-DEC-17": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-DEC-18": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-DEC-19": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-DEC-20": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-DEC-23": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-DEC-24": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-DEC-25": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-DEC-27": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-DEC-28": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-E-01": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-E-05": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-E-06": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-E-07": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-E-08": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-E-09": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-03": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-04": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-05": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-06": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-07": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-08": {
+      "cases": 6,
+      "detected": 6
+    },
+    "BR-KSA-09": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-10": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-11": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-12": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-13": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-14": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-15": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-16": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-17": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-18": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-19": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-20": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-21": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-22": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-23": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-24": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-25": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-26": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-27": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-28": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-29": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-30": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-31": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-33": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-34": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-35": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-36": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-37": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-39": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-40": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-42": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-44": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-46": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-49": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-51": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-52": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-53": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-56": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-60": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-61": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-63": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-66": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-67": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-68": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-69": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-70": {
+      "cases": 6,
+      "detected": 6
+    },
+    "BR-KSA-71": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-72": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-73": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-74": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-75": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-76": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-77": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-78": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-79": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-80": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-81": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-82": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-83": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-CL-01": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-CL-02": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-CL-03": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-CL-04": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-DEC-01": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-DEC-02": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-DEC-03": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-DEC-04": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-DEC-06": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-EN16931-01": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-EN16931-02": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-EN16931-03": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-EN16931-04": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-EN16931-05": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-EN16931-06": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-EN16931-07": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-EN16931-08": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-EN16931-09": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-EN16931-11": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-EN16931-12": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-F-01": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-F-02": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-F-03": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-F-04": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-F-05": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-KSA-F-06": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-O-01": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-O-08": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-O-09": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-O-13": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-S-06": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-S-07": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-S-08": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-S-09": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-S-10": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-Z-01": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-Z-05": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-Z-06": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-Z-07": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-Z-08": {
+      "cases": 3,
+      "detected": 3
+    },
+    "BR-Z-09": {
+      "cases": 3,
+      "detected": 3
+    },
+    "SFIS-QR-FORMAT": {
+      "cases": 3,
+      "detected": 3
+    },
+    "SFIS-QR-INVOICE-FIELDS": {
+      "cases": 3,
+      "detected": 3
+    },
+    "SFIS-QR-STAMP-FIELDS": {
+      "cases": 3,
+      "detected": 3
+    },
+    "SFIS-STAMP-ALGORITHMS": {
+      "cases": 3,
+      "detected": 3
+    },
+    "SFIS-STAMP-INVOICE-DIGEST": {
+      "cases": 3,
+      "detected": 3
+    },
+    "SFIS-STAMP-PROPERTIES-DIGEST": {
+      "cases": 3,
+      "detected": 3
+    },
+    "SFIS-STAMP-SIGNATURE-VALUE": {
+      "cases": 3,
+      "detected": 3
+    },
+    "SFIS-STAMP-SIGNING-CERT": {
+      "cases": 3,
+      "detected": 3
+    },
+    "SFIS-STAMP-STRUCTURE": {
+      "cases": 3,
+      "detected": 3
+    },
+    "UBL-2.1-XSD": {
+      "cases": 3,
+      "detected": 3
+    }
+  },
+  "corrections": {
+    "non_derivable_cases": 513,
+    "non_derivable_blocked": 513,
+    "derivable_cases": 63,
+    "proposed": 63,
+    "revalidated_clean": 63,
+    "original_unchanged": 63
+  },
+  "hash_chain": {
+    "invoices": 5,
+    "all_linked": true,
+    "links": [
+      {
+        "file": "chain_a_01.xml",
+        "linked": true,
+        "hash": "2gc/wTwuiUGH3vecBdaUj47hyyy+dwIJhROD4A78a6c="
+      },
+      {
+        "file": "chain_a_02.xml",
+        "linked": true,
+        "hash": "2DZfFuE2x/N6PPoFsgSOKZxng9BjRuTxq23Gc0P19KA="
+      },
+      {
+        "file": "chain_a_03.xml",
+        "linked": true,
+        "hash": "f0mWvDUVrqNMhz7M4z3STtcqvzZh46HHhc3OKG/qDJY="
+      },
+      {
+        "file": "chain_a_04.xml",
+        "linked": true,
+        "hash": "Ly6yZMn8FrRT4uus9zZi3r3JjX7zT5PDgHm3vCqHRMU="
+      },
+      {
+        "file": "chain_a_05.xml",
+        "linked": true,
+        "hash": "Y4dvzq+A0Ofkn/t7xjKsF60ZZGHhaKFgfgvb/AvHr5c="
+      }
+    ]
+  },
+  "dataset_labels": "data/ground_truth/v2/labels.jsonl"
+}

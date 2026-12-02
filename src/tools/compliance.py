@@ -22,7 +22,7 @@ def build_compliance_tool_registry(
     registry.register(
         ToolDefinition(
             name="validate_invoice",
-            description="Securely parse an invoice and run all eight deterministic selected checks.",
+            description="Securely parse an invoice and run the UBL 2.1 XSD plus every implemented official ZATCA rule.",
             handler=lambda invoice_path, validation_date: validate_invoice(invoice_path, validation_date=validation_date),
             summarize_input=lambda value: {
                 "invoice_file": Path(value["invoice_path"]).name,
@@ -33,6 +33,7 @@ def build_compliance_tool_registry(
                 "checks": len(report.checks),
                 "failed": sum(check.status.value == "FAIL" for check in report.checks),
                 "not_run": sum(check.status.value == "NOT_RUN" for check in report.checks),
+                "not_applicable": sum(check.status.value == "NOT_APPLICABLE" for check in report.checks),
                 "selected_checks_pass": report.selected_checks_pass,
             },
         )
@@ -40,13 +41,13 @@ def build_compliance_tool_registry(
     registry.register(
         ToolDefinition(
             name="retrieve_zatca_rule",
-            description="Retrieve one verified ZATCA evidence record by internal rule ID.",
+            description="Retrieve the official ZATCA evidence record (rule text, section, page, Data Dictionary rows) by rule ID.",
             handler=lambda rule_id: retriever.retrieve_rule(rule_id),
             summarize_input=lambda value: {"rule_id": value["rule_id"]},
             summarize_output=lambda response: {
                 "hits": len(response.hits),
                 "verified_only": response.verified_only,
-                "matched_rule_id": response.hits[0].evidence.internal_rule_id if response.hits else None,
+                "matched_rule_id": response.hits[0].evidence.rule_id if response.hits else None,
             },
         )
     )

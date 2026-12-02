@@ -20,11 +20,11 @@ from src.validators import CheckStatus
 
 
 LIMITATIONS = (
-    "Educational portfolio proof of concept using selected checks only.",
-    "Not affiliated with ZATCA and not legal or tax advice.",
-    "Does not imply ZATCA approval, certification, clearance, reporting, or full compliance.",
-    "Corrections are limited to deterministic derived monetary values in the frozen MVP profile.",
-    "The original invoice is never overwritten and explicit approval is required before creating a corrected copy.",
+    "Pre-submission checker built from the ZATCA XML Implementation Standard v1.2 and Data Dictionary (19 May 2023); not affiliated with ZATCA and not legal or tax advice.",
+    "180 of the 181 rules in section 13 are executed; BR-KSA-CL-06 waits for the UNTDID 7161 code list.",
+    "The XAdES stamp and QR content are verified per the Security Features Implementation Standard v1.2; certificate-chain and revocation checks against ZATCA's CA and clearance/reporting API calls are out of scope. The official ZATCA SDK remains the reference validator.",
+    "Passing these checks does not imply ZATCA approval, clearance or full regulatory compliance.",
+    "Corrections are limited to derived monetary values; the original invoice is never overwritten and explicit approval is required.",
 )
 
 
@@ -87,7 +87,7 @@ class ComplianceAgent:
             )
 
         return AgentAnalysis(
-            schema_version="1.1.0",
+            schema_version="2.0.0",
             invoice_file=str(invoice_path),
             invoice_identifier=report.invoice_identifier,
             selected_checks_pass=report.selected_checks_pass,
@@ -98,6 +98,9 @@ class ComplianceAgent:
             fallback_reason=explanations.fallback_reason,
             correction_proposal=proposal,
             limitations=LIMITATIONS,
+            profile=report.profile,
+            counts=report.counts(),
+            not_implemented=report.not_implemented,
         )
 
     def correct_and_revalidate(

@@ -1,25 +1,40 @@
-# External SDK benchmark fixtures
+# Official ZATCA SDK comparison
 
-This directory is intentionally empty.
+The SDK is not redistributed here. Download it yourself from the ZATCA
+Compliance and Enablement Toolbox (accept the terms on the page first):
 
-Place only **independently sourced** XML invoices here when running the external benchmark, for example:
+https://zatca.gov.sa/en/E-Invoicing/SystemsDevelopers/ComplianceEnablementToolbox/Pages/DownloadSDK.aspx
 
-- official ZATCA SDK/reference samples obtained under the applicable download terms,
-- official ZATCA example XML documents, or
-- independently authored fixtures whose expected status was not defined by this repository.
+## What the SDK adds
 
-Do not copy files from `data/synthetic/` into this directory and call them external validation.
+* Official sample invoices (standard, simplified, credit and debit notes) to
+  place in this folder as independently authored fixtures.
+* The official Schematron files. They contain the payment-means (UNTDID 4461)
+  and charge-reason (UNTDID 7161) code lists needed for the three rules marked
+  `PENDING_CODE_LIST` in `src/validators/coverage.py`, the error/warning
+  severity of every rule, and the answer to the BR-KSA-EN16931-06 conflict.
+* The `fatoora` command-line validator used as the reference oracle.
 
-## Run
+## Run the comparison
 
-After installing/downloading the official SDK locally, inspect its local help output and provide the exact command as a template containing one `{invoice}` placeholder:
+`scripts/zatca_sdk_validate.sh` runs the SDK jar with a temporary config file,
+so the SDK folder is never modified:
 
 ```bash
-python3 scripts/run_external_sdk_benchmark.py external_fixtures/zatca_sdk \
-  --sdk-command 'YOUR_SDK_COMMAND {invoice}' \
-  --validation-date 2026-10-04
+export ZATCA_SDK_HOME=~/Desktop/zatca-envoice-sdk-203
+python3 scripts/extract_sdk_rules.py "$ZATCA_SDK_HOME"         # code lists + severities
+python3 scripts/run_external_sdk_benchmark.py external_fixtures/zatca_sdk/generated \
+  --sdk-command "bash scripts/zatca_sdk_validate.sh {invoice}" --validation-date 2026-11-29
+python3 scripts/run_sdk_rule_comparison.py                     # every mutation, rule by rule
+python3 scripts/run_sdk_signature_interop.py                   # signatures, both directions
 ```
 
-The script never uses `shell=True`. It executes the supplied command as an argument vector, parses the SDK's `GLOBAL VALIDATION RESULT - PASSED|FAILED` line, runs this POC's selected validators, and writes an agreement/disagreement report.
+Results and their interpretation: `docs/SDK_COMPARISON.md`. The
+script runs it as an argument list (never through a shell), reads the
+`GLOBAL VALIDATION RESULT`, collects every rule ID the SDK printed, and writes
+`evaluation/results/external_sdk_benchmark.json` with rule-level differences
+(`only_sdk`, `only_engine`). The SDK prints warnings too, so `only_sdk` can
+contain warnings rather than errors.
 
-The benchmark result must be interpreted carefully: the official SDK covers more requirements than this POC, so an SDK failure with a POC pass may reflect intentionally missing POC coverage rather than an SDK error.
+Do not copy files from `data/synthetic/` here: that would not be an
+independent test.

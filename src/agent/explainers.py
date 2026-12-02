@@ -51,13 +51,17 @@ class GroundedExplanationService:
         if self.provider is None or not findings:
             return ExplanationBatch(deterministic, "deterministic", None)
         payload = {
-            "task": "Rewrite only the issue and why_flagged fields using the supplied verified evidence.",
+            "task": "Rewrite only the issue and why_flagged fields using the supplied official evidence.",
             "rules": [
                 {
                     "rule_id": finding.rule_id,
                     "validator_message": finding.message,
                     "validator_details": list(finding.details),
-                    "verified_evidence": evidence_by_rule[finding.rule_id].to_dict()
+                    "official_evidence": {
+                        "rule_id": evidence_by_rule[finding.rule_id].rule_id,
+                        "message": evidence_by_rule[finding.rule_id].message,
+                        "sources": [s.title + ", " + (s.section or "") + ", p." + (s.pages or "-") for s in evidence_by_rule[finding.rule_id].sources],
+                    }
                     if evidence_by_rule.get(finding.rule_id)
                     else None,
                 }
@@ -106,8 +110,8 @@ class GroundedExplanationService:
                 issues.append(
                     IssueExplanation(
                         rule_id=finding.rule_id,
-                        evidence_status="NO_VERIFIED_EVIDENCE",
-                        internal_severity=None,
+                        evidence_status="NO_OFFICIAL_EVIDENCE",
+                        internal_severity="ERROR",
                         official_severity=None,
                         issue=finding.message,
                         why_flagged=why,
@@ -119,16 +123,19 @@ class GroundedExplanationService:
                     )
                 )
                 continue
+            applicability = evidence.implementation
+            if evidence.implementation_note:
+                applicability = f"{applicability}: {evidence.implementation_note}"
             issues.append(
                 IssueExplanation(
                     rule_id=finding.rule_id,
-                    evidence_status="VERIFIED",
-                    internal_severity=evidence.internal_severity,
+                    evidence_status="OFFICIAL_SOURCE",
+                    internal_severity="ERROR",
                     official_severity=evidence.official_severity,
                     issue=narrative.issue if narrative else finding.message,
                     why_flagged=narrative.why_flagged if narrative else why,
-                    applicable_requirement=evidence.meaning,
-                    applicability=evidence.applicability,
+                    applicable_requirement=evidence.message,
+                    applicability=applicability,
                     official_identifiers=evidence.official_identifiers,
                     sources=tuple(
                         SourceReference(source.title, source.version, source.date, source.section, source.pages, source.url)

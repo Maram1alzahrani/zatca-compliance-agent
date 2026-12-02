@@ -1,0 +1,2425 @@
+{
+  "sdk_folder": "zatca-envoice-sdk-203",
+  "sdk_jars": [
+    "cli-3.0.8-jar-with-dependencies.jar",
+    "sdk-3.0.8-jar-with-dependencies.jar"
+  ],
+  "schematrons": {
+    "20210819_ZATCA_E-invoice_Validation_Rules.xsl": "e911003eba9ad2531789dc96cf15c616316fe8da3b54d16c84a4842cbdd828ff",
+    "CEN-EN16931-UBL.xsl": "50e283515054c95ec5bd03a937e5dd3f5bf09c2a2e9fd1f4b330c6e4856aaec4"
+  },
+  "note": "Values are read from the official ZATCA SDK Schematron. The SDK itself is not redistributed.",
+  "assertion_count": 242,
+  "rules": {
+    "BT-CL-121": [
+      {
+        "rule_id": "BT-CL-121",
+        "flag": "error",
+        "message": "Field character limit for VAT exemption reason code field has been exceeded. The maximum limit for this field is 13.",
+        "assert": "exists(cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount/cac:TaxCategory/cbc:TaxExemptionReasonCode) and string-length(cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount/cac:TaxCategory/cbc:TaxExemptionReasonCode) > 13",
+        "fires_when": "exists(cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount/cac:TaxCategory/cbc:TaxExemptionReasonCode) and string-length(cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount/cac:TaxCategory/cbc:TaxExemptionReasonCode) > 13",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-CL-KSA-03": [
+      {
+        "rule_id": "BR-CL-KSA-03",
+        "flag": "error",
+        "message": "Field character limit for UUID field has been exceeded. The maximum limit for this field is 36.",
+        "assert": "exists(cbc:UUID) and string-length(cbc:UUID) > 36",
+        "fires_when": "exists(cbc:UUID) and string-length(cbc:UUID) > 36",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-CL-13": [
+      {
+        "rule_id": "BR-CL-13",
+        "flag": "error",
+        "message": "Field character limit for Order Reference field has been exceeded. The maximum limit for this field is 127.",
+        "assert": "exists(cac:OrderReference) and string-length(cac:OrderReference) > 127",
+        "fires_when": "exists(cac:OrderReference) and string-length(cac:OrderReference) > 127",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-CL-25": [
+      {
+        "rule_id": "BR-CL-25",
+        "flag": "error",
+        "message": "Field character limit for Billing Reference field has been exceeded. The maximum limit for this field is 127.",
+        "assert": "exists(cac:BillingReference) and string-length(cac:BillingReference) > 127",
+        "fires_when": "exists(cac:BillingReference) and string-length(cac:BillingReference) > 127",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-CL-12": [
+      {
+        "rule_id": "BR-CL-12",
+        "flag": "error",
+        "message": "Field character limit for Contract Document Reference field has been exceeded. The maximum limit for this field is 127.",
+        "assert": "exists(cac:ContractDocumentReference) and string-length(cac:ContractDocumentReference) > 127",
+        "fires_when": "exists(cac:ContractDocumentReference) and string-length(cac:ContractDocumentReference) > 127",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-03": [
+      {
+        "rule_id": "BR-KSA-03",
+        "flag": "error",
+        "message": "The invoice must contain a unique identifier (\"UUID\") (KSA-1) given by the unit that issued the document (unique message identifier for interchange process). This value must contain only letters, digits, and dashes.",
+        "assert": "exists(cbc:UUID) and (cbc:UUID) != '' and matches(cbc:UUID, '^[\\w.-]+')",
+        "fires_when": "not(exists(cbc:UUID) and (cbc:UUID) != '' and matches(cbc:UUID, '^[\\w.-]+'))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-27": [
+      {
+        "rule_id": "BR-KSA-27",
+        "flag": "error",
+        "message": "The document must contain aa QR code (KSA-14), and this code must be base64Binary. Please refer to the Security Features Implementation Standards for more details.",
+        "assert": "(cac:AdditionalDocumentReference[normalize-space(cbc:ID) = 'QR'] and exists(cac:AdditionalDocumentReference/cac:Attachment/cbc:EmbeddedDocumentBinaryObject) and (cac:AdditionalDocumentReference/cac:Attachment/cbc:EmbeddedDocumentBinaryObject) != '' and (cac:AdditionalDocumentReference/cac:Attachment/cbc:EmbeddedDocumentBinaryObject[normalize-space(@mimeCode) = 'text/plain']))",
+        "fires_when": "not((cac:AdditionalDocumentReference[normalize-space(cbc:ID) = 'QR'] and exists(cac:AdditionalDocumentReference[normalize-space(cbc:ID) = 'QR']/cac:Attachment/cbc:EmbeddedDocumentBinaryObject) and (cac:AdditionalDocumentReference/cac:Attachment/cbc:EmbeddedDocumentBinaryObject) != '' and (cac:AdditionalDocumentReference/cac:Attachment/cbc:EmbeddedDocumentBinaryObject[normalize-space(@mimeCode) = 'text/plain'])))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-CL-KSA-13": [
+      {
+        "rule_id": "BR-CL-KSA-13",
+        "flag": "error",
+        "message": "Field character limit for Previous invoice hash field has been exceeded. The maximum limit for this field is 64.",
+        "assert": "exists(cac:AdditionalDocumentReference[normalize-space(cbc:ID) = 'PIH']) and exists(cac:AdditionalDocumentReference[normalize-space(cbc:ID) = 'PIH']/cac:Attachment/cbc:EmbeddedDocumentBinaryObject) and string-length(cac:AdditionalDocumentReference[normalize-space(cbc:ID) = 'PIH']/cac:Attachment/cbc:EmbeddedDocumentBinaryObject) > 64",
+        "fires_when": "exists(cac:AdditionalDocumentReference[normalize-space(cbc:ID) = 'PIH']) and exists(cac:AdditionalDocumentReference[normalize-space(cbc:ID) = 'PIH']/cac:Attachment/cbc:EmbeddedDocumentBinaryObject) and string-length(cac:AdditionalDocumentReference[normalize-space(cbc:ID) = 'PIH']/cac:Attachment/cbc:EmbeddedDocumentBinaryObject) > 255",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-CL-06": [
+      {
+        "rule_id": "BR-CL-06",
+        "flag": "error",
+        "message": "Field character limit for Tax Currency Code field has been exceeded. The maximum limit for this field is 3.",
+        "assert": "exists(cbc:TaxCurrencyCode) and string-length(cbc:TaxCurrencyCode) > 3",
+        "fires_when": "exists(cbc:TaxCurrencyCode) and string-length(cbc:TaxCurrencyCode) > 3",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-CL-70": [
+      {
+        "rule_id": "BR-KSA-CL-70",
+        "flag": "error",
+        "message": "Field character limit for Issue Time field has been exceeded. The maximum limit for this field is 24.",
+        "assert": "exists(cbc:IssueTime) and string-length(cbc:IssueTime) > 24",
+        "fires_when": "exists(cbc:IssueTime) and string-length(cbc:IssueTime) > 24",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-CL-KSA-16": [
+      {
+        "rule_id": "BR-CL-KSA-16",
+        "flag": "error",
+        "message": "Field character limit for Invoice Counter Value field has been exceeded. The maximum limit for this field is 19.",
+        "assert": "exists(cac:AdditionalDocumentReference/cbc:UUID) and string-length(cac:AdditionalDocumentReference/cbc:UUID) > 19",
+        "fires_when": "exists(cac:AdditionalDocumentReference/cbc:UUID) and string-length(cac:AdditionalDocumentReference/cbc:UUID) > 19",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-CL-KSA-14": [
+      {
+        "rule_id": "BR-CL-KSA-14",
+        "flag": "error",
+        "message": "Field character limit for QR field has been exceeded. The maximum limit for this field is 500.",
+        "assert": "exists(cac:AdditionalDocumentReference[normalize-space(cbc:ID) = 'QR']/cac:Attachment/cbc:EmbeddedDocumentBinaryObject) and string-length(cac:AdditionalDocumentReference[normalize-space(cbc:ID) = 'QR']/cac:Attachment/cbc:EmbeddedDocumentBinaryObject) > 500.",
+        "fires_when": "exists(cac:AdditionalDocumentReference[normalize-space(cbc:ID) = 'QR']/cac:Attachment/cbc:EmbeddedDocumentBinaryObject) and string-length(cac:AdditionalDocumentReference[normalize-space(cbc:ID) = 'QR']/cac:Attachment/cbc:EmbeddedDocumentBinaryObject) > 500",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-33": [
+      {
+        "rule_id": "BR-KSA-33",
+        "flag": "error",
+        "message": "Each invoice must have an invoice counter value (KSA-16).",
+        "assert": "(cac:AdditionalDocumentReference[normalize-space(cbc:ID) = 'ICV'] and (cac:AdditionalDocumentReference/cbc:UUID) != '')",
+        "fires_when": "not((cac:AdditionalDocumentReference[normalize-space(cbc:ID) = 'ICV'] and (cac:AdditionalDocumentReference/cbc:UUID) != ''))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-34": [
+      {
+        "rule_id": "BR-KSA-34",
+        "flag": "error",
+        "message": "The invoice counter value (KSA-16) contains only digits.",
+        "assert": "matches(cac:AdditionalDocumentReference/cbc:UUID, '^[0-9]*$')",
+        "fires_when": "not(matches(cac:AdditionalDocumentReference/cbc:UUID, '^[0-9]*$'))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-39": [
+      {
+        "rule_id": "BR-KSA-39",
+        "flag": "error",
+        "message": "The invoice must contain the seller VAT registration number (BT-31) and/or seller group VAT registration number (KSA-18).",
+        "assert": "((cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification/cbc:ID) != '' and (cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification/cbc:ID[@schemeID = 'HQ'])) or ((cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID) != '' and (cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cac:TaxScheme[normalize-space(cbc:ID) = 'VAT']))",
+        "fires_when": "not(((cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification/cbc:ID) != '' and (cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification/cbc:ID[@schemeID = 'HQ'])) or ((cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID) != '' and (cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cac:TaxScheme[normalize-space(cbc:ID) = 'VAT'])))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-61": [
+      {
+        "rule_id": "BR-KSA-61",
+        "flag": "error",
+        "message": "Previous invoice hash (KSA-13) must exist in an invoice.",
+        "assert": "(cac:AdditionalDocumentReference[normalize-space(cbc:ID) = 'PIH'] and exists(cac:AdditionalDocumentReference/cac:Attachment/cbc:EmbeddedDocumentBinaryObject) and (cac:AdditionalDocumentReference/cac:Attachment/cbc:EmbeddedDocumentBinaryObject) != '' and (cac:AdditionalDocumentReference/cac:Attachment/cbc:EmbeddedDocumentBinaryObject[normalize-space(@mimeCode) = 'text/plain']))",
+        "fires_when": "not((cac:AdditionalDocumentReference[normalize-space(cbc:ID) = 'PIH'] and exists(cac:AdditionalDocumentReference[normalize-space(cbc:ID) = 'PIH']/cac:Attachment/cbc:EmbeddedDocumentBinaryObject) and (cac:AdditionalDocumentReference[normalize-space(cbc:ID) = 'PIH']/cac:Attachment/cbc:EmbeddedDocumentBinaryObject) != '' and (cac:AdditionalDocumentReference[normalize-space(cbc:ID) = 'PIH']/cac:Attachment/cbc:EmbeddedDocumentBinaryObject[normalize-space(@mimeCode) = 'text/plain'])))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-68": [
+      {
+        "rule_id": "BR-KSA-68",
+        "flag": "error",
+        "message": "Tax currency code (BT-6) must exist in an invoice.",
+        "assert": "exists(cbc:TaxCurrencyCode) and (cbc:TaxCurrencyCode) != ''",
+        "fires_when": "not(exists(cbc:TaxCurrencyCode) and (cbc:TaxCurrencyCode) != '')",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-49": [
+      {
+        "rule_id": "BR-KSA-49",
+        "flag": "error",
+        "message": "If the tax exemption reason code (BT-121) is equal to VATEX-SA-EDU or VATEX-SA-HEA, then the other buyer ID (BT-46) is mandatory and must be national ID (BT-46-1 = NAT).",
+        "assert": "exists(//cac:AccountingCustomerParty/cac:Party/cac:PartyIdentification/cbc:ID) and (//cac:AccountingCustomerParty/cac:Party/cac:PartyIdentification/cbc:ID/@schemeID) = 'NAT'",
+        "fires_when": "not(exists(//cac:AccountingCustomerParty/cac:Party/cac:PartyIdentification/cbc:ID) and (//cac:AccountingCustomerParty/cac:Party/cac:PartyIdentification/cbc:ID/@schemeID) = 'NAT')",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-04": [
+      {
+        "rule_id": "BR-KSA-04",
+        "flag": "error",
+        "message": "The document issue date (BT-2) must be less or equal to the current date.",
+        "assert": "xs:date(.) <= current-date()",
+        "fires_when": "not(xs:date(.) <= current-date())",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-05": [
+      {
+        "rule_id": "BR-KSA-05",
+        "flag": "error",
+        "message": "The invoice type code (BT-3) must be equal to one of value from the subset of UN/CEFACT code list 1001, D.16B agreed for KSA electronic invoices.",
+        "assert": "not(contains(normalize-space(.), ' ')) and contains(' 388 383 381 ', concat(' ', normalize-space(.), ' '))",
+        "fires_when": "not(not(contains(normalize-space(.), ' ')) and contains(' 388 383 381 ', concat(' ', normalize-space(.), ' ')))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-06": [
+      {
+        "rule_id": "BR-KSA-06",
+        "flag": "error",
+        "message": "The invoice transaction code (KSA-2) must exist and respect the following structure: NNPNESB where NN (positions 1 and 2) = invoice subtype: - 01 for tax invoice - 02 for simplified tax invoice P (position 3) = 3rd Party invoice transaction, 0 for false, 1 for true N (position 4) = Nominal invoice transaction, 0 for false, 1 for true E (position 5) = Exports invoice transaction, 0 for false, 1 for true S (position 6) = Summary invoice transaction, 0 for false, 1 for true B (position 7) = Self billed invoice",
+        "assert": "((substring(@name,1,2) = '01') or (substring(@name,1,2) = '02')) and ((substring(@name,3,1) = '0') or (substring(@name,3,1) = '1')) and ((substring(@name,4,1) = '0') or (substring(@name,4,1) = '1')) and ((substring(@name,5,1) = '0') or (substring(@name,5,1) = '1')) and ((substring(@name,6,1) = '0') or (substring(@name,6,1) = '1')) and ((substring(@name,7,1) = '0') or (substring(@name,7,1) = '1'))",
+        "fires_when": "not(((substring(@name,1,2) = '01') or (substring(@name,1,2) = '02')) and ((substring(@name,3,1) = '0') or (substring(@name,3,1) = '1')) and ((substring(@name,4,1) = '0') or (substring(@name,4,1) = '1')) and ((substring(@name,5,1) = '0') or (substring(@name,5,1) = '1')) and ((substring(@name,6,1) = '0') or (substring(@name,6,1) = '1')) and ((substring(@name,7,1) = '0') or (substring(@name,7,1) = '1')))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BT-CL-155": [
+      {
+        "rule_id": "BT-CL-155",
+        "flag": "error",
+        "message": "Field character limit for Item Seller's identifier field has been exceeded. The maximum limit for this field is 127.",
+        "assert": "exists(cac:InvoiceLine/cac:Item/cac:SellersItemIdentification/cbc:ID) and string-length(cac:InvoiceLine/cac:Item/cac:SellersItemIdentification/cbc:ID) > 127",
+        "fires_when": "exists(.) and string-length(.) > 127",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BT-CL-157": [
+      {
+        "rule_id": "BT-CL-157",
+        "flag": "error",
+        "message": "Field character limit for Item standard identifier field has been exceeded. The maximum limit for this field is 127.",
+        "assert": "exists(cac:InvoiceLine/cac:Item/cac:StandardItemIdentification/cbc:ID) and string-length(cac:InvoiceLine/cac:Item/cac:StandardItemIdentification/cbc:ID) > 127",
+        "fires_when": "exists(.) and string-length(.) > 127",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-08": [
+      {
+        "rule_id": "BR-KSA-08",
+        "flag": "error",
+        "message": "The seller identification (BT-29) must exist only once with one of the scheme ID (BT-29-1) (CRN, MOM, MLS, SAG, OTH) and must contain only alphanumeric characters. - Commercial Registration number with \"CRN\" as schemeID - Momra license with \"MOM\" as schemeID - MLSD license with \"MLS\" as schemeID - Sagia license with \"SAG\" as schemeID - Other OD with \"OTH\" as schemeID.",
+        "assert": "contains(' CRN MOM MLS SAG OTH ', ./@schemeID) and (matches((.), '^[a-zA-Z0-9]*$'))",
+        "fires_when": "not( string-length(./@schemeID) > 0 and contains(' CRN MOM MLS SAG OTH ', ./@schemeID) and (matches((.), '^[a-zA-Z0-9]*$')))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-19": [
+      {
+        "rule_id": "BR-KSA-19",
+        "flag": "error",
+        "message": "If seller identification (BT-29) has scheme ID (BT-29-1) equal to one of the values VD, seller identification (BT-29) must contain only alphanumeric characters.",
+        "assert": "matches((.), '^[a-zA-Z0-9]*$')",
+        "fires_when": "not(matches((.), '^[a-zA-Z0-9]*$'))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-CL-29": [
+      {
+        "rule_id": "BR-CL-29",
+        "flag": "error",
+        "message": "Field character limit for Other seller ID field has been exceeded. The maximum limit for this field is 15.",
+        "assert": "exists(.) and string-length(.) > 15",
+        "fires_when": "exists(.) and string-length(.) > 15",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-14": [
+      {
+        "rule_id": "BR-KSA-14",
+        "flag": "error",
+        "message": "The buyer identification (BT-46) must exist only once with one of the scheme ID (BT-46-1) (NAT, IQA, PAS, CRN, MOM, MLS, SAG, GCC, OTH) and must contain only alphanumeric characters. - National ID with \"NAT\" as schemeID - Tax Identification Number \"TIN\" as schemeID - Iqama Number with \"IQA\" as schemeID - Passport ID with \"PAS\" as schemeID - Commercial registration number with \"CRN\" as schemeID - Momra license with \"MOM\" as schemeID - MLSD license with \"MLS\" as schemeID - Sagia license with \"SAG\" as schemeID - GCC ID with \"GCC\" as schemeID - Other ID with \"OTH\" as schemeID",
+        "assert": "contains(' NAT TIN IQA PAS CRN MOM MLS SAG GCC OTH ', ./@schemeID) and (matches((.), '^[a-zA-Z0-9]*$'))",
+        "fires_when": "not( string-length(./@schemeID) > 0 and contains(' NAT TIN IQA PAS CRN MOM MLS SAG GCC OTH ', ./@schemeID) and (matches((.), '^[a-zA-Z0-9]*$')))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BT-CL-156": [
+      {
+        "rule_id": "BT-CL-156",
+        "flag": "error",
+        "message": "Field character limit for Item Buyer's identifier field has been exceeded. The maximum limit for this field is 127.",
+        "assert": "exists(.) and string-length(.) > 127",
+        "fires_when": "exists(.) and string-length(.) > 127",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-CL-35": [
+      {
+        "rule_id": "BR-CL-35",
+        "flag": "error",
+        "message": "Field character limit for Street Name field has been exceeded. The maximum limit for this field is 127.",
+        "assert": "exists(cbc:StreetName) and string-length(cbc:StreetName) > 127",
+        "fires_when": "exists(cbc:StreetName) and string-length(cbc:StreetName) > 127",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-CL-KSA-17": [
+      {
+        "rule_id": "BR-CL-KSA-17",
+        "flag": "error",
+        "message": "Field character limit for Building Number field has been exceeded. The maximum limit for this field is 4.",
+        "assert": "exists(cbc:BuildingNumber) and string-length(cbc:BuildingNumber) > 4",
+        "fires_when": "exists(cbc:BuildingNumber) and string-length(cbc:BuildingNumber) > 4",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-09": [
+      {
+        "rule_id": "BR-KSA-09",
+        "flag": "warning",
+        "message": "Seller address must contain additional number (KSA-23), street name (BT-35), building number (KSA-17), postal code (BT-38), city (BT-37), Neighborhood (KSA-3), country code (BT-40). For more information please access this link: https://www.address.gov.sa/en/address-format/overview",
+        "assert": "exists(cbc:StreetName) and exists(cbc:BuildingNumber) and exists(cbc:PlotIdentification) and exists(cbc:CityName) and exists(cbc:PostalZone) and exists(cbc:CitySubdivisionName) and exists(cac:Country/cbc:IdentificationCode)",
+        "fires_when": "not(exists(cbc:StreetName) and exists(cbc:BuildingNumber) and exists(cbc:PlotIdentification) and exists(cbc:CityName) and exists(cbc:PostalZone) and exists(cbc:CitySubdivisionName) and exists(cac:Country/cbc:IdentificationCode))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BT-CL-51": [
+      {
+        "rule_id": "BT-CL-51",
+        "flag": "error",
+        "message": "Field character limit for Additional Street Name field has been exceeded. The maximum limit for this field is 127.",
+        "assert": "exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:AdditionalStreetName) and string-length(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:AdditionalStreetName) > 127",
+        "fires_when": "exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:AdditionalStreetName) and string-length(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:AdditionalStreetName) > 127",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BT-CL-37": [
+      {
+        "rule_id": "BT-CL-37",
+        "flag": "error",
+        "message": "Field character limit for city name field has been exceeded. The maximum limit for this field is 127.",
+        "assert": "exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CityName) and string-length(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CityName) > 127",
+        "fires_when": "exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CityName) and string-length(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CityName) > 127",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-CL-36": [
+      {
+        "rule_id": "BR-CL-36",
+        "flag": "error",
+        "message": "Field character limit for Addtional Street Name field has been exceeded. The maximum limit for this field is 127.",
+        "assert": "exists(cbc:AdditionalStreetName) and string-length(cbc:AdditionalStreetName) > 127",
+        "fires_when": "exists(cbc:AdditionalStreetName) and string-length(cbc:AdditionalStreetName) > 127",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-64": [
+      {
+        "rule_id": "BR-KSA-64",
+        "flag": "error",
+        "message": "Seller Address Additional number (KSA-23) must be 4 digits.",
+        "assert": "exists(cbc:PlotIdentification) and matches(cbc:PlotIdentification, '^[0-9]{4}$')",
+        "fires_when": "not(exists(cbc:PlotIdentification) and matches(cbc:PlotIdentification, '^[0-9]{4}$'))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-66": [
+      {
+        "rule_id": "BR-KSA-66",
+        "flag": "error",
+        "message": "Seller postal code (BT-38) must be 5 digits.",
+        "assert": "exists(cbc:PostalZone) and matches(cbc:PostalZone, '^[0-9]{5}$')",
+        "fires_when": "not(exists(cbc:PostalZone) and matches(cbc:PostalZone, '^[0-9]{5}$'))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-26": [
+      {
+        "rule_id": "BR-KSA-26",
+        "flag": "error",
+        "message": "If the invoiceinvoice contains the previous invoice hash (KSA-13), this hashmust be base64 encoded SHA256. This hash will be computed from all the elements of the previous invoice: - UBL invoice - hash of the previous invoice (of the previous invoice) - QR code - cryptographic stamp",
+        "assert": "exists(cbc:EmbeddedDocumentBinaryObject) and (cbc:EmbeddedDocumentBinaryObject) != '' and (cbc:EmbeddedDocumentBinaryObject[normalize-space(@mimeCode) = 'text/plain'])",
+        "fires_when": "not(exists(cbc:EmbeddedDocumentBinaryObject) and (cbc:EmbeddedDocumentBinaryObject) != '' and (cbc:EmbeddedDocumentBinaryObject[normalize-space(@mimeCode) = 'text/plain']))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-28": [
+      {
+        "rule_id": "BR-KSA-28",
+        "flag": "error",
+        "message": "If the cryptographic stamp (KSA-15) exists in the invoice, this cryptographic stamp (KSA-15) must contain the exact \"urn:oasis:names:specification:ubl:signature:1\" value for signature information ID.",
+        "assert": "exists(cbc:EmbeddedDocumentBinaryObject) and (cbc:EmbeddedDocumentBinaryObject) != '' and (//ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent/sig:UBLDocumentSignatures/sac:SignatureInformation/cbc:ID) = 'urn:oasis:names:specification:ubl:signature:1'",
+        "fires_when": "not(exists(cbc:EmbeddedDocumentBinaryObject) and (cbc:EmbeddedDocumentBinaryObject) != '' and (//ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent/sig:UBLDocumentSignatures/sac:SignatureInformation/cbc:ID) = 'urn:oasis:names:specification:ubl:signature:1')",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-29": [
+      {
+        "rule_id": "BR-KSA-29",
+        "flag": "error",
+        "message": "If the cryptographic stamp (KSA-15) exists in the invoice, this cryptographic stamp (KSA-15) must contain the exact \"urn:oasis:names:specification:ubl:signature:Invoice\" value for referenced signature ID and signature ID.",
+        "assert": "exists(cbc:EmbeddedDocumentBinaryObject) and (cbc:EmbeddedDocumentBinaryObject) != '' and (//cac:Signature/cbc:ID) = 'urn:oasis:names:specification:ubl:signature:Invoice'",
+        "fires_when": "not(exists(cbc:EmbeddedDocumentBinaryObject) and (cbc:EmbeddedDocumentBinaryObject) != '' and (//cac:Signature/cbc:ID) = 'urn:oasis:names:specification:ubl:signature:Invoice')",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-30": [
+      {
+        "rule_id": "BR-KSA-30",
+        "flag": "error",
+        "message": "The document cryptographic stamp (KSA-15) must contain the exact \"urn:oasis:names:specification:ubl:dsig:enveloped:xades\" value for signature method.",
+        "assert": "exists(cbc:EmbeddedDocumentBinaryObject) and (cbc:EmbeddedDocumentBinaryObject) != '' and (//cac:Signature/cbc:SignatureMethod) = 'urn:oasis:names:specification:ubl:dsig:enveloped:xades'",
+        "fires_when": "not(exists(cbc:EmbeddedDocumentBinaryObject) and (cbc:EmbeddedDocumentBinaryObject) != '' and (//cac:Signature/cbc:SignatureMethod) = 'urn:oasis:names:specification:ubl:dsig:enveloped:xades')",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-35": [
+      {
+        "rule_id": "BR-KSA-35",
+        "flag": "error",
+        "message": "If the invoice contains a supply end date (KSA-2424), then the invoice must contain a supply date (KSA-5).",
+        "assert": "exists(../cbc:ActualDeliveryDate) and (../cbc:ActualDeliveryDate) != ''",
+        "fires_when": "not(exists(../cbc:ActualDeliveryDate) and (../cbc:ActualDeliveryDate) != '')",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-36": [
+      {
+        "rule_id": "BR-KSA-36",
+        "flag": "error",
+        "message": "If the invoice contains a supply end date (KSA-24), then this date must be greater than the supply date (KSA-5).",
+        "assert": "xs:date(.) > xs:date(../cbc:ActualDeliveryDate)",
+        "fires_when": "string-length(.) > 0 and not(xs:date(.) > xs:date(../cbc:ActualDeliveryDate) )",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-37": [
+      {
+        "rule_id": "BR-KSA-37",
+        "flag": "error",
+        "message": "The seller address building number must contain 4 digits.",
+        "assert": "matches(cac:PostalAddress/cbc:BuildingNumber, '^[0-9]{4}$')",
+        "fires_when": "not(matches(cac:PostalAddress/cbc:BuildingNumber, '^[0-9]{4}$'))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-38": [
+      {
+        "rule_id": "BR-KSA-38",
+        "flag": "error",
+        "message": "The seller address country code (BT-40) must be \"SA\".",
+        "assert": "(cac:PostalAddress/cac:Country/cbc:IdentificationCode) = 'SA'",
+        "fires_when": "not((cac:PostalAddress/cac:Country/cbc:IdentificationCode) = 'SA')",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-40": [
+      {
+        "rule_id": "BR-KSA-40",
+        "flag": "error",
+        "message": "If it exists in the invoice, the seller VAT registration number (BT-31) must contain 15 digits. The first and the last digits are \"3\".",
+        "assert": "matches(//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID, '^[0-9]{15}$') and starts-with(//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID, '3') and ends-with(//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID, '3')",
+        "fires_when": "not(matches(//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID, '^[0-9]{15}$') and starts-with(//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID, '3') and ends-with(//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID, '3'))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-42": [
+      {
+        "rule_id": "BR-KSA-42",
+        "flag": "error",
+        "message": "The buyer name (BT-44) must be present in the tax invoice and associated credit notes and debit notes (KSA-2, position 1 and 2 = 01).",
+        "assert": "(cac:PartyLegalEntity/cbc:RegistrationName) != ''",
+        "fires_when": "not((cac:PartyLegalEntity/cbc:RegistrationName) != '')",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "KSA-CL-11": [
+      {
+        "rule_id": "KSA-CL-11",
+        "flag": "Error",
+        "message": "Field character limit for VAT line amount field has been exceeded. The maximum limit for this field is 14.BT-131]-Field character limit for Invoice line net amount field has been exceeded. The maximum limit for this field is 14..",
+        "assert": "exists(cac:InvoiceLine/cac:TaxTotal/cbc:TaxAmount) and string-length(cac:InvoiceLine/cac:TaxTotal/cbc:TaxAmount) > 14",
+        "fires_when": "exists(cac:InvoiceLine/cac:TaxTotal/cbc:TaxAmount) and string-length(cac:InvoiceLine/cac:TaxTotal/cbc:TaxAmount) > 14",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BT-CL-131": [
+      {
+        "rule_id": "BT-CL-131",
+        "flag": "Error",
+        "message": "Field character limit for Invoice line net amount field has been exceeded. The maximum limit for this field is 14.",
+        "assert": "exists(cac:InvoiceLine/cbc:LineExtensionAmount) and string-length(cac:InvoiceLine/cbc:LineExtensionAmount) > 14",
+        "fires_when": "exists(cac:InvoiceLine/cbc:LineExtensionAmount) and string-length(cac:InvoiceLine/cbc:LineExtensionAmount) > 14",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-50": [
+      {
+        "rule_id": "BR-KSA-50",
+        "flag": "error",
+        "message": "The line VAT amount (KSA-11) must be Invoice line net amount (BT-131) x (Line VAT rate (BT-152)/100).",
+        "assert": "(cbc:TaxAmount) = (../cbc:LineExtensionAmount) * (../cac:Item/cac:ClassifiedTaxCategory/cbc:Percent div 100)",
+        "fires_when": "not((cbc:TaxAmount) = (../cbc:LineExtensionAmount) * (../cac:Item/cac:ClassifiedTaxCategory/cbc:Percent div 100))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-51": [
+      {
+        "rule_id": "BR-KSA-51",
+        "flag": "error",
+        "message": "The line amount with VAT (KSA-12) must be Invoice line net amount (BT-131) + Line VAT amount (KSA-11).",
+        "assert": "(cbc:RoundingAmount) = (../cbc:LineExtensionAmount) + (cbc:TaxAmount)",
+        "fires_when": "not((cbc:RoundingAmount) = (../cbc:LineExtensionAmount) + (cbc:TaxAmount))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-62": [
+      {
+        "rule_id": "BR-KSA-62",
+        "flag": "error",
+        "message": "If the buyer country code (BT-55) exists in the invoice, and If it is not an export invoice (KSA-2, position 5 is false), then the country code (BT-55) must be \"SA\"",
+        "assert": "((substring(//cbc:InvoiceTypeCode/@name, 5,1) = '1') and (.) != 'SA') or ((substring(//cbc:InvoiceTypeCode/@name, 5,1) = '0') and (.) = 'SA')",
+        "fires_when": "not(((substring(//cbc:InvoiceTypeCode/@name, 5,1) = '1') and (.) != 'SA') or ((substring(//cbc:InvoiceTypeCode/@name, 5,1) = '0') and (.) = 'SA'))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-69": [
+      {
+        "rule_id": "BR-KSA-69",
+        "flag": "error",
+        "message": "A VAT breakdown (BG-23) with VAT Category code (BT-118) \"Zero rated\" shall have a VAT exception reason code (BT-121) and VAT exception reason text (BT-120).",
+        "assert": "exists(cbc:TaxExemptionReason) and (cbc:TaxExemptionReason) != '' and exists(cbc:TaxExemptionReasonCode) and (cbc:TaxExemptionReasonCode) != ''",
+        "fires_when": "not(exists(cbc:TaxExemptionReason) and (cbc:TaxExemptionReason) != '' and exists(cbc:TaxExemptionReasonCode) and (cbc:TaxExemptionReasonCode) != '')",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BT-CL-120": [
+      {
+        "rule_id": "BT-CL-120",
+        "flag": "error",
+        "message": "Field character limit for VAT exemption reason text field has been exceeded. The maximum limit for this field is 127.",
+        "assert": "exists(cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount/cac:TaxCategory/cbc:TaxExemptionReason) and string-length(cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount/cac:TaxCategory/cbc:TaxExemptionReason) > 127",
+        "fires_when": "exists(cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount/cac:TaxCategory/cbc:TaxExemptionReason) and string-length(cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount/cac:TaxCategory/cbc:TaxExemptionReason) > 127",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "KSA-CL-21": [
+      {
+        "rule_id": "KSA-CL-21",
+        "flag": "error",
+        "message": "Field character limit for Tax scheme ID field has been exceeded. The maximum limit for this field is 3.",
+        "assert": "exists(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cbc:ID) and string-length(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cbc:ID) > 3",
+        "fires_when": "exists(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cbc:ID) and string-length(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cbc:ID) > 3",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "KSA-CL-21-109": [
+      {
+        "rule_id": "KSA-CL-21-109",
+        "flag": "error",
+        "message": "Field character limit for Tax scheme ID field has been exceeded. The maximum limit for this field is 3.",
+        "assert": "exists(cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory/cac:TaxScheme/cbc:ID) and string-length(cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory/cac:TaxScheme/cbc:ID) > 3",
+        "fires_when": "exists(cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory/cac:TaxScheme/cbc:ID) and string-length(cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory/cac:TaxScheme/cbc:ID) > 3",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-21": [
+      {
+        "rule_id": "BR-KSA-21",
+        "flag": "error",
+        "message": "If buyer identification (BT-46) has scheme ID (BT-46-1) equal to HQ, buyer identification (BT-46) must contain only digits.",
+        "assert": "matches((.), '^[0-9]*$')",
+        "fires_when": "not(matches((.), '^[0-9]*$'))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-41": [
+      {
+        "rule_id": "BR-KSA-41",
+        "flag": "error",
+        "message": "If it exists in the invoice, the seller group VAT registration number (KSA-18) must contain 15 digits. The first and the last digits are \"3\". The eleventh digit must be \"1\".",
+        "assert": "matches(., '^[0-9]{15}$') and starts-with(., '3') and ends-with(., '3') and substring(., 11,1) = '1'",
+        "fires_when": "not(matches(., '^[0-9]{15}$') and starts-with(., '3') and ends-with(., '3') and substring(., 11,1) = '1')",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-63": [
+      {
+        "rule_id": "BR-KSA-63",
+        "flag": "error",
+        "message": "If the buyer country code (BT-55) is \"SA\", then these fields are mandatory:additional number (KSA-19), street name (BT-35), building number (KSA-17),postal code (BT-38), city (BT-37), Neighborhood (KSA-3), country code (BT-40).",
+        "assert": "(exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:PlotIdentification) and exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:StreetName) and exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:BuildingNumber) and exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:PostalZone) and exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CityName) and exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CitySubdivisionName) and exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode))",
+        "fires_when": "not((exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:PlotIdentification) and exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:StreetName) and exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:BuildingNumber) and exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:PostalZone) and exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CityName) and exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CitySubdivisionName) and exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode)))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "KSA-CL-3": [
+      {
+        "rule_id": "KSA-CL-3",
+        "flag": "error",
+        "message": "Field character limit for Neighborhood field has been exceeded. The maximum limit for this field is 127.",
+        "assert": "exists(//cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:CitySubdivisionName) and string-length(//cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:CitySubdivisionName)>127",
+        "fires_when": "exists(//cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:CitySubdivisionName) and string-length(//cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:CitySubdivisionName)>127",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "KSA-CL-19": [
+      {
+        "rule_id": "KSA-CL-19",
+        "flag": "error",
+        "message": "Field character limit for Additional number field has been exceeded. The maximum limit for this field is 4.",
+        "assert": "string-length(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:PlotIdentification) > 4",
+        "fires_when": "exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:PlotIdentification) and string-length(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:PlotIdentification) > 4",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-67": [
+      {
+        "rule_id": "BR-KSA-67",
+        "flag": "error",
+        "message": "If the buyer country code (BT-55) is \"SA\", then the Buyer postal code (BT-53) must be 5 digits.",
+        "assert": "matches(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:PostalZone, '^[0-9]{5}$')",
+        "fires_when": "(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode) = 'SA' and not(matches(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:PostalZone, '^[0-9]{5}$'))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      },
+      {
+        "rule_id": "BR-KSA-67",
+        "flag": "error",
+        "message": "If the buyer country code (BT-55) is \"SA\", then the Buyer postal code (BT-53) must be 5 digits.",
+        "assert": "matches(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:PostalZone, '^[0-9]{5}$')",
+        "fires_when": "(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode) = 'SA' and not(matches(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:PostalZone, '^[0-9]{5}$'))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-71": [
+      {
+        "rule_id": "BR-KSA-71",
+        "flag": "error",
+        "message": "If the Invoice is a simplified invoice type and is a summary invoice (KSA-2, position 1 and 2 = 02, position 6 = 1), then the buyer name must be present",
+        "assert": "not(exists(//cac:AccountingCustomerParty/cac:Party//cac:PartyLegalEntity/cbc:RegistrationName) and //cac:AccountingCustomerParty/cac:Party//cac:PartyLegalEntity/cbc:RegistrationName != '')",
+        "fires_when": "not(exists(//cac:AccountingCustomerParty/cac:Party//cac:PartyLegalEntity/cbc:RegistrationName) and //cac:AccountingCustomerParty/cac:Party//cac:PartyLegalEntity/cbc:RegistrationName != '')",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-52": [
+      {
+        "rule_id": "BR-KSA-52",
+        "flag": "error",
+        "message": "The line VAT amount (KSA-11) is mandatory for tax invoice and associated credit notes and debit notes (KSA-2, position 1 and 2 = 01).",
+        "assert": "every $line in //cac:InvoiceLine satisfies exists($line/cac:TaxTotal/cbc:TaxAmount) and ($line/cac:TaxTotal/cbc:TaxAmount) != ''",
+        "fires_when": "not(every $line in //cac:InvoiceLine satisfies exists($line/cac:TaxTotal/cbc:TaxAmount) and ($line/cac:TaxTotal/cbc:TaxAmount) != '')",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-53": [
+      {
+        "rule_id": "BR-KSA-53",
+        "flag": "error",
+        "message": "The line amount with VAT (KSA-12) is mandatory for tax invoice and associated credit notes and debit notes (KSA-2, position 1 and 2 = 01).",
+        "assert": "every $line in //cac:InvoiceLine satisfies exists($line/cac:TaxTotal/cbc:RoundingAmount) and ($line/cac:TaxTotal/cbc:RoundingAmount) != ''",
+        "fires_when": "not(every $line in //cac:InvoiceLine satisfies exists($line/cac:TaxTotal/cbc:RoundingAmount) and ($line/cac:TaxTotal/cbc:RoundingAmount) != '')",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BT-CL-81": [
+      {
+        "rule_id": "BT-CL-81",
+        "flag": "error",
+        "message": "Field character limit for Payment means type code field has been exceeded. The maximum limit for this field is 3.",
+        "assert": "exists(//cac:PaymentMeans/cbc:PaymentMeansCode) and string-length(//cac:PaymentMeans/cbc:PaymentMeansCode) > 3",
+        "fires_when": "exists(//cac:PaymentMeans/cbc:PaymentMeansCode) and string-length(//cac:PaymentMeans/cbc:PaymentMeansCode) > 3",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BT-CL-55": [
+      {
+        "rule_id": "BT-CL-55",
+        "flag": "error",
+        "message": "Field character limit for Country code field has been exceeded. The maximum limit for this field is 2.",
+        "assert": "exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode) and string-length(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode) > 2",
+        "fires_when": "exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode) and string-length(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode) > 2",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BT-CL-50": [
+      {
+        "rule_id": "BT-CL-50",
+        "flag": "error",
+        "message": "Field character limit for Street Name field has been exceeded. The maximum limit for this field is 127.",
+        "assert": "exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:StreetName) and string-length(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:StreetName) > 127",
+        "fires_when": "exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:StreetName) and string-length(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:StreetName) > 127",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BT-CL-52": [
+      {
+        "rule_id": "BT-CL-52",
+        "flag": "error",
+        "message": "Field character limit for City Name field has been exceeded. The maximum limit for this field is 127.",
+        "assert": "exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CityName) and string-length(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CityName) > 127",
+        "fires_when": "exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CityName) and string-length(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CityName) > 127",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-16": [
+      {
+        "rule_id": "BR-KSA-16",
+        "flag": "error",
+        "message": "Payment means code (BT-81) in an invoice must contain one of the values (10, 30, 42, 48, 1). In the simplified tax invoice and associated credit notes and debit notes (KSA-2, position 1 and 2 = 02) this value is optional.",
+        "assert": "exists(//cac:PaymentMeans) and exists(//cac:PaymentMeans/cbc:PaymentMeansCode) and contains(' 10 30 42 48 1 ', //cac:PaymentMeans/cbc:PaymentMeansCode)",
+        "fires_when": "not(exists(//cac:PaymentMeans) and exists(//cac:PaymentMeans/cbc:PaymentMeansCode) and contains(' 10 30 42 48 1 ', //cac:PaymentMeans/cbc:PaymentMeansCode))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-10": [
+      {
+        "rule_id": "BR-KSA-10",
+        "flag": "error",
+        "message": "Buyer address must contain a street (BT-50), city (BT-52), postal code (BT-53), country code (BT-55). This rule does not apply on the simplified tax invoices and associated credit notes and debit notes (KSA-2, position 1 and 2 = 02).",
+        "assert": "exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:StreetName) and exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CityName) and exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:PostalZone) and exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CountrySubentity) and exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CitySubdivisionName) and exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode)",
+        "fires_when": "not( exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:StreetName) and exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CityName) and exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:PostalZone) and exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CountrySubentity) and exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CitySubdivisionName) and exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-54": [
+      {
+        "rule_id": "BR-KSA-54",
+        "flag": "error",
+        "message": "The line VAT amount (KSA-11) is mandatory for tax invoice and associated credit notes and debit notes (KSA-2, position 1 and 2 = 01).",
+        "assert": "every $line in //cac:InvoiceLine satisfies exists($line/cac:TaxTotal/cbc:TaxAmount) and ($line/cac:TaxTotal/cbc:TaxAmount) != ''",
+        "fires_when": "not(every $line in //cac:InvoiceLine satisfies exists($line/cac:TaxTotal/cbc:TaxAmount) and ($line/cac:TaxTotal/cbc:TaxAmount) != '')",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-15": [
+      {
+        "rule_id": "BR-KSA-15",
+        "flag": "error",
+        "message": "The tax invoice ((invoice type code (BT-30) = 388) and (invoice transaction code (KSA-2) has \"01\" as first 2 digits)) must contain the supply date (KSA-5).",
+        "assert": "exists(//cac:Delivery/cbc:ActualDeliveryDate)",
+        "fires_when": "not(exists(//cac:Delivery/cbc:ActualDeliveryDate))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "KSA-CL-10": [
+      {
+        "rule_id": "KSA-CL-10",
+        "flag": "error",
+        "message": "Field character limit for Reasons for issuance of credit / debit note field has been exceeded. The maximum limit for this field is 127.",
+        "assert": "exists(//cac:PaymentMeans/cbc:InstructionNote) and string-length(//cac:PaymentMeans/cbc:InstructionNote) > 127",
+        "fires_when": "exists(//cac:PaymentMeans/cbc:InstructionNote) and string-length(//cac:PaymentMeans/cbc:InstructionNote) > 127",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "KSA-CL-5": [
+      {
+        "rule_id": "KSA-CL-5",
+        "flag": "error",
+        "message": "Field character limit for Supply date (gregorian calendar) field has been exceeded. The maximum limit for this field is 10.",
+        "assert": "exists(//cac:Delivery/cbc:ActualDeliveryDate) and string-length(//cac:Delivery/cbc:ActualDeliveryDate) > 10",
+        "fires_when": "exists(//cac:Delivery/cbc:ActualDeliveryDate) and string-length(//cac:Delivery/cbc:ActualDeliveryDate) > 10",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-65": [
+      {
+        "rule_id": "BR-KSA-65",
+        "flag": "error",
+        "message": "Seller Address Additional number (KSA-23) must be 4 digits.",
+        "assert": "exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:PlotIdentification) and matches(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:PlotIdentification, '^[0-9]{4}$')",
+        "fires_when": "not(matches(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:PlotIdentification, '^[0-9]{4}$'))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      },
+      {
+        "rule_id": "BR-KSA-65",
+        "flag": "error",
+        "message": "Seller Address Additional number (KSA-23) must be 4 digits.",
+        "assert": "exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:PlotIdentification) and matches(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:PlotIdentification, '^[0-9]{4}$')",
+        "fires_when": "not(matches(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:PlotIdentification, '^[0-9]{4}$'))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-17": [
+      {
+        "rule_id": "BR-KSA-17",
+        "flag": "error",
+        "message": "Debit and credit note (invoice type code (BT-3) is equal to 383 or 381) must contain the reason (KSA-10) for this invoice type issuing.",
+        "assert": "exists(//cac:PaymentMeans/cbc:InstructionNote)",
+        "fires_when": "not(exists(//cac:PaymentMeans/cbc:InstructionNote))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-56": [
+      {
+        "rule_id": "BR-KSA-56",
+        "flag": "error",
+        "message": "For credit notes ((BT-3) has the value of 381) and debit notes ((BT-3) has the value of 383), the billing reference ID (BT-25) is mandatory.",
+        "assert": "exists(//cac:BillingReference/cac:InvoiceDocumentReference/cbc:ID) and (//cac:BillingReference/cac:InvoiceDocumentReference/cbc:ID) != ''",
+        "fires_when": "not(exists(//cac:BillingReference/cac:InvoiceDocumentReference/cbc:ID) and (//cac:BillingReference/cac:InvoiceDocumentReference/cbc:ID) != '')",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-25": [
+      {
+        "rule_id": "BR-KSA-25",
+        "flag": "error",
+        "message": "If it is a simplified tax invoice or an associated credit note or a debit note (KSA-2, position 1 and 2 = 02) and the tax exemption reason code (BT-121) is equal with VATEX-SA-EDU or VATEX-SA-HEA, then buyer name (BT-44) is mandatory.",
+        "assert": "(every $taxreasoncode in //cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:TaxExemptionReasonCode satisfies contains(' VATEX-SA-HEA VATEX-SA-EDU ', $taxreasoncode) and exists(//cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName) and (//cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName) != '') or not(every $taxreasoncode in //cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:TaxExemptionReasonCode satisfies contains(' VATEX-SA-HEA VATEX-SA-EDU ', $taxreasoncode))",
+        "fires_when": "not((every $taxreasoncode in //cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:TaxExemptionReasonCode satisfies contains(' VATEX-SA-HEA VATEX-SA-EDU ', $taxreasoncode) and exists(//cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName) and (//cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName) != '') or not(every $taxreasoncode in //cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:TaxExemptionReasonCode satisfies contains(' VATEX-SA-HEA VATEX-SA-EDU ', $taxreasoncode)))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BT-CL-44": [
+      {
+        "rule_id": "BT-CL-44",
+        "flag": "error",
+        "message": "Field character limit for Buyer name field has been exceeded. The maximum limit for this field is 127.",
+        "assert": "exists(//cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName) and string-length(//cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName) > 127",
+        "fires_when": "exists(//cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName) and string-length(//cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName) > 127",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-31": [
+      {
+        "rule_id": "BR-KSA-31",
+        "flag": "error",
+        "message": "For simplified tax invoices and associated credit notes and debit notes (KSA-2, position 1 and 2 = 02), only the following are accepted: third party (KSA-2, position 3 = 1), nominal supply (KSA-2, position 4 = 1) and summary transactions (KSA-2,, position 6 = 1).",
+        "assert": "(substring(./@name, 3,1) = '1' or substring(./@name, 3,1) = '0') and (substring(./@name, 4,1) = '1' or substring(./@name, 4,1) = '0') and (substring(./@name, 5,1) = '0') and (substring(./@name, 6,1) = '1' or substring(./@name, 6,1) = '0') and (substring(./@name, 7,1) = '0')",
+        "fires_when": "not( (substring(./@name, 3,1) = '1' or substring(./@name, 3,1) = '0') and (substring(./@name, 4,1) = '1' or substring(./@name, 4,1) = '0') and (substring(./@name, 5,1) = '0') and (substring(./@name, 6,1) = '1' or substring(./@name, 6,1) = '0') and (substring(./@name, 7,1) = '0'))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-60": [
+      {
+        "rule_id": "BR-KSA-60",
+        "flag": "error",
+        "message": "Cryptographic stamp (KSA-15) must exist in simplified tax invoices and associated credit notes and debit notes (KSA-2, position 1 and 2 = 02).",
+        "assert": "exists(//cac:Signature) and (//cac:Signature) != ''",
+        "fires_when": "not(exists(//cac:Signature) and (//cac:Signature) != '')",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-07": [
+      {
+        "rule_id": "BR-KSA-07",
+        "flag": "error",
+        "message": "Self billing is not allowed (KSA-2, position 7 cannot be \"1\") for export invoices (KSA-2, position 5 = 1).",
+        "assert": "substring(./@name,7,1) != '1'",
+        "fires_when": "not(substring(./@name,7,1) != '1')",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-CL-0222": [
+      {
+        "rule_id": "BR-KSA-CL-0222",
+        "flag": "error",
+        "message": "Field character limit for Invoice Transactions Type field has been exceeded. The maximum limit for this field is 7.",
+        "assert": "exists(./@name) and string-length(./@name) > 7",
+        "fires_when": "exists(./@name) and string-length(./@name) > 7",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-44": [
+      {
+        "rule_id": "BR-KSA-44",
+        "flag": "error",
+        "message": "If it exists in the invoice, and If it is not an export invoice (KSA-2, position 5 is false), the buyer VAT registration number (BT-48) must contain 15 digits. The first digit and the last digit is \"3\".",
+        "assert": "matches(//cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID, '^[0-9]{15}$') and starts-with(//cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID, '3') and ends-with(//cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID, '3')",
+        "fires_when": "string-length(//cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID) > 0 and not(exists(//cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID) and matches(//cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID, '^[0-9]{15}$') and starts-with(//cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID, '3') and ends-with(//cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID, '3'))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-46": [
+      {
+        "rule_id": "BR-KSA-46",
+        "flag": "error",
+        "message": "If it is an export invoice (KSA-2, position 5 is true), the buyer VAT registration number (BT-48) and the buyer group VAT registration number (KSA-20) must not exist in the invoice.",
+        "assert": "not(exists(//cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme)) and not(exists(//cac:AccountingCustomerParty/cac:Party/cac:PartyIdentification/cbc:ID))",
+        "fires_when": "not(not(exists(//cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme)) and not(exists(//cac:AccountingCustomerParty/cac:Party/cac:PartyIdentification/cbc:ID)))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-45": [
+      {
+        "rule_id": "BR-KSA-45",
+        "flag": "error",
+        "message": "If it exists in the invoice, and If it is not an export invoice (KSA-2, position 5 is false) ,the seller group VAT registration number (KSA-20) must contain 15 digits. The first digit and the last digit is \"3\". The eleventh digit must be \"1\".",
+        "assert": "matches(//cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID, '^[0-9]{15}$') and substring(//cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID, 1, 1) = '3' and substring(//cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID, 15, 1) = '3' and substring(//cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID, 11,1) = '1'",
+        "fires_when": "not(exists(//cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID) and string-length(//cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID) > 0 and matches(//cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID, '^[0-9]{15}$') and substring(//cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID, 1, 1) = '3' and substring(//cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID, 15, 1) = '3' and substring(//cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID, 11,1) = '1')",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "KSA-CL-210": [
+      {
+        "rule_id": "KSA-CL-210",
+        "flag": "error",
+        "message": "Field character limit for Tax scheme ID field has been exceeded The maximum limit for this field is 3.",
+        "assert": "exists(//cac:AllowanceCharge/cac:TaxCategory/cac:TaxScheme/cbc:ID) and string-length(//cac:AllowanceCharge/cac:TaxCategory/cac:TaxScheme/cbc:ID) > 3",
+        "fires_when": "exists(//cac:AllowanceCharge/cac:TaxCategory/cac:TaxScheme/cbc:ID) and string-length(//cac:AllowanceCharge/cac:TaxCategory/cac:TaxScheme/cbc:ID) > 3",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-DEC-01": [
+      {
+        "rule_id": "BR-KSA-DEC-01",
+        "flag": "error",
+        "message": "The allowance percentage values (BT-94, BT-138) must be from 0.00 to 100.00, with maximum six decimals. Only numerals are accepted, the percentage symbol (%) is not allowed.",
+        "assert": "xs:decimal(.) >= 0 and xs:decimal(.) <= 100 and string-length(substring-after(.,'.')) <=6",
+        "fires_when": "string-length(.) > 0 and not(xs:decimal(.) >= 0 and xs:decimal(.) <= 100 and string-length(substring-after(.,'.')) <=6)",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BT-CL-138": [
+      {
+        "rule_id": "BT-CL-138",
+        "flag": "error",
+        "message": "-Field character limit for Invoice line allowance percentage field has been exceeded. The maximum limit for this field is 14.BT-131]-Field character limit for Invoice line net amount field has been exceeded. The maximum limit for this field is 6.",
+        "assert": "exists(cac:InvoiceLine/cac:AllowanceCharge/cbc:MultiplierFactorNumeric) and string-length(cac:InvoiceLine/cac:AllowanceCharge/cbc:MultiplierFactorNumeric) >=6",
+        "fires_when": "exists(cac:InvoiceLine/cac:AllowanceCharge/cbc:MultiplierFactorNumeric) and string-length(cac:InvoiceLine/cac:AllowanceCharge/cbc:MultiplierFactorNumeric) >=6",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-DEC-02": [
+      {
+        "rule_id": "BR-KSA-DEC-02",
+        "flag": "error",
+        "message": "The VAT rates (BT-96119, BT-152) must be from 0.00 to 100.00, with maximum two decimals. Only numerals are accepted, the percentage symbol (%) is not allowed.",
+        "assert": "xs:decimal(.) >= 0 and xs:decimal(.) <= 100 and string-length(substring-after(.,'.')) <=2",
+        "fires_when": "not(xs:decimal(.) >= 0 and xs:decimal(.) <= 100 and string-length(substring-after(.,'.')) <=2)",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-DEC-03": [
+      {
+        "rule_id": "BR-KSA-DEC-03",
+        "flag": "error",
+        "message": "VAT amount at line level (KSA-11) must have a maximum two decimals.",
+        "assert": "string-length(substring-after(cac:TaxTotal/cbc:TaxAmount,'.'))<=2",
+        "fires_when": "not(string-length(substring-after(cac:TaxTotal/cbc:TaxAmount,'.'))<=2)",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-DEC-04": [
+      {
+        "rule_id": "BR-KSA-DEC-04",
+        "flag": "error",
+        "message": "Amount with VAT at line level (KSA-12) must have a maximum two decimals.",
+        "assert": "string-length(substring-after(cac:TaxTotal/cbc:RoundingAmount,'.'))<=2",
+        "fires_when": "not(string-length(substring-after(cac:TaxTotal/cbc:RoundingAmount,'.'))<=2)",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-DEC-05": [
+      {
+        "rule_id": "BR-KSA-DEC-05",
+        "flag": "error",
+        "message": "Item net price (BT-146) must have a maximum two decimals.",
+        "assert": "string-length(substring-after(cac:Price/cbc:PriceAmount,'.'))<=2",
+        "fires_when": "not(string-length(substring-after(cac:Price/cbc:PriceAmount,'.'))<=2)",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-CL-01": [
+      {
+        "rule_id": "BR-KSA-CL-01",
+        "flag": "error",
+        "message": "Currency code (BT-5) must be according to ISO 4217:2005.",
+        "assert": "((not(contains(normalize-space(.), ' ')) and contains(' AED AFN ALL AMD ANG AOA ARS AUD AWG AZN BAM BBD BDT BGN BHD BIF BMD BND BOB BOV BRL BSD BTN BWP BYN BZD CAD CDF CHE CHF CHW CLF CLP CNY COP COU CRC CUC CUP CVE CZK DJF DKK DOP DZD EGP ERN ETB EUR FJD FKP GBP GEL GHS GIP GMD GNF GTQ GYD HKD HNL HRK HTG HUF IDR ILS INR IQD IRR ISK JMD JOD JPY KES KGS KHR KMF KPW KRW KWD KYD KZT LAK LBP LKR LRD LSL LYD MAD MDL MGA MKD MMK MNT MOP MRO MUR MVR MWK MXN MXV MYR MZN NAD NGN NIO NOK NPR NZD OMR PAB PEN PGK PHP PKR PLN PYG QAR RON RSD RUB RWF SAR SBD SCR SDG SEK SGD SHP SLL SOS SRD SSP STD SVC SYP SZL THB TJS TMT TND TOP TRY TTD TWD TZS UAH UGX USD USN UYI UYU UZS VEF VND VUV WST XAF XAG XAU XBA XBB XBC XBD XCD XDR XOF XPD XPF XPT XSU XTS XUA XXX YER ZAR ZMW ZWL ', concat(' ', normalize-space(.), ' '))))",
+        "fires_when": "not(((not(contains(normalize-space(.), ' ')) and contains(' AED AFN ALL AMD ANG AOA ARS AUD AWG AZN BAM BBD BDT BGN BHD BIF BMD BND BOB BOV BRL BSD BTN BWP BYN BZD CAD CDF CHE CHF CHW CLF CLP CNY COP COU CRC CUC CUP CVE CZK DJF DKK DOP DZD EGP ERN ETB EUR FJD FKP GBP GEL GHS GIP GMD GNF GTQ GYD HKD HNL HRK HTG HUF IDR ILS INR IQD IRR ISK JMD JOD JPY KES KGS KHR KMF KPW KRW KWD KYD KZT LAK LBP LKR LRD LSL LYD MAD MDL MGA MKD MMK MNT MOP MRO MUR MVR MWK MXN MXV MYR MZN NAD NGN NIO NOK NPR NZD OMR PAB PEN PGK PHP PKR PLN PYG QAR RON RSD RUB RWF SAR SBD SCR SDG SEK SGD SHP SLL SOS SRD SSP STD SVC SYP SZL THB TJS TMT TND TOP TRY TTD TWD TZS UAH UGX USD USN UYI UYU UZS VEF VND VUV WST XAF XAG XAU XBA XBB XBC XBD XCD XDR XOF XPD XPF XPT XSU XTS XUA XXX YER ZAR ZMW ZWL ', concat(' ', normalize-space(.), ' ')))))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-CL-02": [
+      {
+        "rule_id": "BR-KSA-CL-02",
+        "flag": "error",
+        "message": "All currencyID attributes (BT-5) must have the same value as the invoice currency code (BT-5), except for the invoice total VAT amount in accounting currency (BT-111).",
+        "assert": "matches(normalize-space(//cbc:DocumentCurrencyCode), @currencyID)",
+        "fires_when": "exists(//cbc:DocumentCurrencyCode/@currencyID) and not(matches(normalize-space(//cbc:DocumentCurrencyCode), @currencyID))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-CL-03": [
+      {
+        "rule_id": "BR-KSA-CL-03",
+        "flag": "error",
+        "message": "Mime code must be according to subset of IANA code list.",
+        "assert": "((not(contains(normalize-space(@mimeCode), ' ')) and contains(' text/csv text/plain application/pdf image/png image/jpeg image/tiff application/acad application/dwg drawing/dwg application/vnd.openxmlformats-officedocument.spreadsheetml.sheet application/vnd.oasis.opendocument.spreadsheet ', concat(' ', normalize-space(@mimeCode), ' '))))",
+        "fires_when": "not(((not(contains(normalize-space(@mimeCode), ' ')) and contains(' text/csv text/plain application/pdf image/png image/jpeg image/tiff application/acad application/dwg drawing/dwg application/vnd.openxmlformats-officedocument.spreadsheetml.sheet application/vnd.oasis.opendocument.spreadsheet ', concat(' ', normalize-space(@mimeCode), ' ')))))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-CL-04": [
+      {
+        "rule_id": "BR-KSA-CL-04",
+        "flag": "error",
+        "message": "VAT exemption reason code (BT-121) must exists in the invoice, the codes Z, E must have Tax exemption (or exceptions) reason code and text - specific to Saudi Arabia",
+        "assert": "exists(cbc:TaxExemptionReasonCode) and ((not(contains(normalize-space(cbc:TaxExemptionReasonCode), ' ')) and contains(' VATEX-SA-29 VATEX-SA-29-7 VATEX-SA-30 VATEX-SA-32 VATEX-SA-33 VATEX-SA-34-1 VATEX-SA-34-2 VATEX-SA-34-3 VATEX-SA-34-4 VATEX-SA-34-5 VATEX-SA-35 VATEX-SA-36 VATEX-SA-EDU VATEX-SA-HEA ', concat(' ', normalize-space(cbc:TaxExemptionReasonCode), ' '))))",
+        "fires_when": "not(exists(cbc:TaxExemptionReasonCode) and ((not(contains(normalize-space(cbc:TaxExemptionReasonCode), ' ')) and contains(' VATEX-SA-29 VATEX-SA-29-7 VATEX-SA-30 VATEX-SA-32 VATEX-SA-33 VATEX-SA-34-1 VATEX-SA-34-2 VATEX-SA-34-3 VATEX-SA-34-4 VATEX-SA-34-5 VATEX-SA-35 VATEX-SA-36 VATEX-SA-EDU VATEX-SA-HEA ', concat(' ', normalize-space(cbc:TaxExemptionReasonCode), ' ')))))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-CL-05": [
+      {
+        "rule_id": "BR-KSA-CL-05",
+        "flag": "error",
+        "message": "If VAT exemption reason code (BT-121) is the codes \"Z\" or \"E\", then VAT exemption reason text (BT-120) must exist with one of the values from Tax exemption (or exception) reason code and text - specific to Saudi Arabia.",
+        "assert": "exists(cbc:TaxExemptionReason) and (cbc:TaxExemptionReason) != '' and matches(normalize-space(cbc:TaxExemptionReason),'Financial services mentioned in Article 29 of the VAT Regulations') or matches(normalize-space(cbc:TaxExemptionReason), 'Life insurance services mentioned in Article 29 of the VAT Regulations') or matches(normalize-space(cbc:TaxExemptionReason), 'Real estate transactions mentioned in Article 30 of the VAT Regulations') or matches(normalize-space(cbc:TaxExemptionReason), 'Export of goods') or matches(normalize-space(cbc:TaxExemptionReason), 'Export of services') or matches(normalize-space(cbc:TaxExemptionReason), 'The international transport of goods') or matches(normalize-space(cbc:TaxExemptionReason), 'International transport of passengers') or matches(normalize-space(cbc:TaxExemptionReason), 'Services directly connected and incidental to a Supply of international passenger transport') or matches(normalize-space(cbc:TaxExemptionReason), 'Supply of a qualifying means of transport') or matches(normalize-space(cbc:TaxExemptionReason), 'Any services relating to Goods or passenger transportation, as defined in article twenty five of these Regulations') or matches(normalize-space(cbc:TaxExemptionReason), 'Medicines and medical equipment') or matches(normalize-space(cbc:TaxExemptionReason), 'Qualifying metals') or matches(normalize-space(cbc:TaxExemptionReason), 'Private education to citizen') or matches(normalize-space(cbc:TaxExemptionReason), 'Private healthcare to citizen')",
+        "fires_when": "not(exists(cbc:TaxExemptionReason) and (cbc:TaxExemptionReason) != '' and matches(normalize-space(cbc:TaxExemptionReason),'Financial services mentioned in Article 29 of the VAT Regulations') or matches(normalize-space(cbc:TaxExemptionReason), 'Life insurance services mentioned in Article 29 of the VAT Regulations') or matches(normalize-space(cbc:TaxExemptionReason), 'Real estate transactions mentioned in Article 30 of the VAT Regulations') or matches(normalize-space(cbc:TaxExemptionReason), 'Export of goods') or matches(normalize-space(cbc:TaxExemptionReason), 'Export of services') or matches(normalize-space(cbc:TaxExemptionReason), 'The international transport of goods') or matches(normalize-space(cbc:TaxExemptionReason), 'International transport of passengers') or matches(normalize-space(cbc:TaxExemptionReason), 'Services directly connected and incidental to a Supply of international passenger transport') or matches(normalize-space(cbc:TaxExemptionReason), 'Supply of a qualifying means of transport') or matches(normalize-space(cbc:TaxExemptionReason), 'Any services relating to Goods or passenger transportation, as defined in article twenty five of these Regulations') or matches(normalize-space(cbc:TaxExemptionReason), 'Medicines and medical equipment') or matches(normalize-space(cbc:TaxExemptionReason), 'Qualifying metals') or matches(normalize-space(cbc:TaxExemptionReason), 'Private education to citizen') or matches(normalize-space(cbc:TaxExemptionReason), 'Private healthcare to citizen'))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-F-01": [
+      {
+        "rule_id": "BR-KSA-F-01",
+        "flag": "error",
+        "message": "A date MUST be formatted YYYY-MM-DD.",
+        "assert": "(string-length(.) = 10 and (string(.) castable as xs:date))",
+        "fires_when": "not((string-length(.) = 10 and (string(.) castable as xs:date)))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-F-02": [
+      {
+        "rule_id": "BR-KSA-F-02",
+        "flag": "error",
+        "message": "Allowance Indicator value MUST equal to 'false'.",
+        "assert": "(.) = false()",
+        "fires_when": "not((.) = false())",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-F-04": [
+      {
+        "rule_id": "BR-KSA-F-04",
+        "flag": "error",
+        "message": "All the document amounts and quantities must be positive.",
+        "assert": "number(.) >= 0",
+        "fires_when": "string-length(.) > 0 and not(number(.) >= 0)",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-EN16931-01": [
+      {
+        "rule_id": "BR-KSA-EN16931-01",
+        "flag": "error",
+        "message": "Business process (BT-23) must be \"reporting:1.0\".",
+        "assert": "exists(./cbc:ProfileID) and (normalize-space(./cbc:ProfileID)) = 'reporting:1.0'",
+        "fires_when": "not(exists(./cbc:ProfileID) and (normalize-space(./cbc:ProfileID)) = 'reporting:1.0')",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-EN16931-08": [
+      {
+        "rule_id": "BR-KSA-EN16931-08",
+        "flag": "error",
+        "message": "Only one tax total (BG-22) with tax subtotals must be provided.",
+        "assert": "count(./cac:TaxTotal) >= 1 and count(./cac:TaxTotal/cac:TaxSubtotal) >= 1",
+        "fires_when": "not(count(./cac:TaxTotal) >= 1 and count(./cac:TaxTotal/cac:TaxSubtotal) >= 1)",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BT-KSA-CL-136": [
+      {
+        "rule_id": "BT-KSA-CL-136",
+        "flag": "error",
+        "message": "Field character limit for Invoice line allowance amount (discount or rebate amount) field has been exceeded. The maximum limit for this field is 14.BT-131]-Field character limit for Invoice line net amount field has been exceeded. The maximum limit for this field is 14.",
+        "assert": "exists(cac:InvoiceLine/cac:AllowanceCharge/cbc:Amount) and string-length(cac:InvoiceLine/cac:AllowanceCharge/cbc:Amount) > 14",
+        "fires_when": "exists(cac:InvoiceLine/cac:AllowanceCharge/cbc:Amount) and string-length(cac:InvoiceLine/cac:AllowanceCharge/cbc:Amount) > 14",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-EN16931-02": [
+      {
+        "rule_id": "BR-KSA-EN16931-02",
+        "flag": "error",
+        "message": "VAT accounting currency code (BT-6) must be SAR.",
+        "assert": "(normalize-space(upper-case(.))) = 'SAR'",
+        "fires_when": "not((normalize-space(upper-case(.))) = 'SAR')",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-EN16931-09": [
+      {
+        "rule_id": "BR-KSA-EN16931-09",
+        "flag": "error",
+        "message": "Only one tax total (BG-22) without tax subtotals must be provided when tax currency code is provided.",
+        "assert": "count(../cac:TaxTotal) >= 2 and count(../cac:TaxTotal) <= 2 and count(../cac:TaxTotal/cac:TaxSubtotal) >= 1",
+        "fires_when": "not(count(../cac:TaxTotal) >= 2 and count(../cac:TaxTotal) <= 2 and count(../cac:TaxTotal/cac:TaxSubtotal) >= 1)",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-EN16931-03": [
+      {
+        "rule_id": "BR-KSA-EN16931-03",
+        "flag": "error",
+        "message": "Allowance amount (BT-92, BT-136) must equal base amount (BT-93, BT-137) * percentage (BT-94, BT-138) / 100 if base amount and percentage exists.",
+        "assert": "xs:decimal(./cbc:Amount) = (xs:decimal(./cbc:BaseAmount) * xs:decimal(./cbc:MultiplierFactorNumeric) div 100)",
+        "fires_when": "string-length(./cbc:Amount) > 0 and string-length(./cbc:BaseAmount) > 0 and not(xs:decimal(./cbc:Amount) = (xs:decimal(./cbc:BaseAmount) * xs:decimal(./cbc:MultiplierFactorNumeric) div 100))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-EN16931-05": [
+      {
+        "rule_id": "BR-KSA-EN16931-05",
+        "flag": "error",
+        "message": "Allowance base amount (BT-93, BT-137) must be provided when allowance percentage (BT-94, BT-138) is provided.",
+        "assert": "exists(../cbc:MultiplierFactorNumeric)",
+        "fires_when": "not(exists(../cbc:MultiplierFactorNumeric))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-EN16931-04": [
+      {
+        "rule_id": "BR-KSA-EN16931-04",
+        "flag": "error",
+        "message": "Allowance percentage (BT-94, BT-138) must be provided when the allowance base amount (BT-93, BT-137) is provided.",
+        "assert": "exists(../cbc:BaseAmount)",
+        "fires_when": "not(exists(../cbc:BaseAmount))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-EN16931-06": [
+      {
+        "rule_id": "BR-KSA-EN16931-06",
+        "flag": "error",
+        "message": "Charge on price level (BG-29) is NOT allowed. Only value 'false' allowed.",
+        "assert": "(cbc:ChargeIndicator) = false()",
+        "fires_when": "not((cbc:ChargeIndicator) = false())",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BT-CL-148": [
+      {
+        "rule_id": "BT-CL-148",
+        "flag": "error",
+        "message": "Field character limit for Item gross price field has been exceeded. The maximum limit for this field is 14.",
+        "assert": "string-length(../cbc:Amount) > 14",
+        "fires_when": "exists(cac:InvoiceLine/cac:Price/cac:AllowanceCharge/cbc:BaseAmount) and string-length(cac:InvoiceLine/cac:Price/cac:AllowanceCharge/cbc:BaseAmount) > 14",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BT-CL-147": [
+      {
+        "rule_id": "BT-CL-147",
+        "flag": "error",
+        "message": "Field character limit for Item price discount field has been exceeded. The maximum limit for this field is 14.",
+        "assert": "sexists(cac:InvoiceLine/cac:Price/cac:AllowanceCharge/cbc:Amount) and string-length(cac:InvoiceLine/cac:Price/cac:AllowanceCharge/cbc:Amount) > 14",
+        "fires_when": "exists(cac:InvoiceLine/cac:Price/cac:AllowanceCharge/cbc:Amount) and string-length(cac:InvoiceLine/cac:Price/cac:AllowanceCharge/cbc:Amount) > 14",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-EN16931-11": [
+      {
+        "rule_id": "BR-KSA-EN16931-11",
+        "flag": "error",
+        "message": "nvoice line net amount (BT-131) must equal (Invoiced quantity (BT-129) * (Item net price (BT-146) / item price base quantity (BT-149))-))- Sum of invoice line allowance amount (BT-136)",
+        "assert": "((exists(cac:Price/cbc:BaseQuantity) and xs:decimal(cbc:LineExtensionAmount) = xs:decimal(cbc:InvoicedQuantity) * ((xs:decimal(cac:Price/cbc:PriceAmount) div xs:decimal(cac:Price/cbc:BaseQuantity)) - xs:decimal(sum(cac:Price/cac:AllowanceCharge/cbc:Amount))))) or ((not(exists(cac:Price/cbc:BaseQuantity)) and xs:decimal(cbc:LineExtensionAmount) = xs:decimal(cbc:InvoicedQuantity) * xs:decimal(cac:Price/cbc:PriceAmount) - xs:decimal(sum(cac:Price/cac:AllowanceCharge/cbc:Amount))))",
+        "fires_when": "number((.)) > 0 and not(((exists(cac:Price/cbc:BaseQuantity) and xs:decimal(cbc:LineExtensionAmount) = xs:decimal(cbc:InvoicedQuantity) * ((xs:decimal(cac:Price/cbc:PriceAmount) div xs:decimal(cac:Price/cbc:BaseQuantity)) - xs:decimal(sum(cac:Price/cac:AllowanceCharge/cbc:Amount))))) or ((not(exists(cac:Price/cbc:BaseQuantity)) and xs:decimal(cbc:LineExtensionAmount) = xs:decimal(cbc:InvoicedQuantity) * xs:decimal(cac:Price/cbc:PriceAmount) - xs:decimal(sum(cac:Price/cac:AllowanceCharge/cbc:Amount)))))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BT-CL-149": [
+      {
+        "rule_id": "BT-CL-149",
+        "flag": "error",
+        "message": "Field character limit for Item price base quantity field has been exceeded. The maximum limit for this field is 14.",
+        "assert": "exists(cac:InvoiceLine/cac:Price/cbc:BaseQuantity) and string-length(cac:InvoiceLine/cac:Price/cbc:BaseQuantity) > 14",
+        "fires_when": "exists(cac:InvoiceLine/cac:Price/cbc:BaseQuantity) and string-length(cac:InvoiceLine/cac:Price/cbc:BaseQuantity) > 14",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BT-CL-150": [
+      {
+        "rule_id": "BT-CL-150",
+        "flag": "error",
+        "message": "Field character limit for Item price base quantity unit code field has been exceeded. The maximum limit for this field is 127.",
+        "assert": "exists(cac:InvoiceLine/cac:Price/cbc:BaseQuantity/@unitCode) and string-length(cac:InvoiceLine/cac:Price/cbc:BaseQuantity/@unitCode) > 127",
+        "fires_when": "exists(cac:InvoiceLine/cac:Price/cbc:BaseQuantity/@unitCode) and string-length(cac:InvoiceLine/cac:Price/cbc:BaseQuantity/@unitCode) > 127",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BT-CL-146": [
+      {
+        "rule_id": "BT-CL-146",
+        "flag": "error",
+        "message": "Field character limit for Item net price field has been exceeded. The maximum limit for this field is 14.",
+        "assert": "exists(cac:InvoiceLine/cac:Price/cbc:PriceAmount) and string-length(cac:InvoiceLine/cac:Price/cbc:PriceAmount) > 14",
+        "fires_when": "exists(cac:Price/cbc:PriceAmount) and string-length(cac:Price/cbc:PriceAmount) > 14",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-EN16931-12": [
+      {
+        "rule_id": "BR-KSA-EN16931-12",
+        "flag": "error",
+        "message": "Base quantity (BT-149) must be a positive number above zero.",
+        "assert": "number((.)) > 0",
+        "fires_when": "string-length(.) > 0 and not(number((.)) > 0)",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-KSA-EN16931-07": [
+      {
+        "rule_id": "BR-KSA-EN16931-07",
+        "flag": "error",
+        "message": "Item net price (BT-146) must equal (Gross price (BT-148) - Allowance amount (BT-147)) when gross price is provided.",
+        "assert": "xs:decimal(../../cbc:PriceAmount) = xs:decimal(.) - xs:decimal(../cbc:Amount)",
+        "fires_when": "not(xs:decimal(../../cbc:PriceAmount) = xs:decimal(.) - xs:decimal(../cbc:Amount))",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl"
+      }
+    ],
+    "BR-52": [
+      {
+        "rule_id": "BR-52",
+        "flag": "error",
+        "message": "Each Additional supporting document (BG-24) shall contain a Supporting document reference (BT-122).",
+        "assert": "(cbc:ID) != ''",
+        "fires_when": "not((cbc:ID) != '')",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-31": [
+      {
+        "rule_id": "BR-31",
+        "flag": "error",
+        "message": "Each Document level allowance (BG-20) shall have a Document level allowance amount (BT-92).",
+        "assert": "exists(cbc:Amount)",
+        "fires_when": "not(exists(cbc:Amount))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-32": [
+      {
+        "rule_id": "BR-32",
+        "flag": "error",
+        "message": "Each Document level allowance (BG-20) shall have a Document level allowance VAT category code (BT-95).",
+        "assert": "exists(cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID) and (cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID) !=''",
+        "fires_when": "not(exists(cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID) and (cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID) !='')",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-DEC-01": [
+      {
+        "rule_id": "BR-DEC-01",
+        "flag": "error",
+        "message": "The allowed maximum number of decimals for the Document level allowance amount (BT-92) is 2.",
+        "assert": "string-length(substring-after(cbc:Amount,'.'))<=2",
+        "fires_when": "not(string-length(substring-after(cbc:Amount,'.'))<=2)",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-DEC-02": [
+      {
+        "rule_id": "BR-DEC-02",
+        "flag": "error",
+        "message": "The allowed maximum number of decimals for the Document level allowance base amount (BT-93) is 2.",
+        "assert": "string-length(substring-after(cbc:BaseAmount,'.'))<=2",
+        "fires_when": "not(string-length(substring-after(cbc:BaseAmount,'.'))<=2)",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-13": [
+      {
+        "rule_id": "BR-13",
+        "flag": "error",
+        "message": "An Invoice shall have the Invoice total amount without VAT (BT-109).",
+        "assert": "exists(cbc:TaxExclusiveAmount)",
+        "fires_when": "not(exists(cbc:TaxExclusiveAmount))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-14": [
+      {
+        "rule_id": "BR-14",
+        "flag": "error",
+        "message": "An Invoice shall have the Invoice total amount with VAT (BT-112).",
+        "assert": "exists(cbc:TaxInclusiveAmount)",
+        "fires_when": "not(exists(cbc:TaxInclusiveAmount))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-15": [
+      {
+        "rule_id": "BR-15",
+        "flag": "error",
+        "message": "An Invoice shall have the Amount due for payment (BT-115).",
+        "assert": "exists(cbc:PayableAmount)",
+        "fires_when": "not(exists(cbc:PayableAmount))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-CO-10": [
+      {
+        "rule_id": "BR-CO-10",
+        "flag": "error",
+        "message": "Sum of Invoice line net amount (BT-106) = Σ Invoice line net amount (BT-131).",
+        "assert": "(xs:decimal(cbc:LineExtensionAmount) = xs:decimal(round(sum(//(cac:InvoiceLine|cac:CreditNoteLine)/xs:decimal(cbc:LineExtensionAmount)) * 10 * 10) div 100))",
+        "fires_when": "not((xs:decimal(cbc:LineExtensionAmount) = xs:decimal(round(sum(//(cac:InvoiceLine|cac:CreditNoteLine)/xs:decimal(cbc:LineExtensionAmount)) * 10 * 10) div 100)))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-CO-11": [
+      {
+        "rule_id": "BR-CO-11",
+        "flag": "error",
+        "message": "Sum of allowances on document level (BT-107) = Σ Document level allowance amount (BT-92).",
+        "assert": "xs:decimal(cbc:AllowanceTotalAmount) = (round(sum(../cac:AllowanceCharge[cbc:ChargeIndicator=false()]/xs:decimal(cbc:Amount)) * 10 * 10) div 100) or (not(cbc:AllowanceTotalAmount) and not(../cac:AllowanceCharge[cbc:ChargeIndicator=false()]))",
+        "fires_when": "not(xs:decimal(cbc:AllowanceTotalAmount) = (round(sum(../cac:AllowanceCharge[cbc:ChargeIndicator=false()]/xs:decimal(cbc:Amount)) * 10 * 10) div 100) or (not(cbc:AllowanceTotalAmount) and not(../cac:AllowanceCharge[cbc:ChargeIndicator=false()])))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-CO-13": [
+      {
+        "rule_id": "BR-CO-13",
+        "flag": "error",
+        "message": "Invoice total amount without VAT (BT-109) = Σ Invoice line net amount (BT-131) - Sum of allowances on document level (BT-107) + Sum of charges on document level (BT-108).",
+        "assert": "((cbc:ChargeTotalAmount) and (cbc:AllowanceTotalAmount) and (xs:decimal(cbc:TaxExclusiveAmount) = round((xs:decimal(cbc:LineExtensionAmount) + xs:decimal(cbc:ChargeTotalAmount) - xs:decimal(cbc:AllowanceTotalAmount)) * 10 * 10) div 100 )) or (not(cbc:ChargeTotalAmount) and (cbc:AllowanceTotalAmount) and (xs:decimal(cbc:TaxExclusiveAmount) = round((xs:decimal(cbc:LineExtensionAmount) - xs:decimal(cbc:AllowanceTotalAmount)) * 10 * 10 ) div 100)) or ((cbc:ChargeTotalAmount) and not(cbc:AllowanceTotalAmount) and (xs:decimal(cbc:TaxExclusiveAmount) = round((xs:decimal(cbc:LineExtensionAmount) + xs:decimal(cbc:ChargeTotalAmount)) * 10 * 10 ) div 100)) or (not(cbc:ChargeTotalAmount) and not(cbc:AllowanceTotalAmount) and (xs:decimal(cbc:TaxExclusiveAmount) = xs:decimal(cbc:LineExtensionAmount)))",
+        "fires_when": "not(((cbc:ChargeTotalAmount) and (cbc:AllowanceTotalAmount) and (xs:decimal(cbc:TaxExclusiveAmount) = round((xs:decimal(cbc:LineExtensionAmount) + xs:decimal(cbc:ChargeTotalAmount) - xs:decimal(cbc:AllowanceTotalAmount)) * 10 * 10) div 100 )) or (not(cbc:ChargeTotalAmount) and (cbc:AllowanceTotalAmount) and (xs:decimal(cbc:TaxExclusiveAmount) = round((xs:decimal(cbc:LineExtensionAmount) - xs:decimal(cbc:AllowanceTotalAmount)) * 10 * 10 ) div 100)) or ((cbc:ChargeTotalAmount) and not(cbc:AllowanceTotalAmount) and (xs:decimal(cbc:TaxExclusiveAmount) = round((xs:decimal(cbc:LineExtensionAmount) + xs:decimal(cbc:ChargeTotalAmount)) * 10 * 10 ) div 100)) or (not(cbc:ChargeTotalAmount) and not(cbc:AllowanceTotalAmount) and (xs:decimal(cbc:TaxExclusiveAmount) = xs:decimal(cbc:LineExtensionAmount))))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-CO-16": [
+      {
+        "rule_id": "BR-CO-16",
+        "flag": "error",
+        "message": "Amount due for payment (BT-115) = Invoice total amount with VAT (BT-112) -Paid amount (BT-113) +Rounding amount (BT-114).",
+        "assert": "(exists(cbc:PrepaidAmount) and not(exists(cbc:PayableRoundingAmount)) and (xs:decimal(cbc:PayableAmount) = (round((xs:decimal(cbc:TaxInclusiveAmount) - xs:decimal(cbc:PrepaidAmount)) * 10 * 10) div 100))) or (not(exists(cbc:PrepaidAmount)) and not(exists(cbc:PayableRoundingAmount)) and xs:decimal(cbc:PayableAmount) = xs:decimal(cbc:TaxInclusiveAmount)) or (exists(cbc:PrepaidAmount) and exists(cbc:PayableRoundingAmount) and ((round((xs:decimal(cbc:PayableAmount) - xs:decimal(cbc:PayableRoundingAmount)) * 10 * 10) div 100) = (round((xs:decimal(cbc:TaxInclusiveAmount) - xs:decimal(cbc:PrepaidAmount)) * 10 * 10) div 100))) or (not(exists(cbc:PrepaidAmount)) and exists(cbc:PayableRoundingAmount) and ((round((xs:decimal(cbc:PayableAmount) - xs:decimal(cbc:PayableRoundingAmount)) * 10 * 10) div 100) = xs:decimal(cbc:TaxInclusiveAmount)))",
+        "fires_when": "string-length(cbc:PrepaidAmount) > 0 and not((exists(cbc:PrepaidAmount) and not(exists(cbc:PayableRoundingAmount)) and (xs:decimal(cbc:PayableAmount) = (round((xs:decimal(cbc:TaxInclusiveAmount) - xs:decimal(cbc:PrepaidAmount)) * 10 * 10) div 100))) or (not(exists(cbc:PrepaidAmount)) and not(exists(cbc:PayableRoundingAmount)) and xs:decimal(cbc:PayableAmount) = xs:decimal(cbc:TaxInclusiveAmount)) or (exists(cbc:PrepaidAmount) and exists(cbc:PayableRoundingAmount) and ((round((xs:decimal(cbc:PayableAmount) - xs:decimal(cbc:PayableRoundingAmount)) * 10 * 10) div 100) = (round((xs:decimal(cbc:TaxInclusiveAmount) - xs:decimal(cbc:PrepaidAmount)) * 10 * 10) div 100))) or (not(exists(cbc:PrepaidAmount)) and exists(cbc:PayableRoundingAmount) and ((round((xs:decimal(cbc:PayableAmount) - xs:decimal(cbc:PayableRoundingAmount)) * 10 * 10) div 100) = xs:decimal(cbc:TaxInclusiveAmount))))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-DEC-09": [
+      {
+        "rule_id": "BR-DEC-09",
+        "flag": "error",
+        "message": "The allowed maximum number of decimals for the Sum of Invoice line net amount (BT-106) is 2.",
+        "assert": "string-length(substring-after(cbc:LineExtensionAmount,'.'))<=2",
+        "fires_when": "string-length(substring-after(cbc:LineExtensionAmount,'.')) > 2",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-DEC-10": [
+      {
+        "rule_id": "BR-DEC-10",
+        "flag": "error",
+        "message": "The allowed maximum number of decimals for the Sum of allowanced on document level (BT-107) is 2.",
+        "assert": "string-length(substring-after(cbc:AllowanceTotalAmount,'.'))<=2",
+        "fires_when": "not(string-length(substring-after(cbc:AllowanceTotalAmount,'.'))<=2)",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-DEC-12": [
+      {
+        "rule_id": "BR-DEC-12",
+        "flag": "error",
+        "message": "The allowed maximum number of decimals for the Invoice total amount without VAT (BT-109) is 2.",
+        "assert": "string-length(substring-after(cbc:TaxExclusiveAmount,'.'))<=2",
+        "fires_when": "not(string-length(substring-after(cbc:TaxExclusiveAmount,'.'))<=2)",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-DEC-14": [
+      {
+        "rule_id": "BR-DEC-14",
+        "flag": "error",
+        "message": "The allowed maximum number of decimals for the Invoice total amount with VAT (BT-112) is 2.",
+        "assert": "string-length(substring-after(cbc:TaxInclusiveAmount,'.'))<=2",
+        "fires_when": "not(string-length(substring-after(cbc:TaxInclusiveAmount,'.'))<=2)",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-DEC-16": [
+      {
+        "rule_id": "BR-DEC-16",
+        "flag": "error",
+        "message": "The allowed maximum number of decimals for the Paid amount (BT-113) is 2.",
+        "assert": "string-length(substring-after(cbc:PrepaidAmount,'.'))<=2",
+        "fires_when": "not(string-length(substring-after(cbc:PrepaidAmount,'.'))<=2)",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-DEC-18": [
+      {
+        "rule_id": "BR-DEC-18",
+        "flag": "error",
+        "message": "The allowed maximum number of decimals for the Amount due for payment (BT-115) is 2.",
+        "assert": "string-length(substring-after(cbc:PayableAmount,'.'))<=2",
+        "fires_when": "not(string-length(substring-after(cbc:PayableAmount,'.'))<=2)",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-10": [
+      {
+        "rule_id": "BR-10",
+        "flag": "error",
+        "message": "An Invoice shall contain the Buyer postal address (BG-8). Not applicable for simplified tax invoices and associated credit notes and debit notes (KSA-2, position 1 and 2 = 02).",
+        "assert": "exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:StreetName) and exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:BuildingNumber) and exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CityName) and exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:PostalZone) and exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode)",
+        "fires_when": "not(exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:StreetName) and exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:BuildingNumber) and exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CityName) and exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:PostalZone) and exists(//cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-02": [
+      {
+        "rule_id": "BR-02",
+        "flag": "error",
+        "message": "An Invoice shall have an Invoice number (BT-1).",
+        "assert": "exists(cbc:ID) and (cbc:ID) !=''",
+        "fires_when": "not(exists(cbc:ID) and (cbc:ID) !='')",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BT-CL-151": [
+      {
+        "rule_id": "BT-CL-151",
+        "flag": "error",
+        "message": "Field character limit for Invoiced item VAT category code field has been exceeded. The maximum limit for this field is 1.",
+        "assert": "exists(cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory/cbc:ID) and string-length(cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory/cbc:ID) > 1",
+        "fires_when": "exists((//cac:InvoiceLine//cac:Item/cac:ClassifiedTaxCategory/cbc:ID/text()[string-length() > 1])[1])",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-CL-500": [
+      {
+        "rule_id": "BR-CL-500",
+        "flag": "error",
+        "message": "Field character limit for Currency Code field has been exceeded. The maximum limit for this field is 3.",
+        "assert": "exists(cbc:DocumentCurrencyCode) and string-length(cbc:DocumentCurrencyCode) > 3",
+        "fires_when": "exists(cbc:DocumentCurrencyCode) and string-length(cbc:DocumentCurrencyCode) > 3",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BT-CL-05-98": [
+      {
+        "rule_id": "BT-CL-05-98",
+        "flag": "error",
+        "message": "Field character limit for Currency for VAT line amount field has been exceeded. The maximum limit for this field is 3.",
+        "assert": "exists(cac:InvoiceLine/cac:TaxTotal/cbc:TaxAmount/@currencyID) and string-length(cac:InvoiceLine/cac:TaxTotal/cbc:TaxAmount/@currencyID)>3",
+        "fires_when": "exists((//cac:InvoiceLine/cac:TaxTotal/cbc:TaxAmount/@currencyID/text()[string-length() > 3])[1])",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BT-CL-05-100": [
+      {
+        "rule_id": "BT-CL-05-100",
+        "flag": "error",
+        "message": "Field character limit for Currency for line amount inclusive VAT field has been exceeded. The maximum limit for this field is 3.",
+        "assert": "exists(cac:InvoiceLine/cac:TaxTotal/cbc:RoundingAmount/@curencyID) and string-length(cac:InvoiceLine/cac:TaxTotal/cbc:RoundingAmount/@curencyID)>3",
+        "fires_when": "exists((//cac:InvoiceLine/cac:TaxTotal/cbc:RoundingAmount/@curencyID/text()[string-length() > 3])[1])",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BT-CL-05-106": [
+      {
+        "rule_id": "BT-CL-05-106",
+        "flag": "error",
+        "message": "Field character limit for Currency for item net price field has been exceeded. The maximum limit for this field is 3.",
+        "assert": "exists(cac:InvoiceLine/cac:Price/cbc:PriceAmount/@schemeID) and string-length(cac:InvoiceLine/cac:Price/cbc:PriceAmount/@schemeID)>3",
+        "fires_when": "exists((//cac:InvoiceLine/cac:Price/cbc:PriceAmount/@schemeID/text()[string-length() > 3])[1])",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BT-CL-05-114": [
+      {
+        "rule_id": "BT-CL-05-114",
+        "flag": "error",
+        "message": "Field character limit for Currency for item price discount field has been exceeded. The maximum limit for this field is 3.",
+        "assert": "exists(cac:InvoiceLine/cac:Price/cac:AllowanceCharge/cbc:Amount/@currencyID) and string-length(cac:InvoiceLine/cac:Price/cac:AllowanceCharge/cbc:Amount/@currencyID)>3",
+        "fires_when": "exists((//cac:InvoiceLine/cac:Price/cac:AllowanceCharge/cbc:Amount/@currencyID/text()[string-length() > 3])[1])",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BT-CL-05-116": [
+      {
+        "rule_id": "BT-CL-05-116",
+        "flag": "error",
+        "message": "Field character limit for Currency for item gross prices field has been exceeded. The maximum limit for this field is 3.",
+        "assert": "exists(cac:InvoiceLine/cac:Price/cac:AllowanceCharge/cbc:BaseAmount/@currencyID) and string-length(cac:InvoiceLine/cac:Price/cac:AllowanceCharge/cbc:BaseAmount/@currencyID)>3",
+        "fires_when": "exists((//cac:InvoiceLine/cac:Price/cac:AllowanceCharge/cbc:BaseAmount/@currencyID/text()[string-length() > 3])[1])",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BT-CL-05-74": [
+      {
+        "rule_id": "BT-CL-05-74",
+        "flag": "error",
+        "message": "Field character limit for Currency for paid amount field has been exceeded. The maximum limit for this field is 3.",
+        "assert": "exists(cac:LegalMonetaryTotal/cbc:PrepaidAmount/@currencyID) and string-length(cac:LegalMonetaryTotal/cbc:PrepaidAmount/@currencyID)>3",
+        "fires_when": "exists(cac:LegalMonetaryTotal/cbc:PrepaidAmount/@currencyID) and string-length(cac:LegalMonetaryTotal/cbc:PrepaidAmount/@currencyID)>3",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BT-CL-05-78": [
+      {
+        "rule_id": "BT-CL-05-78",
+        "flag": "error",
+        "message": "Field character limit for Currency for VAT category taxable amount field has been exceeded. The maximum limit for this field is 3.",
+        "assert": "exists(cac:TaxTotal/cac:TaxSubtotal/cbc:TaxableAmount/@currencyID) and string-length(cac:TaxTotal/cac:TaxSubtotal/cbc:TaxableAmount/@currencyID)>3",
+        "fires_when": "exists((//cac:TaxTotal//cac:TaxSubtotal/cbc:TaxableAmount/@currencyID/text()[string-length() > 3])[1])",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BT-CL-05-76": [
+      {
+        "rule_id": "BT-CL-05-76",
+        "flag": "error",
+        "message": "Field character limit for Currency for amount due for payment field has been exceeded. The maximum limit for this field is 3.",
+        "assert": "exists(cac:LegalMonetaryTotal/cbc:PayableAmount/@currencyID) and string-length(cac:LegalMonetaryTotal/cbc:PayableAmount/@currencyID)>3",
+        "fires_when": "exists(cac:LegalMonetaryTotal/cbc:PayableAmount/@currencyID) and string-length(cac:LegalMonetaryTotal/cbc:PayableAmount/@currencyID)>3",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BT-CL-05-80": [
+      {
+        "rule_id": "BT-CL-05-80",
+        "flag": "error",
+        "message": "Field character limit for Currency for category tax amount field has been exceeded. The maximum limit for this field is 3.",
+        "assert": "exists(cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount/@currencyID) and string-length(cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount/@currencyID)>3",
+        "fires_when": "exists((//cac:TaxTotal//cac:TaxSubtotal/cbc:TaxableAmount/@currencyID/text()[string-length() > 3])[1])",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BT-CL-05-90": [
+      {
+        "rule_id": "BT-CL-05-90",
+        "flag": "error",
+        "message": "Field character limit for Currency for invoice line net amount field has been exceeded. The maximum limit for this field is 3.",
+        "assert": "exists(cac:InvoiceLine/cbc:LineExtensionAmount/@currencyID) and string-length(cac:InvoiceLine/cbc:LineExtensionAmount/@currencyID)>3",
+        "fires_when": "exists((//cac:InvoiceLine/cbc:LineExtensionAmount/@currencyID/text()[string-length() > 3])[1])",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BT-CL-05-94": [
+      {
+        "rule_id": "BT-CL-05-94",
+        "flag": "error",
+        "message": "Field character limit for Currency for line allowance amount field has been exceeded. The maximum limit for this field is 3.",
+        "assert": "exists(cac:InvoiceLine/cac:AllowanceCharge/cbc:Amount/@currencyID) and string-length(cac:InvoiceLine/cac:AllowanceCharge/cbc:Amount/@currencyID)>3",
+        "fires_when": "exists((//cac:InvoiceLine/cac:AllowanceCharge/cbc:Amount/@currencyID/text()[string-length() > 3])[1])",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BT-CL-05-96": [
+      {
+        "rule_id": "BT-CL-05-96",
+        "flag": "error",
+        "message": "Field character limit for Currency for invoice line allowance base amount field has been exceeded. The maximum limit for this field is 3.",
+        "assert": "exists(cac:InvoiceLine/cac:AllowanceCharge/cbc:BaseAmount/@currencyID) and string-length(cac:InvoiceLine/cac:AllowanceCharge/cbc:BaseAmount/@currencyID)>3",
+        "fires_when": "exists((//cac:InvoiceLine/cac:AllowanceCharge/cbc:BaseAmount/@currencyID/text()[string-length() > 3])[1])",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-CL-400": [
+      {
+        "rule_id": "BR-CL-400",
+        "flag": "error",
+        "message": "Field character limit for Invoice Type Code field has been exceeded. The maximum limit for this field is 3.",
+        "assert": "exists(cbc:InvoiceTypeCode) and string-length(cbc:InvoiceTypeCode) > 3",
+        "fires_when": "exists(cbc:InvoiceTypeCode) and string-length(cbc:InvoiceTypeCode) > 3",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BT-CL-05": [
+      {
+        "rule_id": "BT-CL-05",
+        "flag": "error",
+        "message": "Field character limit for invoice total amount with VAT field has been exceeded. The maximum limit for this field is 3.",
+        "assert": "exists(cac:LegalMonetaryTotal/cbc:TaxInclusiveAmount/@currencyID) and string-length(cac:LegalMonetaryTotal/cbc:TaxInclusiveAmount/@currencyID)>3",
+        "fires_when": "exists(cac:LegalMonetaryTotal/cbc:TaxInclusiveAmount/@currencyID) and string-length(cac:LegalMonetaryTotal/cbc:TaxInclusiveAmount/@currencyID)>3",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-CL-300": [
+      {
+        "rule_id": "BR-CL-300",
+        "flag": "error",
+        "message": "Field character limit for Issue Date field has been exceeded. The maximum limit for this field is 10.",
+        "assert": "exists(cbc:IssueDate) and string-length(cbc:IssueDate) > 10",
+        "fires_when": "exists(cbc:IssueDate) and string-length(cbc:IssueDate) > 10",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-CL-02": [
+      {
+        "rule_id": "BR-CL-02",
+        "flag": "error",
+        "message": "Field character limit for Invoice identifier field has been exceeded. The maximum limit for this field is 127 (BT-1).",
+        "assert": "exists(cbc:ID) and string-length(cbc:ID) > 127",
+        "fires_when": "exists(cbc:ID) and string-length(cbc:ID) > 127",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-CL-22": [
+      {
+        "rule_id": "BR-CL-22",
+        "flag": "error",
+        "message": "Field character limit for Invoice Note field has been exceeded. The maximum limit for this field is 1000.",
+        "assert": "exists(cbc:Note) and string-length(cbc:Note) > 1000",
+        "fires_when": "exists((//cbc:Note/text()[string-length() > 1000])[1])",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-03": [
+      {
+        "rule_id": "BR-03",
+        "flag": "error",
+        "message": "An Invoice shall have an Invoice issue date (BT-2).",
+        "assert": "exists(cbc:IssueDate) and (cbc:IssueDate) !=''",
+        "fires_when": "not(exists(cbc:IssueDate) and (cbc:IssueDate) !='')",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-CL-03": [
+      {
+        "rule_id": "BR-CL-03",
+        "flag": "error",
+        "message": "Field character limit for Issue Date field has been exceeded. The maximum limit for this field is 10.",
+        "assert": "exists(cbc:IssueDate) and string-length(cbc:IssueDate) > 10",
+        "fires_when": "exists(cbc:IssueDate) and string-length(cbc:IssueDate) > 10",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      },
+      {
+        "rule_id": "BR-CL-03",
+        "flag": "error",
+        "message": "currencyID MUST be coded using ISO code list 4217 alpha-3",
+        "assert": "((not(contains(normalize-space(@currencyID), ' ')) and contains(' AED AFN ALL AMD ANG AOA ARS AUD AWG AZN BAM BBD BDT BGN BHD BIF BMD BND BOB BOV BRL BSD BTN BWP BYN BZD CAD CDF CHE CHF CHW CLF CLP CNY COP COU CRC CUC CUP CVE CZK DJF DKK DOP DZD EGP ERN ETB EUR FJD FKP GBP GEL GHS GIP GMD GNF GTQ GYD HKD HNL HRK HTG HUF IDR ILS INR IQD IRR ISK JMD JOD JPY KES KGS KHR KMF KPW KRW KWD KYD KZT LAK LBP LKR LRD LSL LYD MAD MDL MGA MKD MMK MNT MOP MRO MUR MVR MWK MXN MXV MYR MZN NAD NGN NIO NOK NPR NZD OMR PAB PEN PGK PHP PKR PLN PYG QAR RON RSD RUB RWF SAR SBD SCR SDG SEK SGD SHP SLL SOS SRD SSP STD SVC SYP SZL THB TJS TMT TND TOP TRY TTD TWD TZS UAH UGX USD USN UYI UYU UZS VEF VND VUV WST XAF XAG XAU XBA XBB XBC XBD XCD XDR XOF XPD XPF XPT XSU XTS XUA XXX YER ZAR ZMW ZWL ', concat(' ', normalize-space(@currencyID), ' '))))",
+        "fires_when": "string-length(@currencyID) > 0 and not(((not(contains(normalize-space(@currencyID), ' ')) and contains(' AED AFN ALL AMD ANG AOA ARS AUD AWG AZN BAM BBD BDT BGN BHD BIF BMD BND BOB BOV BRL BSD BTN BWP BYN BZD CAD CDF CHE CHF CHW CLF CLP CNY COP COU CRC CUC CUP CVE CZK DJF DKK DOP DZD EGP ERN ETB EUR FJD FKP GBP GEL GHS GIP GMD GNF GTQ GYD HKD HNL HRK HTG HUF IDR ILS INR IQD IRR ISK JMD JOD JPY KES KGS KHR KMF KPW KRW KWD KYD KZT LAK LBP LKR LRD LSL LYD MAD MDL MGA MKD MMK MNT MOP MRO MUR MVR MWK MXN MXV MYR MZN NAD NGN NIO NOK NPR NZD OMR PAB PEN PGK PHP PKR PLN PYG QAR RON RSD RUB RWF SAR SBD SCR SDG SEK SGD SHP SLL SOS SRD SSP STD SVC SYP SZL THB TJS TMT TND TOP TRY TTD TWD TZS UAH UGX USD USN UYI UYU UZS VEF VND VUV WST XAF XAG XAU XBA XBB XBC XBD XCD XDR XOF XPD XPF XPT XSU XTS XUA XXX YER ZAR ZMW ZWL ', concat(' ', normalize-space(@currencyID), ' ')))))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-CL-04": [
+      {
+        "rule_id": "BR-CL-04",
+        "flag": "error",
+        "message": "Field character limit for Invoice Type Code field has been exceeded. The maximum limit for this field is 3.",
+        "assert": "exists(cbc:InvoiceTypeCode) and string-length(cbc:InvoiceTypeCode) > 3",
+        "fires_when": "exists(cbc:InvoiceTypeCode) and string-length(cbc:InvoiceTypeCode) > 3",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      },
+      {
+        "rule_id": "BR-CL-04",
+        "flag": "error",
+        "message": "Invoice currency code MUST be coded using ISO code list 4217 alpha-3",
+        "assert": "((not(contains(normalize-space(.), ' ')) and contains(' AED AFN ALL AMD ANG AOA ARS AUD AWG AZN BAM BBD BDT BGN BHD BIF BMD BND BOB BOV BRL BSD BTN BWP BYN BZD CAD CDF CHE CHF CHW CLF CLP CNY COP COU CRC CUC CUP CVE CZK DJF DKK DOP DZD EGP ERN ETB EUR FJD FKP GBP GEL GHS GIP GMD GNF GTQ GYD HKD HNL HRK HTG HUF IDR ILS INR IQD IRR ISK JMD JOD JPY KES KGS KHR KMF KPW KRW KWD KYD KZT LAK LBP LKR LRD LSL LYD MAD MDL MGA MKD MMK MNT MOP MRO MUR MVR MWK MXN MXV MYR MZN NAD NGN NIO NOK NPR NZD OMR PAB PEN PGK PHP PKR PLN PYG QAR RON RSD RUB RWF SAR SBD SCR SDG SEK SGD SHP SLL SOS SRD SSP STD SVC SYP SZL THB TJS TMT TND TOP TRY TTD TWD TZS UAH UGX USD USN UYI UYU UZS VEF VND VUV WST XAF XAG XAU XBA XBB XBC XBD XCD XDR XOF XPD XPF XPT XSU XTS XUA XXX YER ZAR ZMW ZWL ', concat(' ', normalize-space(.), ' '))))",
+        "fires_when": "not(((not(contains(normalize-space(.), ' ')) and contains(' AED AFN ALL AMD ANG AOA ARS AUD AWG AZN BAM BBD BDT BGN BHD BIF BMD BND BOB BOV BRL BSD BTN BWP BYN BZD CAD CDF CHE CHF CHW CLF CLP CNY COP COU CRC CUC CUP CVE CZK DJF DKK DOP DZD EGP ERN ETB EUR FJD FKP GBP GEL GHS GIP GMD GNF GTQ GYD HKD HNL HRK HTG HUF IDR ILS INR IQD IRR ISK JMD JOD JPY KES KGS KHR KMF KPW KRW KWD KYD KZT LAK LBP LKR LRD LSL LYD MAD MDL MGA MKD MMK MNT MOP MRO MUR MVR MWK MXN MXV MYR MZN NAD NGN NIO NOK NPR NZD OMR PAB PEN PGK PHP PKR PLN PYG QAR RON RSD RUB RWF SAR SBD SCR SDG SEK SGD SHP SLL SOS SRD SSP STD SVC SYP SZL THB TJS TMT TND TOP TRY TTD TWD TZS UAH UGX USD USN UYI UYU UZS VEF VND VUV WST XAF XAG XAU XBA XBB XBC XBD XCD XDR XOF XPD XPF XPT XSU XTS XUA XXX YER ZAR ZMW ZWL ', concat(' ', normalize-space(.), ' ')))))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-CL-05": [
+      {
+        "rule_id": "BR-CL-05",
+        "flag": "error",
+        "message": "Field character limit for Currency Code field has been exceeded. The maximum limit for this field is 3.",
+        "assert": "exists(cbc:DocumentCurrencyCode) and string-length(cbc:DocumentCurrencyCode) > 3",
+        "fires_when": "exists(cbc:DocumentCurrencyCode) and string-length(cbc:DocumentCurrencyCode) > 3",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      },
+      {
+        "rule_id": "BR-CL-05",
+        "flag": "error",
+        "message": "Tax currency code MUST be coded using ISO code list 4217 alpha-3",
+        "assert": "((not(contains(normalize-space(.), ' ')) and contains(' AED AFN ALL AMD ANG AOA ARS AUD AWG AZN BAM BBD BDT BGN BHD BIF BMD BND BOB BOV BRL BSD BTN BWP BYN BZD CAD CDF CHE CHF CHW CLF CLP CNY COP COU CRC CUC CUP CVE CZK DJF DKK DOP DZD EGP ERN ETB EUR FJD FKP GBP GEL GHS GIP GMD GNF GTQ GYD HKD HNL HRK HTG HUF IDR ILS INR IQD IRR ISK JMD JOD JPY KES KGS KHR KMF KPW KRW KWD KYD KZT LAK LBP LKR LRD LSL LYD MAD MDL MGA MKD MMK MNT MOP MRO MUR MVR MWK MXN MXV MYR MZN NAD NGN NIO NOK NPR NZD OMR PAB PEN PGK PHP PKR PLN PYG QAR RON RSD RUB RWF SAR SBD SCR SDG SEK SGD SHP SLL SOS SRD SSP STD SVC SYP SZL THB TJS TMT TND TOP TRY TTD TWD TZS UAH UGX USD USN UYI UYU UZS VEF VND VUV WST XAF XAG XAU XBA XBB XBC XBD XCD XDR XOF XPD XPF XPT XSU XTS XUA XXX YER ZAR ZMW ZWL ', concat(' ', normalize-space(.), ' '))))",
+        "fires_when": "not(((not(contains(normalize-space(.), ' ')) and contains(' AED AFN ALL AMD ANG AOA ARS AUD AWG AZN BAM BBD BDT BGN BHD BIF BMD BND BOB BOV BRL BSD BTN BWP BYN BZD CAD CDF CHE CHF CHW CLF CLP CNY COP COU CRC CUC CUP CVE CZK DJF DKK DOP DZD EGP ERN ETB EUR FJD FKP GBP GEL GHS GIP GMD GNF GTQ GYD HKD HNL HRK HTG HUF IDR ILS INR IQD IRR ISK JMD JOD JPY KES KGS KHR KMF KPW KRW KWD KYD KZT LAK LBP LKR LRD LSL LYD MAD MDL MGA MKD MMK MNT MOP MRO MUR MVR MWK MXN MXV MYR MZN NAD NGN NIO NOK NPR NZD OMR PAB PEN PGK PHP PKR PLN PYG QAR RON RSD RUB RWF SAR SBD SCR SDG SEK SGD SHP SLL SOS SRD SSP STD SVC SYP SZL THB TJS TMT TND TOP TRY TTD TWD TZS UAH UGX USD USN UYI UYU UZS VEF VND VUV WST XAF XAG XAU XBA XBB XBC XBD XCD XDR XOF XPD XPF XPT XSU XTS XUA XXX YER ZAR ZMW ZWL ', concat(' ', normalize-space(.), ' ')))))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-04": [
+      {
+        "rule_id": "BR-04",
+        "flag": "error",
+        "message": "An Invoice shall have an Invoice type code (BT-3).",
+        "assert": "(exists(cbc:InvoiceTypeCode) and (cbc:InvoiceTypeCode) !='') or (exists(cbc:CreditNoteTypeCode) and (cbc:CreditNoteTypeCode) !='')",
+        "fires_when": "not((exists(cbc:InvoiceTypeCode) and (cbc:InvoiceTypeCode) !='') or (exists(cbc:CreditNoteTypeCode) and (cbc:CreditNoteTypeCode) !=''))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-05": [
+      {
+        "rule_id": "BR-05",
+        "flag": "error",
+        "message": "An Invoice shall have an Invoice currency code (BT-5).",
+        "assert": "exists(cbc:DocumentCurrencyCode) and (cbc:DocumentCurrencyCode) !=''",
+        "fires_when": "not(exists(cbc:DocumentCurrencyCode) and (cbc:DocumentCurrencyCode) !='')",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-06": [
+      {
+        "rule_id": "BR-06",
+        "flag": "error",
+        "message": "An Invoice shall contain the Seller name (BT-27).",
+        "assert": "exists(cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName) and (cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName) !=''",
+        "fires_when": "not(exists(cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName) and (cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName) !='')",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BT-CL-27": [
+      {
+        "rule_id": "BT-CL-27",
+        "flag": "error",
+        "message": "Field character limit for Seller name field has been exceeded. The maximum limit for this field is 127.",
+        "assert": "exists(cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName) and string-length(cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName) > 127",
+        "fires_when": "exists(cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName) and string-length(cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName) > 127",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BT-CL-39": [
+      {
+        "rule_id": "BT-CL-39",
+        "flag": "error",
+        "message": "Field character limit for city name field has been exceeded. The maximum limit for this field is 127.",
+        "assert": "not(exists(cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:CountrySubentity)) and string-length(cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:CountrySubentity) > 127",
+        "fires_when": "exists(cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:CountrySubentity) and string-length(cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:CountrySubentity)>127",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-08": [
+      {
+        "rule_id": "BR-08",
+        "flag": "error",
+        "message": "An Invoice shall contain the Seller postal address (BG-5)",
+        "assert": "exists(cac:AccountingSupplierParty/cac:Party/cac:PostalAddress) and count(cac:AccountingSupplierParty/cac:Party/cac:PostalAddress) >0",
+        "fires_when": "not(exists(cac:AccountingSupplierParty/cac:Party/cac:PostalAddress) and count(cac:AccountingSupplierParty/cac:Party/cac:PostalAddress) >0)",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BT-CL-54": [
+      {
+        "rule_id": "BT-CL-54",
+        "flag": "error",
+        "message": "Field character limit for city name field has been exceeded. The maximum limit for this field is 127.",
+        "assert": "exists(cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CountrySubentity)) and string-length(cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CountrySubentity) > 127",
+        "fires_when": "exists(cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CountrySubentity) and string-length(cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CountrySubentity)>127",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-16": [
+      {
+        "rule_id": "BR-16",
+        "flag": "error",
+        "message": "An Invoice shall have at least one Invoice line (BG-25)",
+        "assert": "exists(cac:InvoiceLine) or exists(cac:CreditNoteLine)",
+        "fires_when": "not(exists(cac:InvoiceLine) or exists(cac:CreditNoteLine))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-53": [
+      {
+        "rule_id": "BR-53",
+        "flag": "error",
+        "message": "If the VAT accounting currency code (BT-6) is present, then the Invoice total VAT amount in accounting currency (BT-111) shall be provided.",
+        "assert": "every $taxcurrency in cbc:TaxCurrencyCode satisfies exists(//cac:TaxTotal/cbc:TaxAmount[@currencyID=$taxcurrency])",
+        "fires_when": "not(every $taxcurrency in cbc:TaxCurrencyCode satisfies exists(//cac:TaxTotal/cbc:TaxAmount[@currencyID=$taxcurrency]))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-CO-15": [
+      {
+        "rule_id": "BR-CO-15",
+        "flag": "error",
+        "message": "Invoice total amount with VAT (BT-112) = Invoice total amount without VAT (BT-109) + Invoice total VAT amount (BT-110).",
+        "assert": "every $Currency in cbc:DocumentCurrencyCode satisfies (count(cac:TaxTotal/xs:decimal(cbc:TaxAmount[@currencyID=$Currency])) >= 1) and (cac:LegalMonetaryTotal/xs:decimal(cbc:TaxInclusiveAmount) = round( (cac:LegalMonetaryTotal/xs:decimal(cbc:TaxExclusiveAmount) + sum(cac:TaxTotal/cac:TaxSubtotal/xs:decimal(cbc:TaxAmount))) * 10 * 10) div 100)",
+        "fires_when": "not(every $Currency in cbc:DocumentCurrencyCode satisfies (count(cac:TaxTotal/xs:decimal(cbc:TaxAmount[@currencyID=$Currency])) >= 1) and (cac:LegalMonetaryTotal/xs:decimal(cbc:TaxInclusiveAmount) = round( (cac:LegalMonetaryTotal/xs:decimal(cbc:TaxExclusiveAmount) + sum(cac:TaxTotal/cac:TaxSubtotal/xs:decimal(cbc:TaxAmount))) * 10 * 10) div 100))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-CO-18": [
+      {
+        "rule_id": "BR-CO-18",
+        "flag": "error",
+        "message": "An Invoice shall at least have one VAT breakdown group (BG-23).",
+        "assert": "exists(cac:TaxTotal/cac:TaxSubtotal)",
+        "fires_when": "not(exists(cac:TaxTotal/cac:TaxSubtotal))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-E-01": [
+      {
+        "rule_id": "BR-E-01",
+        "flag": "error",
+        "message": "An Invoice that contains an Invoice line (BG-25), a Document level allowance (BG-20) where the VAT category code (BT-151 or BT-95) is \"Exempt from VAT\" shall contain exactly one VAT breakdown (BG-23) with the VAT category code (BT-118) equal to \"Exempt from VAT\".",
+        "assert": "((exists(//cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'E']) or exists(//cac:ClassifiedTaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'E'])) and (count(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'E']) = 1)) or (not(//cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'E']) and not(//cac:ClassifiedTaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'E']))",
+        "fires_when": "not(((exists(//cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'E']) or exists(//cac:ClassifiedTaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'E'])) and (count(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'E']) = 1)) or (not(//cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'E']) and not(//cac:ClassifiedTaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'E'])))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-O-01": [
+      {
+        "rule_id": "BR-O-01",
+        "flag": "error",
+        "message": "An Invoice that contains an Invoice line (BG-25), a Document level allowance (BG-20) where the VAT category code (BT-151 or BT-95) is \"Not subject to VAT\" shall contain exactly one VAT breakdown group (BG-23) with the VAT category code (BT-118) equal to \"Not subject to VAT\".",
+        "assert": "((exists(//cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'O']) or exists(//cac:ClassifiedTaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'O'])) and (count(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'O']) = 1)) or (not(//cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'O']) and not(//cac:ClassifiedTaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'O']))",
+        "fires_when": "not(((exists(//cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'O']) or exists(//cac:ClassifiedTaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'O'])) and (count(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'O']) = 1)) or (not(//cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'O']) and not(//cac:ClassifiedTaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'O'])))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-O-02": [
+      {
+        "rule_id": "BR-O-02",
+        "flag": "error",
+        "message": "An Invoice that contains an Invoice line (BG-25) where the Invoiced item VAT category code (BT-151) is \"Not subject to VAT\"\" shall not contain the Seller VAT registration number (BT-31), or the Buyer VAT registration number (BT-48).",
+        "assert": "(exists(//cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'O'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) and (not(//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID) and not(//cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID) and not(//cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID))) or not(//cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'O'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'])",
+        "fires_when": "not((exists(//cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'O'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) and (not(//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID) and not(//cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID) and not(//cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID))) or not(//cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'O'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-O-03": [
+      {
+        "rule_id": "BR-O-03",
+        "flag": "error",
+        "message": "An Invoice that contains a Document level allowance (BG-20) where the Document level allowance VAT category code (BT-95) is \"Not subject to VAT\" shall not contain the Seller VAT registration number (BT-31), or the Buyer VAT registration number (BT-48).",
+        "assert": "(exists((/ubl:Invoice|/cn:CreditNote)/cac:AllowanceCharge[cbc:ChargeIndicator=false()]/cac:TaxCategory[normalize-space(cbc:ID) = 'O'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) and (not(//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID) and not(//cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID) and not(//cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID))) or not(exists((/ubl:Invoice|/cn:CreditNote)/cac:AllowanceCharge[cbc:ChargeIndicator=false()]/cac:TaxCategory[normalize-space(cbc:ID) = 'O'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']))",
+        "fires_when": "string-length((/ubl:Invoice|/cn:CreditNote)/cac:AllowanceCharge/cbc:ChargeIndicator) > 0 and not((exists((/ubl:Invoice|/cn:CreditNote)/cac:AllowanceCharge[cbc:ChargeIndicator=false()]/cac:TaxCategory[normalize-space(cbc:ID) = 'O'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) and (not(//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID) and not(//cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID) and not(//cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID))) or not(exists((/ubl:Invoice|/cn:CreditNote)/cac:AllowanceCharge[cbc:ChargeIndicator=false()]/cac:TaxCategory[normalize-space(cbc:ID) = 'O'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'])))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-O-11": [
+      {
+        "rule_id": "BR-O-11",
+        "flag": "error",
+        "message": "An Invoice that contains a VAT breakdown group (BG-23) with a VAT category code (BT-118) \"Not subject to VAT\" shall not contain other VAT breakdown groups (BG-23).",
+        "assert": "(exists(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'O']) and count(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) != 'O'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) = 0) or not(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'O'])",
+        "fires_when": "not((exists(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'O']) and count(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) != 'O'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) = 0) or not(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'O']))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-CL-310": [
+      {
+        "rule_id": "BR-CL-310",
+        "flag": "error",
+        "message": "The buyer VAT registration number (BT-48) must contain 15 digits. The first digit and the last digit is “3”",
+        "assert": "exists(cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID) and string-length(cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID) > 15",
+        "fires_when": "exists(cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID) and string-length(cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/(normalize-space(upper-case(cbc:ID)) = 'VAT')]/cbc:CompanyID) > 15",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BT-CL-31": [
+      {
+        "rule_id": "BT-CL-31",
+        "flag": "error",
+        "message": "Field character limit for VAT number (registered) field has been exceeded. The maximum limit for this field is 15.",
+        "assert": "exists(cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID) and string-length(cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID) > 15",
+        "fires_when": "exists(cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID) and string-length(cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID) > 15",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-O-12": [
+      {
+        "rule_id": "BR-O-12",
+        "flag": "error",
+        "message": "An Invoice that contains a VAT breakdown group (BG-23) with a VAT category code (BT-118) \"Not subject to VAT\" shall not contain an Invoice line (BG-25) where the Invoiced item VAT category code (BT-151) is not \"Not subject to VAT\".",
+        "assert": "(exists(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'O']) and count(//cac:ClassifiedTaxCategory[normalize-space(cbc:ID) != 'O'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) = 0) or not(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'O'])",
+        "fires_when": "not((exists(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'O']) and count(//cac:ClassifiedTaxCategory[normalize-space(cbc:ID) != 'O'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) = 0) or not(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'O']))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-O-13": [
+      {
+        "rule_id": "BR-O-13",
+        "flag": "error",
+        "message": "An Invoice that contains a VAT breakdown group (BG-23) with a VAT category code (BT-118) \"Not subject to VAT\" shall not contain Document level allowances (BG-20) where Document level allowance VAT category code (BT-95) is not \"Not subject to VAT\".",
+        "assert": "(exists(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'O']) and count(//cac:AllowanceCharge[cbc:ChargeIndicator=false()]/cac:TaxCategory[normalize-space(cbc:ID) != 'O'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) = 0) or not(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'O'])",
+        "fires_when": "not((exists(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'O']) and count(//cac:AllowanceCharge[cbc:ChargeIndicator=false()]/cac:TaxCategory[normalize-space(cbc:ID) != 'O'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']) = 0) or not(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'O']))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-Z-01": [
+      {
+        "rule_id": "BR-Z-01",
+        "flag": "error",
+        "message": "An Invoice that contains an Invoice line (BG-25), a Document level allowance (BG-20) where the VAT category code (BT-151 or BT-95) is \"Zero rated\" shall contain in the VAT breakdown (BG-23) exactly one VAT category code (BT-118) equal with \"Zero rated\".",
+        "assert": "((exists(//cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'Z']) or exists(//cac:ClassifiedTaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'Z'])) and (count(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'Z']) = 1)) or (not(//cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'Z']) and not(//cac:ClassifiedTaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'Z']))",
+        "fires_when": "not(((exists(//cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'Z']) or exists(//cac:ClassifiedTaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'Z'])) and (count(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'Z']) = 1)) or (not(//cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'Z']) and not(//cac:ClassifiedTaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID[normalize-space(.) = 'Z'])))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BT-CL-126": [
+      {
+        "rule_id": "BT-CL-126",
+        "flag": "error",
+        "message": "Field character limit for Invoice line identifier field has been exceeded. The maximum limit for this field is 4.",
+        "assert": "exists(cac:InvoiceLine/cbc:ID) and string-length(cac:InvoiceLine/cbc:ID) > 4",
+        "fires_when": "exists(cac:InvoiceLine/cbc:ID) and string-length(cac:InvoiceLine/cbc:ID) > 4",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BT-CL-129": [
+      {
+        "rule_id": "BT-CL-129",
+        "flag": "error",
+        "message": "Field character limit for Invoiced quantity field has been exceeded. The maximum limit for this field is 14.",
+        "assert": "exists(cac:InvoiceLine/cbc:InvoicedQuantity) and string-length(cac:InvoiceLine/cbc:InvoicedQuantity) > 14",
+        "fires_when": "exists(cac:InvoiceLine/cbc:InvoicedQuantity) and string-length(cac:InvoiceLine/cbc:InvoicedQuantity) > 14",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BT-CL-130": [
+      {
+        "rule_id": "BT-CL-130",
+        "flag": "error",
+        "message": "Field character limit for Invoiced quantity unit of measure field has been exceeded. The maximum limit for this field is 127.",
+        "assert": "exists(cac:InvoiceLine/cbc:InvoicedQuantity/@unitCode) and string-length(cac:InvoiceLine/cbc:InvoicedQuantity/@unitCode) > 14",
+        "fires_when": "exists(cac:InvoiceLine/cbc:InvoicedQuantity/@unitCode) and string-length(cac:InvoiceLine/cbc:InvoicedQuantity/@unitCode) > 127",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BT-CL-153": [
+      {
+        "rule_id": "BT-CL-153",
+        "flag": "error",
+        "message": "Field character limit for Item name field has been exceeded. The maximum limit for this field is 14.BT-131]-Field character limit for Invoice line net amount field has been exceeded. The maximum limit for this field is 14.",
+        "assert": "exists(cac:InvoiceLine/cac:Item/cbc:Name) and string-length(cac:InvoiceLine/cac:Item/cbc:Name) > 1000",
+        "fires_when": "exists(cac:Item/cbc:Name) and string-length(cac:Item/cbc:Name) > 1000",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-21": [
+      {
+        "rule_id": "BR-21",
+        "flag": "error",
+        "message": "Each Invoice line (BG-25) shall have an Invoice line identifier (BT-126).",
+        "assert": "(cbc:ID) != ''",
+        "fires_when": "not((cbc:ID) != '')",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-22": [
+      {
+        "rule_id": "BR-22",
+        "flag": "error",
+        "message": "Each Invoice line (BG-25) shall have an Invoiced quantity (BT-129).",
+        "assert": "exists(cbc:InvoicedQuantity) or exists(cbc:CreditedQuantity)",
+        "fires_when": "(not(exists(cbc:InvoicedQuantity)) or cbc:InvoicedQuantity/text() = '0')",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-24": [
+      {
+        "rule_id": "BR-24",
+        "flag": "error",
+        "message": "Each Invoice line (BG-25) shall have an Invoice line net amount (BT-131).",
+        "assert": "exists(cbc:LineExtensionAmount)",
+        "fires_when": "not(exists(cbc:LineExtensionAmount))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-25": [
+      {
+        "rule_id": "BR-25",
+        "flag": "error",
+        "message": "Each Invoice line (BG-25) shall contain the Item name (BT-153).",
+        "assert": "(cac:Item/cbc:Name) != ''",
+        "fires_when": "not((cac:Item/cbc:Name) != '')",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-26": [
+      {
+        "rule_id": "BR-26",
+        "flag": "error",
+        "message": "Each Invoice line (BG-25) shall contain the Item net price (BT-146).",
+        "assert": "exists(cac:Price/cbc:PriceAmount)",
+        "fires_when": "not(exists(cac:Price/cbc:PriceAmount))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-CO-04": [
+      {
+        "rule_id": "BR-CO-04",
+        "flag": "error",
+        "message": "Each Invoice line (BG-25) shall be categorized with an Invoiced item VAT category code (BT-151).",
+        "assert": "(cac:Item/cac:ClassifiedTaxCategory[cac:TaxScheme/(normalize-space(upper-case(cbc:ID))='VAT')]/cbc:ID)",
+        "fires_when": "not((cac:Item/cac:ClassifiedTaxCategory[cac:TaxScheme/(normalize-space(upper-case(cbc:ID))='VAT')]/cbc:ID))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-DEC-23": [
+      {
+        "rule_id": "BR-DEC-23",
+        "flag": "error",
+        "message": "The allowed maximum number of decimals for the Invoice line net amount (BT-131) is 2.",
+        "assert": "string-length(substring-after(cbc:LineExtensionAmount,'.'))<=2",
+        "fires_when": "not(string-length(substring-after(cbc:LineExtensionAmount,'.'))<=2)",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-41": [
+      {
+        "rule_id": "BR-41",
+        "flag": "error",
+        "message": "Each Invoice line allowance (BG-27) shall have an Invoice line allowance amount (BT-136).",
+        "assert": "exists(cbc:Amount)",
+        "fires_when": "not(exists(cbc:Amount))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BT-CL-136": [
+      {
+        "rule_id": "BT-CL-136",
+        "flag": "error",
+        "message": "Field character limit for Invoice line allowance amount (discount or rebate amount) field has been exceeded. The maximum limit for this field is 14.BT-131]-Field character limit for Invoice line net amount field has been exceeded. The maximum limit for this field is 14.",
+        "assert": "string-length(cbc:AllowanceChargeReasonCode) > 14",
+        "fires_when": "string-length(cbc:AllowanceChargeReasonCode) > 14",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BT-CL-137": [
+      {
+        "rule_id": "BT-CL-137",
+        "flag": "error",
+        "message": "Field character limit for Invoice line allowance base amount field has been exceeded. The maximum limit for this field is 14.BT-131]-Field character limit for Invoice line net amount field has been exceeded. The maximum limit for this field is 14.",
+        "assert": "exists(cac:InvoiceLine/cac:AllowanceCharge/cbc:BaseAmount) and string-length(cac:InvoiceLine/cac:AllowanceCharge/cbc:BaseAmount) > 14",
+        "fires_when": "exists(cac:InvoiceLine/cac:AllowanceCharge/cbc:BaseAmount) and string-length(cac:InvoiceLine/cac:AllowanceCharge/cbc:BaseAmount) > 14",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-42": [
+      {
+        "rule_id": "BR-42",
+        "flag": "error",
+        "message": "Each Invoice line allowance (BG-27) shall have an Invoice line allowance reason (BT-139) or an Invoice line allowance reason code (BT-140).",
+        "assert": "(exists(cbc:AllowanceChargeReason) and (cbc:AllowanceChargeReason) !='') or (exists(cbc:AllowanceChargeReasonCode) and (cbc:AllowanceChargeReasonCode) !='')",
+        "fires_when": "not((exists(cbc:AllowanceChargeReason) and (cbc:AllowanceChargeReason) !='') or (exists(cbc:AllowanceChargeReasonCode) and (cbc:AllowanceChargeReasonCode) !=''))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-DEC-24": [
+      {
+        "rule_id": "BR-DEC-24",
+        "flag": "error",
+        "message": "The allowed maximum number of decimals for the Invoice line allowance amount (BT-136) is 2.",
+        "assert": "string-length(substring-after(cbc:Amount,'.'))<=2",
+        "fires_when": "not(string-length(substring-after(cbc:Amount,'.'))<=2)",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-DEC-25": [
+      {
+        "rule_id": "BR-DEC-25",
+        "flag": "error",
+        "message": "The allowed maximum number of decimals for the Invoice line allowance base amount (BT-137) is 2.",
+        "assert": "string-length(substring-after(cbc:BaseAmount,'.'))<=2",
+        "fires_when": "not(string-length(substring-after(cbc:BaseAmount,'.'))<=2)",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-54": [
+      {
+        "rule_id": "BR-54",
+        "flag": "error",
+        "message": "Each Item attribute (BG-32) shall contain an Item attribute name (BT-160) and an Item attribute value (BT-161).",
+        "assert": "exists(cbc:Name) and exists(cbc:Value)",
+        "fires_when": "not(exists(cbc:Name) and exists(cbc:Value))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-49": [
+      {
+        "rule_id": "BR-49",
+        "flag": "error",
+        "message": "A Payment instruction (BG-16) shall specify the Payment means type code (BT-81).",
+        "assert": "exists(cbc:PaymentMeansCode)",
+        "fires_when": "not(exists(cbc:PaymentMeansCode))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-55": [
+      {
+        "rule_id": "BR-55",
+        "flag": "error",
+        "message": "Each Preceding Invoice reference (BG-3) shall contain a Preceding Invoice reference (BT-25).",
+        "assert": "exists(cac:InvoiceDocumentReference/cbc:ID) and (cac:InvoiceDocumentReference/cbc:ID) !=''",
+        "fires_when": "not(exists(cac:InvoiceDocumentReference/cbc:ID) and (cac:InvoiceDocumentReference/cbc:ID) !='')",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-09": [
+      {
+        "rule_id": "BR-09",
+        "flag": "error",
+        "message": "The Seller postal address (BG-5) shall contain a Seller country code (BT-40).",
+        "assert": "(cac:Country/cbc:IdentificationCode) != ''",
+        "fires_when": "not((cac:Country/cbc:IdentificationCode) != '')",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BT-CL-40": [
+      {
+        "rule_id": "BT-CL-40",
+        "flag": "error",
+        "message": "Field character limit for Address - Country code field has been exceeded. The maximum limit for this field is 2.",
+        "assert": "exists(cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode) and string-length(cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode) > 2",
+        "fires_when": "exists(cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode) and string-length(cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode) > 2",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-CO-14": [
+      {
+        "rule_id": "BR-CO-14",
+        "flag": "error",
+        "message": "Invoice total VAT amount (BT-110) = Σ VAT category tax amount (BT-117).",
+        "assert": "(xs:decimal(child::cbc:TaxAmount)= round((sum(cac:TaxSubtotal/xs:decimal(cbc:TaxAmount)) * 10 * 10)) div 100) or not(cac:TaxSubtotal)",
+        "fires_when": "not((xs:decimal(child::cbc:TaxAmount)= round((sum(cac:TaxSubtotal/xs:decimal(cbc:TaxAmount)) * 10 * 10)) div 100) or not(cac:TaxSubtotal))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-45": [
+      {
+        "rule_id": "BR-45",
+        "flag": "error",
+        "message": "Each VAT breakdown (BG-23) shall have a VAT category taxable amount (BT-116).",
+        "assert": "exists(cbc:TaxableAmount)",
+        "fires_when": "not(exists(cbc:TaxableAmount))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-46": [
+      {
+        "rule_id": "BR-46",
+        "flag": "error",
+        "message": "Each VAT breakdown (BG-23) shall have a VAT category tax amount (BT-117).",
+        "assert": "exists(cbc:TaxAmount)",
+        "fires_when": "not(exists(cbc:TaxAmount))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-47": [
+      {
+        "rule_id": "BR-47",
+        "flag": "error",
+        "message": "Each VAT breakdown (BG-23) shall be defined through a VAT category code (BT-118).",
+        "assert": "exists(cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID)",
+        "fires_when": "not(exists(cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:ID))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BT-CL-118": [
+      {
+        "rule_id": "BT-CL-118",
+        "flag": "error",
+        "message": "Field character limit for VAT category code field has been exceeded. The maximum limit for this field is 1.",
+        "assert": "exists(cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount/cac:TaxCategory/cbc:ID) and string-length(cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount/cac:TaxCategory/cbc:ID) > 1",
+        "fires_when": "exists(cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount/cac:TaxCategory/cbc:ID) and string-length(cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount/cac:TaxCategory/cbc:ID) > 1",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BT-CL-119": [
+      {
+        "rule_id": "BT-CL-119",
+        "flag": "error",
+        "message": "Field character limit for VAT category rate field has been exceeded. The maximum limit for this field is 6.",
+        "assert": "exists(cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount/cac:TaxCategory/cbc:Percent) and string-length(cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount/cac:TaxCategory/cbc:Percent) > 6",
+        "fires_when": "exists(cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount/cac:TaxCategory/cbc:Percent) and string-length(cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount/cac:TaxCategory/cbc:Percent) > 6",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BT-CL-117": [
+      {
+        "rule_id": "BT-CL-117",
+        "flag": "error",
+        "message": "Field character limit for VAT category tax amount field has been exceeded. The maximum limit for this field is 14.",
+        "assert": "exists(cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount) and string-length(cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount) > 14",
+        "fires_when": "exists(cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount) and string-length(cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount) > 14",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-48": [
+      {
+        "rule_id": "BR-48",
+        "flag": "error",
+        "message": "Each VAT breakdown (BG-23) shall have a VAT category rate (BT-119), except if the Invoice is not subject to VAT.",
+        "assert": "exists(cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:Percent) or (cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/normalize-space(cbc:ID)='O')",
+        "fires_when": "not(exists(cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/cbc:Percent) or (cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/normalize-space(cbc:ID)='O'))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-CO-17": [
+      {
+        "rule_id": "BR-CO-17",
+        "flag": "error",
+        "message": "VAT category tax amount (BT-117) = VAT category taxable amount (BT-116) x (VAT category rate (BT-119) / 100), rounded to two decimals.",
+        "assert": "(round(cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/xs:decimal(cbc:Percent)) = 0 and (round(xs:decimal(cbc:TaxAmount)) = 0)) or (round(cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/xs:decimal(cbc:Percent)) != 0 and ((abs(xs:decimal(cbc:TaxAmount)) - 1 < round(abs(xs:decimal(cbc:TaxableAmount)) * (cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/xs:decimal(cbc:Percent) div 100) * 10 * 10) div 100 ) and (abs(xs:decimal(cbc:TaxAmount)) + 1 > round(abs(xs:decimal(cbc:TaxableAmount)) * (cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/xs:decimal(cbc:Percent) div 100) * 10 * 10) div 100 ))) or (not(exists(cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/xs:decimal(cbc:Percent))) and (round(xs:decimal(cbc:TaxAmount)) = 0))",
+        "fires_when": "not((round(cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/xs:decimal(cbc:Percent)) = 0 and (round(xs:decimal(cbc:TaxAmount)) = 0)) or (round(cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/xs:decimal(cbc:Percent)) != 0 and ((abs(xs:decimal(cbc:TaxAmount)) - 1 < round(abs(xs:decimal(cbc:TaxableAmount)) * (cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/xs:decimal(cbc:Percent) div 100) * 10 * 10) div 100 ) and (abs(xs:decimal(cbc:TaxAmount)) + 1 > round(abs(xs:decimal(cbc:TaxableAmount)) * (cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/xs:decimal(cbc:Percent) div 100) * 10 * 10) div 100 ))) or (not(exists(cac:TaxCategory[cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']/xs:decimal(cbc:Percent))) and (round(xs:decimal(cbc:TaxAmount)) = 0)))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-DEC-19": [
+      {
+        "rule_id": "BR-DEC-19",
+        "flag": "error",
+        "message": "The allowed maximum number of decimals for the VAT category taxable amount (BT-116) is 2.",
+        "assert": "string-length(substring-after(cbc:TaxableAmount,'.'))<=2",
+        "fires_when": "not(string-length(substring-after(cbc:TaxableAmount,'.'))<=2)",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-DEC-20": [
+      {
+        "rule_id": "BR-DEC-20",
+        "flag": "error",
+        "message": "The allowed maximum number of decimals for the VAT category tax amount (BT-117) is 2.",
+        "assert": "string-length(substring-after(cbc:TaxAmount,'.'))<=2",
+        "fires_when": "not(string-length(substring-after(cbc:TaxAmount,'.'))<=2)",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-E-09": [
+      {
+        "rule_id": "BR-E-09",
+        "flag": "error",
+        "message": "The VAT category tax amount (BT-117) In a VAT breakdown (BG-23) where the VAT category code (BT-118) equals \"Exempt from VAT\" shall equal 0 (zero).",
+        "assert": "xs:decimal(../cbc:TaxAmount) = 0",
+        "fires_when": "not(xs:decimal(../cbc:TaxAmount) = 0)",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-E-10": [
+      {
+        "rule_id": "BR-E-10",
+        "flag": "error",
+        "message": "A VAT breakdown (BG-23) with VAT Category code (BT-118) \"Exempt from VAT\" shall have a VAT exemption reason code (BT-121) or a VAT exemption reason text (BT-120).",
+        "assert": "exists(cbc:TaxExemptionReason) or exists(cbc:TaxExemptionReasonCode)",
+        "fires_when": "not(exists(cbc:TaxExemptionReason) or exists(cbc:TaxExemptionReasonCode))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-E-06": [
+      {
+        "rule_id": "BR-E-06",
+        "flag": "error",
+        "message": "In a Document level allowance (BG-20) where the Document level allowance VAT category code (BT-95) is \"Exempt from VAT\", the Document level allowance VAT rate (BT-96) shall be 0 (zero).",
+        "assert": "(xs:decimal(cbc:Percent) = 0)",
+        "fires_when": "not((xs:decimal(cbc:Percent) = 0))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BT-CL-152": [
+      {
+        "rule_id": "BT-CL-152",
+        "flag": "error",
+        "message": "Field character limit for Invoiced item VAT rate field has been exceeded. The maximum limit for this field is 6.",
+        "assert": "exists(cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory/cbc:Percent) and string-length(cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory/cbc:Percent) > 6",
+        "fires_when": "exists(cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory/cbc:Percent) and string-length(cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory/cbc:Percent) > 6",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-E-05": [
+      {
+        "rule_id": "BR-E-05",
+        "flag": "error",
+        "message": "In an Invoice line (BG-25) where the Invoiced item VAT category code (BT-151) is \"Exempt from VAT\", the Invoiced item VAT rate (BT-152) shall be 0 (zero).",
+        "assert": "(xs:decimal(cbc:Percent) = 0)",
+        "fires_when": "not((xs:decimal(cbc:Percent) = 0))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-O-08": [
+      {
+        "rule_id": "BR-O-08",
+        "flag": "error",
+        "message": "In a VAT breakdown (BG-23) where the VAT category code (BT-118) is \" Not subject to VAT\" the VAT category taxable amount (BT-116) shall equal the sum of Invoice line net amounts (BT-131) minus the sum of Document level allowance amounts (BT-92) where the VAT category codes (BT-151, BT-95) are \"Not subject to VAT\".",
+        "assert": "(exists(//cac:InvoiceLine) and (xs:decimal(../cbc:TaxableAmount) = (sum(../../../cac:InvoiceLine[cac:Item/cac:ClassifiedTaxCategory/normalize-space(cbc:ID)='O']/xs:decimal(cbc:LineExtensionAmount)) + sum(../../../cac:AllowanceCharge[cbc:ChargeIndicator=true()][cac:TaxCategory/normalize-space(cbc:ID)='O']/xs:decimal(cbc:Amount)) - sum(../../../cac:AllowanceCharge[cbc:ChargeIndicator=false()][cac:TaxCategory/normalize-space(cbc:ID)='O']/xs:decimal(cbc:Amount))))) or (exists(//cac:CreditNoteLine) and (xs:decimal(../cbc:TaxableAmount) = (sum(../../../cac:CreditNoteLine[cac:Item/cac:ClassifiedTaxCategory/normalize-space(cbc:ID)='O']/xs:decimal(cbc:LineExtensionAmount)) + sum(../../../cac:AllowanceCharge[cbc:ChargeIndicator=true()][cac:TaxCategory/normalize-space(cbc:ID)='O']/xs:decimal(cbc:Amount)) - sum(../../../cac:AllowanceCharge[cbc:ChargeIndicator=false()][cac:TaxCategory/normalize-space(cbc:ID)='O']/xs:decimal(cbc:Amount)))))",
+        "fires_when": "not((exists(//cac:InvoiceLine) and (xs:decimal(../cbc:TaxableAmount) = (sum(../../../cac:InvoiceLine[cac:Item/cac:ClassifiedTaxCategory/normalize-space(cbc:ID)='O']/xs:decimal(cbc:LineExtensionAmount)) + sum(../../../cac:AllowanceCharge[cbc:ChargeIndicator=true()][cac:TaxCategory/normalize-space(cbc:ID)='O']/xs:decimal(cbc:Amount)) - sum(../../../cac:AllowanceCharge[cbc:ChargeIndicator=false()][cac:TaxCategory/normalize-space(cbc:ID)='O']/xs:decimal(cbc:Amount))))) or (exists(//cac:CreditNoteLine) and (xs:decimal(../cbc:TaxableAmount) = (sum(../../../cac:CreditNoteLine[cac:Item/cac:ClassifiedTaxCategory/normalize-space(cbc:ID)='O']/xs:decimal(cbc:LineExtensionAmount)) + sum(../../../cac:AllowanceCharge[cbc:ChargeIndicator=true()][cac:TaxCategory/normalize-space(cbc:ID)='O']/xs:decimal(cbc:Amount)) - sum(../../../cac:AllowanceCharge[cbc:ChargeIndicator=false()][cac:TaxCategory/normalize-space(cbc:ID)='O']/xs:decimal(cbc:Amount))))))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-O-09": [
+      {
+        "rule_id": "BR-O-09",
+        "flag": "error",
+        "message": "The VAT category tax amount (BT-117) in a VAT breakdown (BG-23) where the VAT category code (BT-118) is \"Not subject to VAT\" shall be 0 (zero).",
+        "assert": "xs:decimal(../cbc:TaxAmount) = 0",
+        "fires_when": "not(xs:decimal(../cbc:TaxAmount) = 0)",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-O-10": [
+      {
+        "rule_id": "BR-O-10",
+        "flag": "error",
+        "message": "A VAT breakdown (BG-23) with VAT Category code (BT-118) \" Not subject to VAT\" shall have a VAT exemption reason code (BT-121), meaning \" Not subject to VAT\" or a VAT exemption reason text (BT-120) \" Not subject to VAT\" (or the equivalent standard text in another language).",
+        "assert": "(exists(cbc:TaxExemptionReason) and (cbc:TaxExemptionReason) !='') or (exists(cbc:TaxExemptionReasonCode) and (cbc:TaxExemptionReasonCode) !='')",
+        "fires_when": "not((exists(cbc:TaxExemptionReason) and (cbc:TaxExemptionReason) !='') or (exists(cbc:TaxExemptionReasonCode) and (cbc:TaxExemptionReasonCode) !=''))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-O-06": [
+      {
+        "rule_id": "BR-O-06",
+        "flag": "error",
+        "message": "A Document level allowance (BG-2020) where VAT category code (BT-9595) is \"Not subject to VAT\" shall not contain a Document level allowance VAT rate (BT-96).",
+        "assert": "not(cbc:Percent)",
+        "fires_when": "not(not(cbc:Percent))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-O-05": [
+      {
+        "rule_id": "BR-O-05",
+        "flag": "error",
+        "message": "An Invoice line (BG-2525) where the VAT category code (BT-151151) is \"Not subject to VAT\" shall not contain an Invoiced item VAT rate (BT-152152).",
+        "assert": "not(cbc:Percent)",
+        "fires_when": "not(not(cbc:Percent))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-S-09": [
+      {
+        "rule_id": "BR-S-09",
+        "flag": "error",
+        "message": "The VAT category tax amount (BT-117) in a VAT breakdown (BG-23) where VAT category code (BT-118) is \"Standard rated\" shall equal the VAT category taxable amount (BT-116) multiplied by the VAT category rate (BT-119) / 100), rounded to two decimals.",
+        "assert": "(abs(xs:decimal(../cbc:TaxAmount)) - 1 < round((abs(xs:decimal(../cbc:TaxableAmount)) * (xs:decimal(cbc:Percent) div 100)) * 10 * 10) div 100 ) and (abs(xs:decimal(../cbc:TaxAmount)) + 1 > round((abs(xs:decimal(../cbc:TaxableAmount)) * (xs:decimal(cbc:Percent) div 100)) * 10 * 10) div 100 )",
+        "fires_when": "not((abs(xs:decimal(../cbc:TaxAmount)) - 1 < round((abs(xs:decimal(../cbc:TaxableAmount)) * (xs:decimal(cbc:Percent) div 100)) * 10 * 10) div 100 ) and (abs(xs:decimal(../cbc:TaxAmount)) + 1 > round((abs(xs:decimal(../cbc:TaxableAmount)) * (xs:decimal(cbc:Percent) div 100)) * 10 * 10) div 100 ))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-S-10": [
+      {
+        "rule_id": "BR-S-10",
+        "flag": "error",
+        "message": "A VAT breakdown (BG-23) with VAT Category code (BT-118) \"Standard rate\" shall not have a VAT exemption reason code (BT-121) or VAT exemption reason text (BT-120).",
+        "assert": "not(cbc:TaxExemptionReason) and not(cbc:TaxExemptionReasonCode)",
+        "fires_when": "(/*/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:ID/text() = 'S') and (exists(//cbc:TaxExemptionReason) or exists(//cbc:TaxExemptionReasonCode))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-S-06": [
+      {
+        "rule_id": "BR-S-06",
+        "flag": "error",
+        "message": "In a Document level allowance (BG-20) where the Document level allowance VAT category code (BT-95) is \"Standard rated\" the Document level allowance VAT rate (BT-96) shall be greater than zero.",
+        "assert": "(cbc:Percent) > 0",
+        "fires_when": "not((cbc:Percent) > 0)",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-Z-09": [
+      {
+        "rule_id": "BR-Z-09",
+        "flag": "error",
+        "message": "The VAT category tax amount (BT-117) in a VAT breakdown (BG-23) where VAT category code (BT-118) is \"Zero rated\" shall equal 0 (zero).",
+        "assert": "xs:decimal(../cbc:TaxAmount) = 0",
+        "fires_when": "not(xs:decimal(../cbc:TaxAmount) = 0)",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-Z-06": [
+      {
+        "rule_id": "BR-Z-06",
+        "flag": "error",
+        "message": "In a Document level allowance (BG-20) where the Document level allowance VAT category code (BT-95) is \"Zero rated\" the Document level allowance VAT rate (BT-96) shall be 0 (zero).",
+        "assert": "(xs:decimal(cbc:Percent) = 0)",
+        "fires_when": "not((xs:decimal(cbc:Percent) = 0))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-Z-05": [
+      {
+        "rule_id": "BR-Z-05",
+        "flag": "error",
+        "message": "In an Invoice line (BG-25) where the Invoiced item VAT category code (BT-151) is \"Zero rated\" the Invoiced item VAT rate (BT-152) shall be 0 (zero).",
+        "assert": "(xs:decimal(cbc:Percent) = 0)",
+        "fires_when": "not((xs:decimal(cbc:Percent) = 0))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-DEC-13": [
+      {
+        "rule_id": "BR-DEC-13",
+        "flag": "error",
+        "message": "The allowed maximum number of decimals for the Invoice total VAT amount (BT-110) is 2.",
+        "assert": "(string-length(substring-after(.,'.'))<=2)",
+        "fires_when": "not((string-length(substring-after(.,'.'))<=2))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-DEC-15": [
+      {
+        "rule_id": "BR-DEC-15",
+        "flag": "error",
+        "message": "The allowed maximum number of decimals for the Invoice total VAT amount in accounting currency (BT-111) is 2.",
+        "assert": "(string-length(substring-after(.,'.'))<=2)",
+        "fires_when": "not((string-length(substring-after(.,'.'))<=2))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-CL-01": [
+      {
+        "rule_id": "BR-CL-01",
+        "flag": "error",
+        "message": "The document type code MUST be coded by the invoice and credit note related code lists of UNTDID 1001.",
+        "assert": "(self::cbc:InvoiceTypeCode and ((not(contains(normalize-space(.), ' ')) and contains(' 80 82 84 130 202 203 204 211 295 325 326 380 381 383 384 385 386 387 388 389 390 393 394 395 456 457 527 575 623 633 751 780 935 ', concat(' ', normalize-space(.), ' '))))) or (self::cbc:CreditNoteTypeCode and ((not(contains(normalize-space(.), ' ')) and contains(' 81 83 261 262 296 308 396 420 458 532 ', concat(' ', normalize-space(.), ' ')))))",
+        "fires_when": "not((self::cbc:InvoiceTypeCode and ((not(contains(normalize-space(.), ' ')) and contains(' 80 82 84 130 202 203 204 211 295 325 326 380 381 383 384 385 386 387 388 389 390 393 394 395 456 457 527 575 623 633 751 780 935 ', concat(' ', normalize-space(.), ' '))))) or (self::cbc:CreditNoteTypeCode and ((not(contains(normalize-space(.), ' ')) and contains(' 81 83 261 262 296 308 396 420 458 532 ', concat(' ', normalize-space(.), ' '))))))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-CL-14": [
+      {
+        "rule_id": "BR-CL-14",
+        "flag": "error",
+        "message": "Country codes in an invoice MUST be coded using ISO code list 3166-1",
+        "assert": "((not(contains(normalize-space(.), ' ')) and contains(' 1A AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS XI YE YT ZA ZM ZW ', concat(' ', normalize-space(.), ' '))))",
+        "fires_when": "not(((not(contains(normalize-space(.), ' ')) and contains(' 1A AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS XI YE YT ZA ZM ZW ', concat(' ', normalize-space(.), ' ')))))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-CL-16": [
+      {
+        "rule_id": "BR-CL-16",
+        "flag": "error",
+        "message": "Payment means in an invoice MUST be coded using UNCL4461 code list",
+        "assert": "( ( not(contains(normalize-space(.),' ')) and contains( ' 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 74 75 76 77 78 91 92 93 94 95 96 97 ZZZ ',concat(' ',normalize-space(.),' ') ) ) )",
+        "fires_when": "not(( ( not(contains(normalize-space(.),' ')) and contains( ' 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 74 75 76 77 78 91 92 93 94 95 96 97 ZZZ ',concat(' ',normalize-space(.),' ') ) ) ))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ],
+    "BR-CL-18": [
+      {
+        "rule_id": "BR-CL-18",
+        "flag": "error",
+        "message": "Invoice tax categories MUST be coded using UNCL5305 code list",
+        "assert": "( ( not(contains(normalize-space(.),' ')) and contains( ' AE L M E S Z G O K B ',concat(' ',normalize-space(.),' ') ) ) )",
+        "fires_when": "not(( ( not(contains(normalize-space(.),' ')) and contains( ' AE L M E S Z G O K B ',concat(' ',normalize-space(.),' ') ) ) ))",
+        "schematron": "CEN-EN16931-UBL.xsl"
+      }
+    ]
+  }
+}

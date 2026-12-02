@@ -47,6 +47,9 @@ class AgentAnalysis:
     fallback_reason: str | None
     correction_proposal: CorrectionProposal | None
     limitations: tuple[str, ...]
+    profile: Any = None
+    counts: dict[str, int] | None = None
+    not_implemented: tuple[dict[str, str], ...] = ()
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

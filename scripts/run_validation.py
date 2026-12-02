@@ -15,12 +15,17 @@ from src.validators import validate_invoice
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run the eight deterministic POC checks.")
+    parser = argparse.ArgumentParser(description="Run UBL 2.1 XSD and every implemented ZATCA rule on one invoice.")
     parser.add_argument("invoice", type=Path)
-    parser.add_argument("--validation-date", type=date.fromisoformat, required=True)
+    parser.add_argument("--validation-date", type=date.fromisoformat, default=date.today())
+    parser.add_argument("--all", action="store_true", help="Include PASS and NOT_APPLICABLE results in the output.")
     args = parser.parse_args()
     report = validate_invoice(args.invoice, validation_date=args.validation_date)
-    print(json.dumps(report.to_dict(), ensure_ascii=False, indent=2))
+    payload = report.to_dict()
+    if not args.all:
+        payload["checks"] = [c for c in payload["checks"] if c["status"] in {"FAIL", "NOT_RUN"}]
+    print(json.dumps(payload, ensure_ascii=False, indent=2, default=str))
+    raise SystemExit(0 if report.selected_checks_pass else 1)
 
 
 if __name__ == "__main__":

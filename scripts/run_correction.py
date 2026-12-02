@@ -17,9 +17,9 @@ from src.agent import ComplianceAgent  # noqa: E402
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run the Phase 11 conservative correction workflow.")
+    parser = argparse.ArgumentParser(description="Propose derived-amount corrections; with --approve write a corrected copy and re-validate.")
     parser.add_argument("invoice", type=Path)
-    parser.add_argument("--validation-date", type=date.fromisoformat, required=True)
+    parser.add_argument("--validation-date", type=date.fromisoformat, default=date.today())
     parser.add_argument("--approve", action="store_true", help="Explicitly approve writing the proposed correction.")
     parser.add_argument("--output", type=Path, help="New corrected XML path; required with --approve.")
     args = parser.parse_args()
@@ -33,7 +33,7 @@ def main() -> None:
         approved=args.approve,
         output_path=args.output,
     )
-    print(json.dumps(result.to_dict(), ensure_ascii=False, indent=2))
+    print(json.dumps(result.to_dict(), ensure_ascii=False, indent=2, default=str))
 
 
 if __name__ == "__main__":

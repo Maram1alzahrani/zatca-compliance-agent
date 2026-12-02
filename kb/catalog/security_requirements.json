@@ -1,0 +1,96 @@
+{
+  "catalog_version": "2.1.0",
+  "note": "Requirements transcribed from the ZATCA Electronic Invoice Security Features Implementation Standard v1.2 (19 May 2023). Each 'message' paraphrases the cited section; 'quote' is a short excerpt from it. IDs are project identifiers (the standard numbers requirements but has no rule IDs).",
+  "requirements": [
+    {
+      "rule_id": "SFIS-STAMP-STRUCTURE",
+      "family": "SFIS-STAMP",
+      "message": "The cryptographic stamp is an enveloped XAdES signature with SignedInfo (canonicalization, signature method, at least two references), SignatureValue, KeyInfo/X509Data/X509Certificate and QualifyingProperties/SignedProperties with SigningTime and SigningCertificate.",
+      "quote": "This element shall have at least the below two occurrences in the signature",
+      "source_id": "SRC-SEC-1.2",
+      "section": "2.2.1 req. 10-11; 2.3.3 Structure of the Cryptographic Stamp in XAdES format",
+      "pdf_page": "12, 19-22"
+    },
+    {
+      "rule_id": "SFIS-STAMP-ALGORITHMS",
+      "family": "SFIS-STAMP",
+      "message": "Hashing algorithm shall be SHA-256; asymmetric key algorithm shall be ECDSA; key length shall be 256.",
+      "quote": "Hashing algorithm shall be SHA-256; Asymmetric key algorithm shall be ECDSA; Key length shall be 256.",
+      "source_id": "SRC-SEC-1.2",
+      "section": "2.2.1 req. 16 Cryptographic algorithms",
+      "pdf_page": "13"
+    },
+    {
+      "rule_id": "SFIS-STAMP-INVOICE-DIGEST",
+      "family": "SFIS-STAMP",
+      "message": "The first ds:Reference covers the whole invoice except UBLExtensions, cac:Signature and the QR reference (three XPath transforms then C14N 1.1), and its DigestValue is the Base64 SHA-256 of the result.",
+      "quote": "the whole XML content except the QR-code data element need to be covered by the signature",
+      "source_id": "SRC-SEC-1.2",
+      "section": "2.2.1 req. 12; 2.3.3 items 1.3 and 1.3.1",
+      "pdf_page": "12, 20-21"
+    },
+    {
+      "rule_id": "SFIS-STAMP-PROPERTIES-DIGEST",
+      "family": "SFIS-STAMP",
+      "message": "The second ds:Reference points to SignedProperties (Type SignatureProperties) and its DigestValue matches the signed properties.",
+      "quote": "The second ds:Reference element. Its URI attribute points to the SignedProperties element",
+      "source_id": "SRC-SEC-1.2",
+      "section": "2.3.3 item 1.3",
+      "pdf_page": "20"
+    },
+    {
+      "rule_id": "SFIS-STAMP-SIGNATURE-VALUE",
+      "family": "SFIS-STAMP",
+      "message": "SignatureValue is a Base64 ECDSA signature that verifies with the public key of the certificate in KeyInfo.",
+      "quote": "SignatureValue element contains contains the actual value of the digital signature",
+      "source_id": "SRC-SEC-1.2",
+      "section": "2.2.1 req. 17 Signature verification; 2.3.3 item 1.4",
+      "pdf_page": "13, 21"
+    },
+    {
+      "rule_id": "SFIS-STAMP-SIGNING-CERT",
+      "family": "SFIS-STAMP",
+      "message": "SigningCertificate contains a digest of the signing certificate (and its issuer and serial number) that matches the certificate in KeyInfo.",
+      "quote": "The SigningCertificateV2 qualifying property shall contain one reference to the signing digital certificate.",
+      "source_id": "SRC-SEC-1.2",
+      "section": "2.3.3 item 1.6.2.1.1.2",
+      "pdf_page": "22"
+    },
+    {
+      "rule_id": "SFIS-STAMP-CHAIN",
+      "family": "SFIS-STAMP",
+      "message": "The full certificate chain up to ZATCA's trust anchor is included, and path validation and revocation checks are done as of the signing time.",
+      "quote": "the full chain of certificates from the signing certificate up to ZATCA's trust anchor shall be included in the signature",
+      "source_id": "SRC-SEC-1.2",
+      "section": "2.2.1 req. 14 and 17",
+      "pdf_page": "12-13"
+    },
+    {
+      "rule_id": "SFIS-QR-FORMAT",
+      "family": "SFIS-QR",
+      "message": "The QR code is Base64 of a Tag-Length-Value byte array (one-byte tag, one-byte length, value) with up to 700 characters.",
+      "quote": "QR code encoded in Base64 format with up to 700 characters",
+      "source_id": "SRC-SEC-1.2",
+      "section": "4.1 Structure of the QR code",
+      "pdf_page": "25"
+    },
+    {
+      "rule_id": "SFIS-QR-INVOICE-FIELDS",
+      "family": "SFIS-QR",
+      "message": "QR tags 1-5 hold the seller's name, the seller's VAT number, the invoice time stamp (ISO 8601), the invoice total with VAT and the VAT total (BT-110), and they match the invoice.",
+      "quote": "VAT total (Value provided in the business term id 'BT-110' of XML invoice)",
+      "source_id": "SRC-SEC-1.2",
+      "section": "4.1 Table 3: QR Code content TLV field definitions",
+      "pdf_page": "26"
+    },
+    {
+      "rule_id": "SFIS-QR-STAMP-FIELDS",
+      "family": "SFIS-QR",
+      "message": "For a stamped invoice, QR tags 6-9 hold the hash of the XML invoice, the ECDSA signature of that hash, the ECDSA public key and, for simplified invoices and their notes, the signature of the cryptographic stamp certificate issued by ZATCA's technical CA.",
+      "quote": "Hash of XML invoice 6 ... ECDSA signature of the XML Hash 7 ... ECDSA public key extracted from the signing private key 8",
+      "source_id": "SRC-SEC-1.2",
+      "section": "4.1 Table 3: QR Code content TLV field definitions",
+      "pdf_page": "26"
+    }
+  ]
+}

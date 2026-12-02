@@ -1,0 +1,150 @@
+{
+  "sdk_signed_verified_by_engine": [
+    {
+      "scenario": "simplified_invoice",
+      "stamp_checks": {
+        "SFIS-STAMP-STRUCTURE": "PASS",
+        "SFIS-STAMP-ALGORITHMS": "PASS",
+        "SFIS-STAMP-INVOICE-DIGEST": "PASS",
+        "SFIS-STAMP-PROPERTIES-DIGEST": "PASS",
+        "SFIS-STAMP-SIGNATURE-VALUE": "PASS",
+        "SFIS-STAMP-SIGNING-CERT": "PASS"
+      },
+      "all_stamp_checks_pass": true
+    },
+    {
+      "scenario": "simplified_credit_note",
+      "stamp_checks": {
+        "SFIS-STAMP-STRUCTURE": "PASS",
+        "SFIS-STAMP-ALGORITHMS": "PASS",
+        "SFIS-STAMP-INVOICE-DIGEST": "PASS",
+        "SFIS-STAMP-PROPERTIES-DIGEST": "PASS",
+        "SFIS-STAMP-SIGNATURE-VALUE": "PASS",
+        "SFIS-STAMP-SIGNING-CERT": "PASS"
+      },
+      "all_stamp_checks_pass": true
+    },
+    {
+      "scenario": "simplified_debit_note",
+      "stamp_checks": {
+        "SFIS-STAMP-STRUCTURE": "PASS",
+        "SFIS-STAMP-ALGORITHMS": "PASS",
+        "SFIS-STAMP-INVOICE-DIGEST": "PASS",
+        "SFIS-STAMP-PROPERTIES-DIGEST": "PASS",
+        "SFIS-STAMP-SIGNATURE-VALUE": "PASS",
+        "SFIS-STAMP-SIGNING-CERT": "PASS"
+      },
+      "all_stamp_checks_pass": true
+    },
+    {
+      "scenario": "simplified_summary",
+      "stamp_checks": {
+        "SFIS-STAMP-STRUCTURE": "PASS",
+        "SFIS-STAMP-ALGORITHMS": "PASS",
+        "SFIS-STAMP-INVOICE-DIGEST": "PASS",
+        "SFIS-STAMP-PROPERTIES-DIGEST": "PASS",
+        "SFIS-STAMP-SIGNATURE-VALUE": "PASS",
+        "SFIS-STAMP-SIGNING-CERT": "PASS"
+      },
+      "all_stamp_checks_pass": true
+    },
+    {
+      "scenario": "simplified_private_education",
+      "stamp_checks": {
+        "SFIS-STAMP-STRUCTURE": "PASS",
+        "SFIS-STAMP-ALGORITHMS": "PASS",
+        "SFIS-STAMP-INVOICE-DIGEST": "PASS",
+        "SFIS-STAMP-PROPERTIES-DIGEST": "PASS",
+        "SFIS-STAMP-SIGNATURE-VALUE": "PASS",
+        "SFIS-STAMP-SIGNING-CERT": "PASS"
+      },
+      "all_stamp_checks_pass": true
+    },
+    {
+      "scenario": "standard_invoice",
+      "stamp_checks": {
+        "SFIS-STAMP-STRUCTURE": "PASS",
+        "SFIS-STAMP-ALGORITHMS": "PASS",
+        "SFIS-STAMP-INVOICE-DIGEST": "PASS",
+        "SFIS-STAMP-PROPERTIES-DIGEST": "PASS",
+        "SFIS-STAMP-SIGNATURE-VALUE": "PASS",
+        "SFIS-STAMP-SIGNING-CERT": "PASS"
+      },
+      "all_stamp_checks_pass": true
+    }
+  ],
+  "engine_signed_validated_by_sdk": [
+    {
+      "scenario": "simplified_invoice",
+      "stages": {
+        "XSD": "PASSED",
+        "EN": "PASSED",
+        "KSA": "FAILED"
+      },
+      "global": "FAILED",
+      "codes": [
+        "BR-KSA-50"
+      ]
+    },
+    {
+      "scenario": "simplified_credit_note",
+      "stages": {
+        "XSD": "PASSED",
+        "EN": "PASSED",
+        "KSA": "FAILED"
+      },
+      "global": "FAILED",
+      "codes": [
+        "BR-KSA-50"
+      ]
+    },
+    {
+      "scenario": "simplified_debit_note",
+      "stages": {
+        "XSD": "PASSED",
+        "EN": "PASSED",
+        "KSA": "PASSED",
+        "QR": "PASSED",
+        "SIGNATURE": "PASSED",
+        "PIH": "PASSED"
+      },
+      "global": "PASSED",
+      "codes": []
+    },
+    {
+      "scenario": "simplified_summary",
+      "stages": {
+        "XSD": "PASSED",
+        "EN": "PASSED",
+        "KSA": "FAILED"
+      },
+      "global": "FAILED",
+      "codes": [
+        "BR-KSA-50"
+      ]
+    },
+    {
+      "scenario": "simplified_private_education",
+      "stages": {
+        "XSD": "PASSED",
+        "EN": "PASSED",
+        "KSA": "PASSED",
+        "QR": "PASSED",
+        "SIGNATURE": "PASSED",
+        "PIH": "PASSED"
+      },
+      "global": "PASSED",
+      "codes": []
+    }
+  ],
+  "summary": {
+    "sdk_signed_documents_verified_by_engine": "6/6",
+    "engine_signed_signature_accepted_where_sdk_reached_signature_stage": "2/2",
+    "sdk_stopped_before_signature_stage": [
+      "simplified_invoice",
+      "simplified_credit_note",
+      "simplified_summary"
+    ],
+    "engine_signed_documents_fully_passed_by_sdk": "2/5"
+  }
+}

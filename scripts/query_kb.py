@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Query the verified ZATCA POC evidence corpus."""
+"""Query the official ZATCA rule catalog (Arabic or English)."""
 
 from __future__ import annotations
 
@@ -16,11 +16,11 @@ from src.rag import VerifiedRuleRetriever  # noqa: E402
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Retrieve verified evidence; performs no invoice validation.")
+    parser = argparse.ArgumentParser(description="Retrieve official rule evidence by ID or by free-text search; performs no validation.")
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--rule-id")
     group.add_argument("--query")
-    parser.add_argument("--top-k", type=int, default=3)
+    parser.add_argument("--top-k", type=int, default=5)
     args = parser.parse_args()
     retriever = VerifiedRuleRetriever()
     response = retriever.retrieve_rule(args.rule_id) if args.rule_id else retriever.search(args.query, args.top_k)

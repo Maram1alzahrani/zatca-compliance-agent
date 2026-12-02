@@ -15,7 +15,7 @@ from app.service import DemoResult, DemoService, UploadValidationError  # noqa: 
 
 
 st.set_page_config(
-    page_title="ZATCA Compliance Agent — Educational POC",
+    page_title="ZATCA Compliance Agent",
     page_icon="📄",
     layout="wide",
 )
@@ -49,40 +49,54 @@ def _status_text(value) -> str:
 def _render_result(result: DemoResult) -> None:
     analysis = result.analysis
     checks = analysis["checks"]
-    passed = sum(_status_text(item["status"]) == "PASS" for item in checks)
-    failed = sum(_status_text(item["status"]) == "FAIL" for item in checks)
-    not_run = sum(_status_text(item["status"]) == "NOT_RUN" for item in checks)
+    counts = analysis.get("counts") or {}
+    profile = analysis.get("profile") or {}
 
     st.subheader("Compliance summary")
+    if profile:
+        st.caption(
+            f"Document: {profile.get('type_name') or profile.get('type_code')} · "
+            f"{profile.get('subtype_name') or 'unknown subtype'} · transaction code {profile.get('transaction_code')}"
+        )
     col1, col2, col3, col4 = st.columns(4)
-    col1.metric("Selected checks", len(checks))
-    col2.metric("Passed", passed)
-    col3.metric("Issues", failed)
-    col4.metric("Not run", not_run)
-    st.progress(passed / len(checks) if checks else 0)
+    applicable = counts.get("PASS", 0) + counts.get("FAIL", 0) + counts.get("NOT_RUN", 0)
+    col1.metric("Applicable rules", applicable)
+    col2.metric("Passed", counts.get("PASS", 0))
+    col3.metric("Issues", counts.get("FAIL", 0))
+    col4.metric("Not applicable", counts.get("NOT_APPLICABLE", 0))
+    st.progress(counts.get("PASS", 0) / applicable if applicable else 0)
     if result.report["selected_checks_pass"]:
         st.success(result.report["conclusion"])
     else:
         st.warning(result.report["conclusion"])
 
     st.subheader("Checks performed")
-    st.dataframe(
-        [
+    show_all = st.toggle("Show passed and not-applicable rules", value=False)
+    rows = []
+    for item in checks:
+        status = _status_text(item["status"])
+        if not show_all and status in {"PASS", "NOT_APPLICABLE"}:
+            continue
+        source = item.get("source") or {}
+        rows.append(
             {
                 "Rule": item["rule_id"],
-                "Status": _status_text(item["status"]),
-                "Result": item["message"],
+                "Status": status,
+                "Requirement": item["message"],
                 "Details": "; ".join(item.get("details", [])),
+                "Standard page": source.get("pdf_page"),
+                "SDK severity": item.get("sdk_severity") or "-",
+                "Coverage": _status_text(item.get("coverage")),
             }
-            for item in checks
-        ],
-        hide_index=True,
-        width="stretch",
-    )
+        )
+    if rows:
+        st.dataframe(rows, hide_index=True, width="stretch")
+    else:
+        st.caption("All applicable rules passed. Turn on the toggle to see every rule.")
 
     st.subheader("Detected issues and official evidence")
     if not analysis["issues"]:
-        st.info("No issues were detected by the selected checks.")
+        st.info("No issues were detected by the implemented rules.")
     recommendations = {
         item["rule_id"]: item
         for item in (analysis.get("correction_proposal") or {}).get("recommendations", [])
@@ -95,7 +109,7 @@ def _render_result(result: DemoResult) -> None:
             st.markdown("**Why it was flagged**")
             st.write(issue["why_flagged"])
             st.markdown("**Applicable requirement**")
-            st.write(issue.get("applicable_requirement") or "Verified evidence unavailable.")
+            st.write(issue.get("applicable_requirement") or "Official evidence unavailable.")
             st.caption(
                 "Official identifiers: " + ", ".join(issue.get("official_identifiers", []))
             )
@@ -110,7 +124,11 @@ def _render_result(result: DemoResult) -> None:
                 st.caption(
                     " · ".join(
                         part
-                        for part in (source.get("version"), source.get("section"), source.get("pages"))
+                        for part in (
+                            (f"v{source['version']}" if "-" not in source["version"] else f"edition {source['version']}") if source.get("version") else None,
+                            source.get("section"),
+                            f"p.{source['pages']}" if source.get("pages") else None,
+                        )
                         if part
                     )
                 )
@@ -168,7 +186,7 @@ def _render_result(result: DemoResult) -> None:
         comparison = corrected_result.correction["comparison"]
         st.subheader("Re-validation result")
         if comparison["after_selected_checks_pass"]:
-            st.success("The corrected copy passed the selected proof-of-concept checks.")
+            st.success("The corrected copy passed every applicable implemented rule.")
         else:
             st.warning("The corrected copy still requires attention.")
         col1, col2, col3 = st.columns(3)
@@ -186,7 +204,7 @@ def _render_result(result: DemoResult) -> None:
     col1.download_button(
         "Compliance report · JSON",
         data=download_result.report_json,
-        file_name="zatca_poc_compliance_report.json",
+        file_name="zatca_compliance_report.json",
         mime="application/json",
         on_click="ignore",
         width="stretch",
@@ -194,7 +212,7 @@ def _render_result(result: DemoResult) -> None:
     col2.download_button(
         "Compliance report · Markdown",
         data=download_result.report_markdown,
-        file_name="zatca_poc_compliance_report.md",
+        file_name="zatca_compliance_report.md",
         mime="text/markdown",
         on_click="ignore",
         width="stretch",
@@ -229,11 +247,11 @@ st.markdown(
     """
     <div class="hero">
       <h1>ZATCA E-Invoicing Compliance Agent</h1>
-      <p>Evidence-grounded pre-submission checks for a synthetic Standard Tax Invoice.</p>
+      <p>Pre-submission checks for every KSA invoice type, each finding cited to the official ZATCA standard and page.</p>
     </div>
     <div class="scope-note">
-      Educational portfolio POC only. Use synthetic invoices—never customer or production data.
-      The app runs eight selected checks and does not submit invoices to ZATCA or provide legal or tax advice.
+      Built from ZATCA's XML Implementation Standard v1.2, Data Dictionary and Security Features Implementation Standard v1.2 (19 May 2023): 180 of 181 section-13 rules, UBL 2.1 XSD, and verification of the XAdES stamp and QR content; code lists and severities from the official ZATCA SDK.
+      Files are processed locally and never sent to ZATCA. Not affiliated with ZATCA; not legal or tax advice.
     </div>
     """,
     unsafe_allow_html=True,
@@ -245,10 +263,10 @@ with st.sidebar:
         "Validation date",
         value=date.today(),
         key="validation_date",
-        help="Used by the deterministic issue-date check.",
+        help="Used by BR-KSA-04 (issue date must not be in the future).",
     )
-    st.markdown("**Frozen MVP scope**")
-    st.caption("UBL 2.1 · Standard Tax Invoice · SAR · one standard-rated VAT category")
+    st.markdown("**Scope**")
+    st.caption("Tax and simplified invoices, credit and debit notes, prepayment invoices · VAT categories S, Z, E, O · any ISO 4217 invoice currency with SAR tax currency")
     st.markdown("**Privacy boundary**")
     st.caption("Uploaded bytes are processed in temporary local storage and are not sent to ZATCA.")
 
@@ -259,16 +277,36 @@ if previous_validation_date is not None and previous_validation_date != current_
     st.session_state.pop("correction_approval", None)
 st.session_state["active_validation_date"] = current_validation_date
 
+SAMPLES_DIR = PROJECT_ROOT / "samples"
+sample_files = sorted(SAMPLES_DIR.rglob("*.xml")) if SAMPLES_DIR.exists() else []
+sample_choice = st.selectbox(
+    "Or try a generated sample",
+    ["—"] + [str(p.relative_to(SAMPLES_DIR)) for p in sample_files],
+    help="Synthetic documents built by scripts/generate_samples.py; files under with_errors/ each break one official rule.",
+)
+
 uploaded = st.file_uploader(
-    "Upload one synthetic UBL invoice",
+    "Upload one UBL 2.1 invoice XML",
     type=["xml"],
     accept_multiple_files=False,
     max_upload_size=2,
     help="Maximum 2 MB. The file extension is only a first filter; content is validated again by the app.",
 )
 synthetic_confirmed = st.checkbox(
-    "I confirm this invoice is fully synthetic and contains no real customer or company data."
+    "I am authorized to process this invoice. It stays on this machine and is deleted after analysis."
 )
+
+class _Sample:
+    def __init__(self, path: Path) -> None:
+        self.name = path.name
+        self._payload = path.read_bytes()
+
+    def getvalue(self) -> bytes:
+        return self._payload
+
+
+if uploaded is None and sample_choice != "—":
+    uploaded = _Sample(SAMPLES_DIR / sample_choice)
 
 if uploaded is not None:
     payload = uploaded.getvalue()
@@ -278,6 +316,11 @@ if uploaded is not None:
         st.session_state["active_upload_hash"] = upload_hash
         st.session_state.pop("correction_approval", None)
     st.caption(f"Selected file: {Path(uploaded.name).name} · {len(payload):,} bytes")
+elif st.session_state.get("active_upload_hash") is not None:
+    # The file or sample was removed: drop the previous report and its download buttons.
+    _clear_result_state()
+    st.session_state.pop("active_upload_hash", None)
+    st.session_state.pop("correction_approval", None)
 
 analyze_clicked = st.button(
     "Analyze invoice",
@@ -287,7 +330,7 @@ analyze_clicked = st.button(
 )
 if analyze_clicked and uploaded is not None:
     try:
-        with st.spinner("Running deterministic checks and retrieving verified evidence..."):
+        with st.spinner("Running ZATCA rules and retrieving official evidence..."):
             result = DemoService().analyze(
                 display_filename=uploaded.name,
                 payload=payload,
@@ -303,7 +346,7 @@ if analyze_clicked and uploaded is not None:
         st.error(f"The analysis could not be completed safely: {type(exc).__name__}")
 
 if uploaded is not None and not synthetic_confirmed:
-    st.info("Confirm the synthetic-data statement to enable analysis.")
+    st.info("Confirm the processing statement to enable analysis.")
 
 stored_result = st.session_state.get("demo_result")
 if stored_result:
@@ -312,5 +355,5 @@ if stored_result:
 
 st.divider()
 st.caption(
-    "Not affiliated with ZATCA. No submission, clearance, reporting, signing, certification, or legal/tax guarantee is provided."
+    "Not affiliated with ZATCA. No submission, clearance, reporting, signing, certification, or legal/tax guarantee is provided. The official ZATCA SDK remains the reference validator."
 )

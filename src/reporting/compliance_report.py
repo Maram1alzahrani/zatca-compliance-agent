@@ -4,12 +4,18 @@ from datetime import UTC, datetime
 from typing import Any
 
 
-PASS_CONCLUSION = "Passed the selected checks implemented in this proof of concept."
-FAIL_CONCLUSION = "One or more selected proof-of-concept checks require attention."
+PASS_CONCLUSION = (
+    "Passed every implemented rule of the ZATCA XML Implementation Standard v1.2 and Security Features "
+    "Implementation Standard v1.2 that applies to this document."
+)
+FAIL_CONCLUSION = "One or more ZATCA rules require attention before submission."
 DISCLAIMER = (
-    "Educational portfolio proof of concept using synthetic data and selected published requirements only. "
-    "It is not affiliated with ZATCA, is not an official certification or clearance service, and does not "
-    "provide legal or tax advice."
+    "Independent pre-submission checker built from ZATCA's published XML Implementation Standard v1.2, "
+    "Data Dictionary and Security Features Implementation Standard v1.2 (19 May 2023). It verifies the XAdES "
+    "cryptographic stamp against the certificate it carries and checks the QR code content, but it does not "
+    "validate the certificate chain to ZATCA's CA or its revocation status, does not call clearance or reporting "
+    "APIs, is not affiliated with ZATCA, and does not provide legal or tax advice. The official ZATCA SDK and "
+    "Fatoora portal remain the authoritative validators."
 )
 
 
@@ -24,6 +30,21 @@ def _status_value(value: Any) -> str:
 
 def _display_basename(value: str) -> str:
     return _clean(value.replace("\\", "/").rsplit("/", 1)[-1], limit=255)
+
+
+def _profile_text(profile: dict[str, Any] | None) -> str:
+    if not profile:
+        return "Not determined"
+    parts = [profile.get("type_name") or profile.get("type_code") or "?", profile.get("subtype_name") or "?"]
+    flags = [name for name in ("third_party", "nominal", "export", "summary", "self_billed") if profile.get(name)]
+    text = f"{parts[0]} — {parts[1]} (code {profile.get('type_code')}, transaction {profile.get('transaction_code')})"
+    return text + (f"; flags: {', '.join(flags)}" if flags else "")
+
+
+def _counts_text(counts: dict[str, int] | None) -> str:
+    if not counts:
+        return "-"
+    return ", ".join(f"{key} {value}" for key, value in counts.items())
 
 
 def build_compliance_report(
@@ -44,7 +65,7 @@ def build_compliance_report(
             {
                 "rule_id": issue["rule_id"],
                 "severity": issue.get("official_severity") or issue.get("internal_severity"),
-                "severity_authority": "OFFICIAL" if issue.get("official_severity") else "INTERNAL_POC",
+                "severity_authority": "ZATCA_SDK_SCHEMATRON" if issue.get("official_severity") else "INTERNAL",
                 "issue": issue.get("issue"),
                 "why_flagged": issue.get("why_flagged"),
                 "applicable_requirement": issue.get("applicable_requirement"),
@@ -73,21 +94,28 @@ def build_compliance_report(
 
     selected_pass = after_pass if after_pass is not None else bool(analysis.get("selected_checks_pass"))
     return {
-        "report_schema_version": "1.0.0",
+        "report_schema_version": "2.0.0",
         "generated_at_utc": datetime.now(UTC).replace(microsecond=0).isoformat(),
         "invoice": {
             "display_filename": _display_basename(display_filename),
             "identifier": _clean(analysis.get("invoice_identifier"), limit=255) or None,
         },
-        "scope": "Eight selected checks for the frozen Standard Tax Invoice proof-of-concept profile.",
+        "scope": "UBL 2.1 XSD, the implemented rules of ZATCA XML Implementation Standard v1.2 (section 13), and the cryptographic stamp and QR requirements of the Security Features Implementation Standard v1.2.",
+        "document_profile": analysis.get("profile"),
+        "counts": analysis.get("counts"),
+        "rules_not_executed": list(analysis.get("not_implemented", [])),
         "checks_performed": [
             {
                 "rule_id": check["rule_id"],
                 "status": _status_value(check["status"]),
                 "message": check["message"],
                 "details": check.get("details", []),
+                "coverage": _status_value(check.get("coverage")),
+                "page": (check.get("source") or {}).get("pdf_page"),
+                "sdk_severity": check.get("sdk_severity"),
             }
             for check in checks
+            if _status_value(check["status"]) != "NOT_APPLICABLE"
         ],
         "passed_rule_ids": [
             check["rule_id"] for check in checks if _status_value(check["status"]) == "PASS"
@@ -105,24 +133,26 @@ def build_compliance_report(
 def render_report_markdown(report: dict[str, Any]) -> str:
     invoice = report["invoice"]
     lines = [
-        "# ZATCA E-Invoicing Compliance Agent — POC Report",
+        "# ZATCA E-Invoicing Compliance Report",
         "",
         f"- Invoice file: `{_clean(invoice['display_filename'])}`",
         f"- Invoice identifier: `{_clean(invoice.get('identifier')) or 'Not available'}`",
-        f"- Selected-check result: **{'PASS' if report['selected_checks_pass'] else 'ATTENTION REQUIRED'}**",
+        f"- Document: {_profile_text(report.get('document_profile'))}",
+        f"- Result: **{'PASS' if report['selected_checks_pass'] else 'ATTENTION REQUIRED'}**",
+        f"- Rule outcomes: {_counts_text(report.get('counts'))}",
         "",
-        "## Checks performed",
+        "## Applicable checks",
         "",
-        "| Rule | Status | Result |",
-        "| --- | --- | --- |",
+        "| Rule | Status | Requirement | Standard page |",
+        "| --- | --- | --- | --- |",
     ]
     for check in report["checks_performed"]:
         lines.append(
-            f"| {_clean(check['rule_id'])} | {_clean(check['status'])} | {_clean(check['message'])} |"
+            f"| {_clean(check['rule_id'])} | {_clean(check['status'])} | {_clean(check['message'], limit=220)} | {_clean(check.get('page')) or '-'} |"
         )
     lines.extend(["", "## Detected issues", ""])
     if not report["detected_issues"]:
-        lines.append("No issues were detected by the selected checks.")
+        lines.append("No issues were detected by the implemented rules.")
     for issue in report["detected_issues"]:
         lines.extend(
             [
@@ -138,8 +168,9 @@ def render_report_markdown(report: dict[str, Any]) -> str:
             ]
         )
         for source in issue.get("sources", []):
+            page = f", p.{_clean(source.get('pages'))}" if source.get("pages") else ""
             lines.append(
-                f"  - [{_clean(source.get('title'))}]({source.get('url')}) — {_clean(source.get('section'))}"
+                f"  - [{_clean(source.get('title'))} {_clean(source.get('version'))}]({source.get('url')}) — {_clean(source.get('section'))}{page}"
             )
         lines.append("")
     lines.extend(["## Re-validation", ""])
@@ -167,6 +198,11 @@ def render_report_markdown(report: dict[str, Any]) -> str:
             "",
             _clean(report["disclaimer"], limit=2000),
             "",
+            "Rules not executed by this tool:",
+            "",
         ]
     )
+    for item in report.get("rules_not_executed", []):
+        lines.append(f"- {_clean(item.get('rule_id'))} ({_clean(item.get('status'))}): {_clean(item.get('reason'), limit=400)}")
+    lines.append("")
     return "\n".join(lines)

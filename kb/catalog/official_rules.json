@@ -1,0 +1,1645 @@
+{
+  "catalog_version": "2.0.0",
+  "generated_from": {
+    "SRC-XML-1.2": {
+      "file": "ZATCA_XML_Implementation_Standard_v1.2_2023-05-19.pdf",
+      "sha256": "5aa15ff95efb98d3696083c309470d116d7e93ea7e134cca63f9680bc112685e"
+    },
+    "SRC-DD-2023-05-19": {
+      "file": "ZATCA_EInvoice_Data_Dictionary_2023-05-19.xlsx",
+      "sha256": "61148ff46d174e5b1f04471418c2c209192de668198b7ae1de781f7032e9f038"
+    }
+  },
+  "rule_count": 181,
+  "rules": [
+    {
+      "rule_id": "BR-02",
+      "family": "BR",
+      "message": "An Invoice shall have an Invoice number (BT-1).",
+      "official_text": "An Invoice shall have an Invoice number (BT-1). Invoice /ubl:Invoice / ubl:Invoice / cbc:ID",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.1 Business rules - integrity constraints (BR)",
+      "pdf_page": 35
+    },
+    {
+      "rule_id": "BR-03",
+      "family": "BR",
+      "message": "An Invoice shall have an Invoice issue date (BT-2).",
+      "official_text": "An Invoice shall have an Invoice issue date (BT-2). Invoice ubl:Invoice / ubl:Invoice / cbc:IssueDate",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.1 Business rules - integrity constraints (BR)",
+      "pdf_page": 35
+    },
+    {
+      "rule_id": "BR-04",
+      "family": "BR",
+      "message": "An Invoice shall have an Invoice type code (BT-3).",
+      "official_text": "An Invoice shall have an Invoice type code (BT-3). Invoice ubl:Invoice / ubl:Invoice / cbc:InvoiceTypeCode",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.1 Business rules - integrity constraints (BR)",
+      "pdf_page": 36
+    },
+    {
+      "rule_id": "BR-05",
+      "family": "BR",
+      "message": "An Invoice shall have an Invoice currency code (BT-5).",
+      "official_text": "An Invoice shall have an Invoice currency code (BT-5). Invoice ubl:Invoice / ubl:Invoice / cbc:DocumentCurrencyCode",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.1 Business rules - integrity constraints (BR)",
+      "pdf_page": 36
+    },
+    {
+      "rule_id": "BR-06",
+      "family": "BR",
+      "message": "An Invoice shall contain the Seller name (BT-27).",
+      "official_text": "An Invoice shall contain the Seller name (BT-27). Invoice cac:AccountingSupplierParty / ubl:Invoice / cac:AccountingSupplierParty / cac:Party / cac:PartyLegalEntity / cbc:RegistrationName",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.1 Business rules - integrity constraints (BR)",
+      "pdf_page": 36
+    },
+    {
+      "rule_id": "BR-08",
+      "family": "BR",
+      "message": "An Invoice shall contain the Seller postal address (BG-5).",
+      "official_text": "An Invoice shall contain the Seller postal address (BG-5). Seller cac:AccountingSupplierParty / ubl:Invoice / cac:AccountingSupplierParty / cac:Party / cac:PostalAddress",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.1 Business rules - integrity constraints (BR)",
+      "pdf_page": 36
+    },
+    {
+      "rule_id": "BR-09",
+      "family": "BR",
+      "message": "The Seller postal address (BG-5) shall contain a Seller country code (BT-40).",
+      "official_text": "The Seller postal address (BG-5) shall contain a Seller country code (BT-40). Seller postal address cac:AccountingSupplierParty/ca c:Party/cac:PostalAddress / ubl:Invoice / cac:AccountingSupplierParty / cac:Party / cac:PostalAddress / cac:Country / cbc:IdentificationCode",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.1 Business rules - integrity constraints (BR)",
+      "pdf_page": 36
+    },
+    {
+      "rule_id": "BR-10",
+      "family": "BR",
+      "message": "An Invoice shall contain the Buyer postal address (BG-8). Not applicable for simplified tax invoices and associated credit notes and debit notes (KSA-2, position 1 and 2 = 02).",
+      "official_text": "An Invoice shall contain the Buyer postal address (BG-8). Not applicable for simplified tax invoices and associated credit notes and debit notes (KSA-2, position 1 and 2 = 02). Customer cac:AccountingCustomerParty / ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:PostalAddress",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.1 Business rules - integrity constraints (BR)",
+      "pdf_page": 36
+    },
+    {
+      "rule_id": "BR-13",
+      "family": "BR",
+      "message": "An Invoice shall have the Invoice total amount without VAT (BT-109).",
+      "official_text": "An Invoice shall have the Invoice total amount without VAT (BT-109). Document totals cac:LegalMonetaryTotal / ubl:Invoice / cac:LegalMonetaryTotal / cbc:TaxExclusiveAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.1 Business rules - integrity constraints (BR)",
+      "pdf_page": 36
+    },
+    {
+      "rule_id": "BR-14",
+      "family": "BR",
+      "message": "An Invoice shall have the Invoice total amount with VAT (BT-112).",
+      "official_text": "An Invoice shall have the Invoice total amount with VAT (BT-112). Document totals cac:LegalMonetaryTotal / ubl:Invoice / cac:LegalMonetaryTotal / cbc:TaxInclusiveAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.1 Business rules - integrity constraints (BR)",
+      "pdf_page": 36
+    },
+    {
+      "rule_id": "BR-15",
+      "family": "BR",
+      "message": "An Invoice shall have the Amount due for payment (BT-115).",
+      "official_text": "An Invoice shall have the Amount due for payment (BT-115). Document totals cac:LegalMonetaryTotal / ubl:Invoice / cac:LegalMonetaryTotal / cbc:PayableAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.1 Business rules - integrity constraints (BR)",
+      "pdf_page": 36
+    },
+    {
+      "rule_id": "BR-16",
+      "family": "BR",
+      "message": "An Invoice shall have at least one Invoice line (BG-25)",
+      "official_text": "An Invoice shall have at least one Invoice line (BG-25) Invoice /ubl:Invoice / ubl:Invoice / cac:InvoiceLine",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.1 Business rules - integrity constraints (BR)",
+      "pdf_page": 36
+    },
+    {
+      "rule_id": "BR-21",
+      "family": "BR",
+      "message": "Each Invoice line (BG-25) shall have an Invoice line identifier (BT-126).",
+      "official_text": "Each Invoice line (BG-25) shall have an Invoice line identifier (BT-126). Invoice line cac:InvoiceLine / ubl:Invoice / cac:InvoiceLine / cbc:ID",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.1 Business rules - integrity constraints (BR)",
+      "pdf_page": 36
+    },
+    {
+      "rule_id": "BR-22",
+      "family": "BR",
+      "message": "Each Invoice line (BG-25) shall have an Invoiced quantity (BT-129).",
+      "official_text": "Each Invoice line (BG-25) shall have an Invoiced quantity (BT-129). Invoice line cac:InvoiceLine / ubl:Invoice / cac:InvoiceLine / cbc:InvoicedQuantity",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.1 Business rules - integrity constraints (BR)",
+      "pdf_page": 36
+    },
+    {
+      "rule_id": "BR-24",
+      "family": "BR",
+      "message": "Each Invoice line (BG-25) shall have an Invoice line net amount (BT-131).",
+      "official_text": "Each Invoice line (BG-25) shall have an Invoice line net amount (BT-131). Invoice line cac:InvoiceLine / ubl:Invoice / cac:InvoiceLine / cbc:LineExtensionAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.1 Business rules - integrity constraints (BR)",
+      "pdf_page": 36
+    },
+    {
+      "rule_id": "BR-25",
+      "family": "BR",
+      "message": "Each Invoice line (BG-25) shall contain the Item name (BT-153).",
+      "official_text": "Each Invoice line (BG-25) shall contain the Item name (BT-153). Item informatio n cac:InvoiceLine / ubl:Invoice / cac:InvoiceLine / cac:Item / cbc:Name",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.1 Business rules - integrity constraints (BR)",
+      "pdf_page": 36
+    },
+    {
+      "rule_id": "BR-26",
+      "family": "BR",
+      "message": "Each Invoice line (BG-25) shall contain the Item net price (BT-146).",
+      "official_text": "Each Invoice line (BG-25) shall contain the Item net price (BT-146). Price details cac:InvoiceLine / ubl:Invoice / cac:InvoiceLine / cac:Price / cbc:PriceAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.1 Business rules - integrity constraints (BR)",
+      "pdf_page": 37
+    },
+    {
+      "rule_id": "BR-31",
+      "family": "BR",
+      "message": "Each Document level allowance (BG-20) shall have a Document level allowance amount (BT-92).",
+      "official_text": "Each Document level allowance (BG-20) shall have a Document level allowance amount (BT-92). Document level allowances /ubl:Invoice/cac:AllowanceChar ge[cbc:ChargeIndicator = false()] / ubl:Invoice / cac:AllowanceCharge / cbc:Amount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.1 Business rules - integrity constraints (BR)",
+      "pdf_page": 37
+    },
+    {
+      "rule_id": "BR-32",
+      "family": "BR",
+      "message": "Each Document level allowance (BG-20) shall have a Document level allowance VAT category code (BT-95).",
+      "official_text": "Each Document level allowance (BG-20) shall have a Document level allowance VAT category code (BT-95). Document level allowances /ubl:Invoice/cac:AllowanceChar ge[cbc:ChargeIndicator = false()] / ubl:Invoice / cac:AllowanceCharge / cac:TaxCategory / cbc:ID",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.1 Business rules - integrity constraints (BR)",
+      "pdf_page": 37
+    },
+    {
+      "rule_id": "BR-36",
+      "family": "BR",
+      "message": "Each Document level charge (BG-21) shall have a Document level charge amount (BT-99).",
+      "official_text": "Each Document level charge (BG-21) shall have a Document level charge amount (BT- 99). Document level charges /ubl:Invoice/cac:AllowanceChar ge[cbc:ChargeIndicator = true()] / ubl:Invoice / cac:AllowanceCharge / cbc:Amount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.1 Business rules - integrity constraints (BR)",
+      "pdf_page": 37
+    },
+    {
+      "rule_id": "BR-37",
+      "family": "BR",
+      "message": "Each Document level charge (BG-21) shall have a Document level charge VAT category code (BT-102).",
+      "official_text": "Each Document level charge (BG-21) shall have a Document level charge VAT category code (BT-102). Document level charges /ubl:Invoice/cac:AllowanceChar ge[cbc:ChargeIndicator = true()] / ubl:Invoice / cac:AllowanceCharge / cac:TaxCategory / cbc:ID",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.1 Business rules - integrity constraints (BR)",
+      "pdf_page": 37
+    },
+    {
+      "rule_id": "BR-41",
+      "family": "BR",
+      "message": "Each Invoice line allowance (BG-27) shall have an Invoice line allowance amount (BT-136).",
+      "official_text": "Each Invoice line allowance (BG-27) shall have an Invoice line allowance amount (BT- 136). Invoice line allowances //cac:InvoiceLine/cac:Allowanc eCharge[cbc:ChargeIndicator = false()] / ubl:Invoice / cac:InvoiceLine / cac:AllowanceCharge / cbc:Amount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.1 Business rules - integrity constraints (BR)",
+      "pdf_page": 37
+    },
+    {
+      "rule_id": "BR-43",
+      "family": "BR",
+      "message": "Each Invoice line charge (BG-28) shall have an Invoice line charge amount (BT-141).",
+      "official_text": "Each Invoice line charge (BG-28) shall have an Invoice line charge amount (BT-141). Invoice line charges //cac:InvoiceLine/cac:Allowanc eCharge[cbc:ChargeIndicator = true()] / ubl:Invoice / cac:InvoiceLine / cac:AllowanceCharge / cbc:Amount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.1 Business rules - integrity constraints (BR)",
+      "pdf_page": 37
+    },
+    {
+      "rule_id": "BR-45",
+      "family": "BR",
+      "message": "Each VAT breakdown (BG-23) shall have a VAT category taxable amount (BT-116).",
+      "official_text": "Each VAT breakdown (BG-23) shall have a VAT category taxable amount (BT-116). VAT breakdown cac:TaxTotal/cac:TaxSubtotal / ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal / cbc:TaxableAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.1 Business rules - integrity constraints (BR)",
+      "pdf_page": 37
+    },
+    {
+      "rule_id": "BR-46",
+      "family": "BR",
+      "message": "Each VAT breakdown (BG-23) shall have a VAT category tax amount (BT-117).",
+      "official_text": "Each VAT breakdown (BG-23) shall have a VAT category tax amount (BT-117). VAT breakdown cac:TaxTotal/cac:TaxSubtotal / ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal / cbc:TaxAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.1 Business rules - integrity constraints (BR)",
+      "pdf_page": 37
+    },
+    {
+      "rule_id": "BR-47",
+      "family": "BR",
+      "message": "Each VAT breakdown (BG-23) shall be defined through a VAT category code (BT-118).",
+      "official_text": "Each VAT breakdown (BG-23) shall be defined through a VAT category code (BT- 118). VAT breakdown cac:TaxTotal/cac:TaxSubtotal / ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal / cac:TaxCategory / cbc:ID",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.1 Business rules - integrity constraints (BR)",
+      "pdf_page": 37
+    },
+    {
+      "rule_id": "BR-48",
+      "family": "BR",
+      "message": "Each VAT breakdown (BG-23) shall have a VAT category rate (BT-119), except if the Invoice is not subject to VAT.",
+      "official_text": "Each VAT breakdown (BG-23) shall have a VAT category rate (BT-119), except if the Invoice is not subject to VAT. VAT breakdown cac:TaxTotal/cac:TaxSubtotal / ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal / cac:TaxCategory / cbc:Percent",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.1 Business rules - integrity constraints (BR)",
+      "pdf_page": 37
+    },
+    {
+      "rule_id": "BR-49",
+      "family": "BR",
+      "message": "A Payment instruction (BG-16) shall specify the Payment means type code (BT-81).",
+      "official_text": "A Payment instruction (BG-16) shall specify the Payment means type code (BT-81). Payment instructions cac:PaymentMeans / ubl:Invoice / cac:PaymentMeans / cbc:PaymentMeansCode",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.1 Business rules - integrity constraints (BR)",
+      "pdf_page": 37
+    },
+    {
+      "rule_id": "BR-53",
+      "family": "BR",
+      "message": "If the VAT accounting currency code (BT-6) is present, then the Invoice total VAT amount in accounting currency (BT-111) shall be provided.",
+      "official_text": "If the VAT accounting currency code (BT-6) is present, then the Invoice total VAT Document totals /ubl:Invoice / ubl:Invoice / cac:TaxTotal / cbc:TaxAmount amount in accounting currency (BT-111) shall be provided.",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.1 Business rules - integrity constraints (BR)",
+      "pdf_page": 37
+    },
+    {
+      "rule_id": "BR-55",
+      "family": "BR",
+      "message": "Each Preceding Invoice reference (BG-3) shall contain a Preceding Invoice reference (BT-25).",
+      "official_text": "Each Preceding Invoice reference (BG-3) shall contain a Preceding Invoice reference (BT-25). Preceding invoice reference cac:BillingReference / ubl:Invoice / cac:BillingReference / cac:InvoiceDocumentReference / cbc:ID",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.1 Business rules - integrity constraints (BR)",
+      "pdf_page": 38
+    },
+    {
+      "rule_id": "BR-CO-04",
+      "family": "BR-CO",
+      "message": "Each Invoice line (BG-25) shall be categorized with an Invoiced item VAT category code (BT-151).",
+      "official_text": "Each Invoice line (BG-25) shall be categorized with an Invoiced item VAT category code (BT-151). Invoice line cac:InvoiceLine / ubl:Invoice / cac:InvoiceLine / cac:Item / cac:ClassifiedTaxCategory / cbc:ID",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.2 Business rules – conditions (BR-CO)",
+      "pdf_page": 38
+    },
+    {
+      "rule_id": "BR-CO-10",
+      "family": "BR-CO",
+      "message": "Sum of Invoice line net amount (BT-106) = Σ Invoice line net amount (BT-131).",
+      "official_text": "Sum of Invoice line net amount (BT-106) = Σ Invoice line net amount (BT-131). Document totals cac:LegalMonetaryTotal / ubl:Invoice / cac:LegalMonetaryTotal / cbc:LineExtensionAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.2 Business rules – conditions (BR-CO)",
+      "pdf_page": 38
+    },
+    {
+      "rule_id": "BR-CO-11",
+      "family": "BR-CO",
+      "message": "Sum of allowances on document level (BT-107) = Σ Document level allowance amount (BT-92).",
+      "official_text": "Sum of allowances on document level (BT-107) = Σ Document level allowance amount (BT-92). Document totals cac:LegalMonetaryTotal / ubl:Invoice / cac:LegalMonetaryTotal / cbc:AllowanceTotalAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.2 Business rules – conditions (BR-CO)",
+      "pdf_page": 38
+    },
+    {
+      "rule_id": "BR-CO-12",
+      "family": "BR-CO",
+      "message": "Sum of charges on document level (BT-108) = Σ Document level charge amount (BT-99).",
+      "official_text": "Sum of charges on document level (BT- 108) = Σ Document level charge amount (BT-99). Document totals cac:LegalMonetaryTotal / ubl:Invoice / cac:LegalMonetaryTotal / cbc:ChargeTotalAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.2 Business rules – conditions (BR-CO)",
+      "pdf_page": 38
+    },
+    {
+      "rule_id": "BR-CO-13",
+      "family": "BR-CO",
+      "message": "Invoice total amount without VAT (BT-109) = Σ Invoice line net amount (BT-131) - Sum of allowances on document level (BT-107) + Sum of charges on document level (BT-108).",
+      "official_text": "Invoice total amount without VAT (BT- 109) = Σ Invoice line net amount (BT-131) - Sum of allowances on document level (BT-107) + Sum of charges on document level (BT-108). Document totals cac:LegalMonetaryTotal / ubl:Invoice / cac:LegalMonetaryTotal / cbc:TaxExclusiveAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.2 Business rules – conditions (BR-CO)",
+      "pdf_page": 38
+    },
+    {
+      "rule_id": "BR-CO-14",
+      "family": "BR-CO",
+      "message": "Invoice total VAT amount (BT-110) = Σ VAT category tax amount (BT-117).",
+      "official_text": "Invoice total VAT amount (BT-110) = Σ VAT category tax amount (BT-117). Document totals /ubl:Invoice/cac:TaxTotal / ubl:Invoice / cac:TaxTotal / cbc:TaxAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.2 Business rules – conditions (BR-CO)",
+      "pdf_page": 38
+    },
+    {
+      "rule_id": "BR-CO-15",
+      "family": "BR-CO",
+      "message": "Invoice total amount with VAT (BT-112) = Invoice total amount without VAT (BT-109) + Invoice total VAT amount (BT-110).",
+      "official_text": "Invoice total amount with VAT (BT-112) = Invoice total amount without VAT (BT- 109) + Invoice total VAT amount (BT-110). Document totals cac:LegalMonetaryTotal / ubl:Invoice / cac:LegalMonetaryTotal / cbc:TaxInclusiveAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.2 Business rules – conditions (BR-CO)",
+      "pdf_page": 38
+    },
+    {
+      "rule_id": "BR-CO-16",
+      "family": "BR-CO",
+      "message": "Amount due for payment (BT-115) = Invoice total amount with VAT (BT-112) - Pre-Paid amount (BT-113) + Rounding amount (BT-114).",
+      "official_text": "Amount due for payment (BT-115) = Invoice total amount with VAT (BT-112) - Document totals cac:LegalMonetaryTotal / ubl:Invoice / cac:LegalMonetaryTotal / cbc:PayableAmount Pre-Paid amount (BT-113) + Rounding amount (BT-114)",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.2 Business rules – conditions (BR-CO)",
+      "pdf_page": 38
+    },
+    {
+      "rule_id": "BR-CO-17",
+      "family": "BR-CO",
+      "message": "VAT category tax amount (BT-117) = VAT category taxable amount (BT-116) x (VAT category rate (BT-119) / 100), rounded to two decimals.",
+      "official_text": "VAT category tax amount (BT-117) = VAT category taxable amount (BT-116) x (VAT category rate (BT-119) / 100), rounded to two decimals. VAT breakdown /ubl:Invoice/cac:TaxTotal/ca c:TaxSubtotal / ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal / cbc:TaxAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.2 Business rules – conditions (BR-CO)",
+      "pdf_page": 39
+    },
+    {
+      "rule_id": "BR-CO-18",
+      "family": "BR-CO",
+      "message": "An Invoice shall at least have one VAT breakdown group (BG-23).",
+      "official_text": "An Invoice shall at least have one VAT breakdown group (BG-23). VAT breakdown /ubl:Invoice / ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.2 Business rules – conditions (BR-CO)",
+      "pdf_page": 39
+    },
+    {
+      "rule_id": "BR-S-06",
+      "family": "BR-S",
+      "message": "In a Document level allowance (BG-20) where the Document level allowance VAT category code (BT-95) is \"Standard rated\" the Document level allowance VAT rate (BT-96) shall be greater than zero.",
+      "official_text": "In a Document level allowance (BG-20) where the Document level allowance VAT category code (BT-95) is \"Standard rated\" the Document level allowance VAT rate (BT-96) shall be greater than zero. cac:AllowanceCharge[cbc:ChargeIndic ator=false()]/cac:TaxCategory[normali ze- space(cbc:ID)='S'][cac:TaxScheme/nor malize-space(upper- case(cbc:ID))='VAT'] / ubl:Invoice / cac:AllowanceCharge / cac:TaxCategory / cbc:Percent",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.3 Business rules - VAT standard and reduced rate (BR-S)",
+      "pdf_page": 39
+    },
+    {
+      "rule_id": "BR-S-07",
+      "family": "BR-S",
+      "message": "In a Document level charge (BG-21) where the Document level charge VAT category code (BT-102) is \"Standard rated\" the Document level charge VAT rate (BT-103) shall be greater than zero.",
+      "official_text": "In a Document level charge (BG-21) where the Document level charge VAT category code (BT- 102) is \"Standard rated\" the Document level charge VAT rate (BT-103) shall be greater than zero. cac:AllowanceCharge[cbc:ChargeIndic ator=true()]/cac:TaxCategory[normaliz e- space(cbc:ID)='S'][cac:TaxScheme/nor malize-space(upper- case(cbc:ID))='VAT'] / ubl:Invoice / cac:AllowanceCharge / cac:TaxCategory / cbc:Percent",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.3 Business rules - VAT standard and reduced rate (BR-S)",
+      "pdf_page": 39
+    },
+    {
+      "rule_id": "BR-S-08",
+      "family": "BR-S",
+      "message": "In a VAT breakdown (BG-23) where the VAT category code (BT-118) is \" Standard rated\" the VAT category taxable amount (BT-116) shall equal the sum of Invoice line net amounts (BT-131) minus the sum of Document level allowance amounts (BT-92) plus the sum of Document level charge amounts (BT-99) where the VAT category codes (BT-151, BT-95, BT- 102) are \"Standard Rate\".",
+      "official_text": "In a VAT breakdown (BG-23) where the VAT category code (BT-118) is \" Standard rated\" the VAT category taxable amount (BT-116) shall equal the sum of Invoice line net amounts (BT- 131) minus the sum of Document level allowance amounts (BT-92) plus the sum of Document level charge amounts (BT-99) where the VAT category codes (BT-151, BT-95, BT- 102) are \"Standard Rate\". cac:TaxTotal/cac:TaxSubtotal/cac:TaxC ategory[normalize-space(cbc:ID) = 'S'][cac:TaxScheme/normalize- space(upper-case(cbc:ID))='VAT'] / ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal / cbc:TaxableAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.3 Business rules - VAT standard and reduced rate (BR-S)",
+      "pdf_page": 39
+    },
+    {
+      "rule_id": "BR-S-09",
+      "family": "BR-S",
+      "message": "The VAT category tax amount (BT-117) in a VAT breakdown (BG-23) where VAT category code (BT-118) is \"Standard rated\" shall equal the VAT category taxable amount (BT-116) multiplied by the VAT category rate (BT-119) / 100), rounded to two decimals.",
+      "official_text": "The VAT category tax amount (BT-117) in a VAT breakdown (BG-23) where VAT category cac:TaxTotal/cac:TaxSubtotal/cac:TaxC ategory[normalize-space(cbc:ID) = / ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal / cbc:TaxAmount code (BT-118) is \"Standard rated\" shall equal the VAT category taxable amount (BT-116) multiplied by the VAT category rate (BT-119) / 100), rounded to two decimals. 'S'][cac:TaxScheme/normalize- space(upper-case(cbc:ID))='VAT']",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.3 Business rules - VAT standard and reduced rate (BR-S)",
+      "pdf_page": 39
+    },
+    {
+      "rule_id": "BR-S-10",
+      "family": "BR-S",
+      "message": "A VAT breakdown (BG-23) with VAT Category code (BT-118) \"Standard rate\" shall not have a VAT exemption reason code (BT-121) or VAT exemption reason text (BT-120).",
+      "official_text": "A VAT breakdown (BG-23) with VAT Category code (BT-118) \"Standard rate\" shall not have a VAT exemption reason code (BT-121) or VAT exemption reason text (BT-120). cac:TaxTotal/cac:TaxSubtotal/cac:TaxC ategory[normalize-space(cbc:ID) = 'S'][cac:TaxScheme/normalize- space(upper-case(cbc:ID))='VAT'] / ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal / cac:TaxCategory / cbc:TaxExemptionReasonCode / ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal / cac:TaxCategory / cbc:TaxExemptionReason",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.3 Business rules - VAT standard and reduced rate (BR-S)",
+      "pdf_page": 40
+    },
+    {
+      "rule_id": "BR-Z-01",
+      "family": "BR-Z",
+      "message": "An Invoice that contains an Invoice line (BG-25), a Document level allowance (BG-20) or a Document level charge (BG-21) where the VAT category code (BT-151 or BT-95 or BT-102) is \"Zero rated\" shall contain in the VAT breakdown (BG-23) at least exactly one VAT category code (BT-118) equal with \"Zero rated\".",
+      "official_text": "An Invoice that contains an Invoice line (BG-25), a Document level allowance (BG-20) or a Document level charge (BG-21) where the VAT category code (BT-151 or BT-95 or BT-102) is \"Zero rated\" shall contain in the VAT breakdown (BG-23) at least exactly one VAT category code (BT-118) equal with \"Zero rated\". /ubl:Invoice/cac:TaxTotal/cac:TaxSu btotal / ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal / cac:TaxCategory / cbc:ID",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.4 Business rules - VAT zero rate (BR-Z)",
+      "pdf_page": 40
+    },
+    {
+      "rule_id": "BR-Z-05",
+      "family": "BR-Z",
+      "message": "In an Invoice line (BG-25) where the Invoiced item VAT category code (BT-151) is \"Zero rated\" the Invoiced item VAT rate (BT-152) shall be 0 (zero).",
+      "official_text": "In an Invoice line (BG-25) where the Invoiced item VAT category code (BT-151) is \"Zero rated\" the Invoiced item VAT rate (BT-152) shall be 0 (zero). cac:InvoiceLine/cac:Item/cac:Classifi edTaxCategory[normalize- space(cbc:ID) = 'Z'][cac:TaxScheme/normalize- space(upper-case(cbc:ID))='VAT'] / ubl:Invoice / cac:InvoiceLine / cac:Item / cac:ClassifiedTaxCategory / cbc:Percent",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.4 Business rules - VAT zero rate (BR-Z)",
+      "pdf_page": 40
+    },
+    {
+      "rule_id": "BR-Z-06",
+      "family": "BR-Z",
+      "message": "In a Document level allowance (BG-20) where the Document level allowance VAT category code (BT-95) is \"Zero rated\" the Document level allowance VAT rate (BT-96) shall be 0 (zero).",
+      "official_text": "In a Document level allowance (BG-20) where the Document level allowance VAT category code (BT-95) is \"Zero rated\" the Document level allowance VAT rate (BT-96) shall be 0 (zero). cac:AllowanceCharge[cbc:ChargeIndi cator=false()]/cac:TaxCategory[norm alize- space(cbc:ID)='Z'][cac:TaxScheme/no rmalize-space(upper- case(cbc:ID))='VAT'] / ubl:Invoice / cac:AllowanceCharge / cac:TaxCategory / cbc:Percent",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.4 Business rules - VAT zero rate (BR-Z)",
+      "pdf_page": 40
+    },
+    {
+      "rule_id": "BR-Z-07",
+      "family": "BR-Z",
+      "message": "In a Document level charge (BG-21) where the Document level charge VAT category code (BT-102) is \"Zero rated\" the Document level charge VAT rate (BT-103) shall be 0 (zero).",
+      "official_text": "In a Document level charge (BG-21) where the Document level charge VAT category code (BT- 102) is \"Zero rated\" the Document level charge VAT rate (BT-103) shall be 0 (zero). cac:AllowanceCharge[cbc:ChargeIndi cator=true()]/cac:TaxCategory[norm alize- space(cbc:ID)='Z'][cac:TaxScheme/no rmalize-space(upper- case(cbc:ID))='VAT'] / ubl:Invoice / cac:AllowanceCharge / cac:TaxCategory / cbc:Percent",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.4 Business rules - VAT zero rate (BR-Z)",
+      "pdf_page": 41
+    },
+    {
+      "rule_id": "BR-Z-08",
+      "family": "BR-Z",
+      "message": "In a VAT breakdown (BG-23) where the VAT category code (BT-118) is \" Zero rated\" the VAT category taxable amount (BT-116) shall equal the sum of Invoice line net amounts (BT-131) minus the sum of Document level allowance amounts (BT-92) plus the sum of Document level charge amounts (BT-99) where the VAT category codes (BT-151, BT-95, BT-102) are \"Zero Rated\".",
+      "official_text": "In a VAT breakdown (BG-23) where the VAT category code (BT-118) is \" Zero rated\" the VAT category taxable amount (BT-116) shall equal the sum of Invoice line net amounts (BT-131) minus the sum of Document level allowance amounts (BT-92) plus the sum of Document level charge amounts (BT-99) where the VAT category codes (BT-151, BT-95, BT-102) are \"Zero Rated\". cac:TaxTotal/cac:TaxSubtotal/cac:Ta xCategory[normalize-space(cbc:ID) = 'Z'][cac:TaxScheme/normalize- space(upper-case(cbc:ID))='VAT'] / ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal / cbc:TaxableAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.4 Business rules - VAT zero rate (BR-Z)",
+      "pdf_page": 41
+    },
+    {
+      "rule_id": "BR-Z-09",
+      "family": "BR-Z",
+      "message": "The VAT category tax amount (BT-117) in a VAT breakdown (BG-23) where VAT category code (BT-118) is \"Zero rated\" shall equal 0 (zero).",
+      "official_text": "The VAT category tax amount (BT-117) in a VAT breakdown (BG-23) where VAT category code (BT-118) is \"Zero rated\" shall equal 0 (zero). cac:TaxTotal/cac:TaxSubtotal/cac:Ta xCategory[normalize-space(cbc:ID) = 'Z'][cac:TaxScheme/normalize- space(upper-case(cbc:ID))='VAT'] / ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal / cbc:TaxAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.4 Business rules - VAT zero rate (BR-Z)",
+      "pdf_page": 41
+    },
+    {
+      "rule_id": "BR-E-01",
+      "family": "BR-E",
+      "message": "An Invoice that contains an Invoice line (BG-25), a Document level allowance (BG-20) or a Document level charge (BG-21) where the VAT category code (BT-151 or BT-95 or BT-102) is \"Exempt from VAT\" shall contain at least exactly one VAT breakdown (BG-23) with the VAT category code (BT-118) equal to \"Exempt from VAT\".",
+      "official_text": "An Invoice that contains an Invoice line (BG-25), a Document level allowance (BG-20) or a Document level charge (BG-21) where the VAT category code (BT-151 or BT-95 or BT-102) is \"Exempt from VAT\" shall contain at least exactly one VAT breakdown (BG-23) with the VAT category code (BT-118) equal to \"Exempt from VAT\". /ubl:Invoice/cac:TaxTotal/cac:TaxS ubtotal / ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal / cac:TaxCategory / cbc:ID",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.5 Business rules - Exempted from VAT (BR-E)",
+      "pdf_page": 41
+    },
+    {
+      "rule_id": "BR-E-05",
+      "family": "BR-E",
+      "message": "In an Invoice line (BG-25) where the Invoiced item VAT category code (BT-151) is \"Exempt from VAT\", the Invoiced item VAT rate (BT-152) shall be 0 (zero).",
+      "official_text": "In an Invoice line (BG-25) where the Invoiced item VAT category code (BT-151) is \"Exempt from cac:InvoiceLine/cac:Item/cac:Classi fiedTaxCategory[normalize- / ubl:Invoice / cac:InvoiceLine / cac:Item / cac:ClassifiedTaxCategory / cbc:Percent VAT\", the Invoiced item VAT rate (BT-152) shall be 0 (zero). space(cbc:ID) = 'E'][cac:TaxScheme/normalize- space(upper-case(cbc:ID))='VAT']",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.5 Business rules - Exempted from VAT (BR-E)",
+      "pdf_page": 41
+    },
+    {
+      "rule_id": "BR-E-06",
+      "family": "BR-E",
+      "message": "In a Document level allowance (BG-20) where the Document level allowance VAT category code (BT-95) is \"Exempt from VAT\", the Document level allowance VAT rate (BT-96) shall be 0 (zero).",
+      "official_text": "In a Document level allowance (BG-20) where the Document level allowance VAT category code (BT-95) is \"Exempt from VAT\", the Document level allowance VAT rate (BT-96) shall be 0 (zero). cac:AllowanceCharge[cbc:ChargeIn dicator=false()]/cac:TaxCategory[n ormalize- space(cbc:ID)='E'][cac:TaxScheme/ normalize-space(upper- case(cbc:ID))='VAT'] / ubl:Invoice / cac:AllowanceCharge / cac:TaxCategory / cbc:Percent",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.5 Business rules - Exempted from VAT (BR-E)",
+      "pdf_page": 42
+    },
+    {
+      "rule_id": "BR-E-07",
+      "family": "BR-E",
+      "message": "In a Document level charge (BG-21) where the Document level charge VAT category code (BT-102) is \"Exempt from VAT\", the Document level charge VAT rate (BT-103) shall be 0 (zero).",
+      "official_text": "In a Document level charge (BG-21) where the Document level charge VAT category code (BT- 102) is \"Exempt from VAT\", the Document level charge VAT rate (BT-103) shall be 0 (zero). cac:AllowanceCharge[cbc:ChargeIn dicator=true()]/cac:TaxCategory[no rmalize- space(cbc:ID)='E'][cac:TaxScheme/ normalize-space(upper- case(cbc:ID))='VAT'] / ubl:Invoice / cac:AllowanceCharge / cac:TaxCategory / cbc:Percent",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.5 Business rules - Exempted from VAT (BR-E)",
+      "pdf_page": 42
+    },
+    {
+      "rule_id": "BR-E-08",
+      "family": "BR-E",
+      "message": "In a VAT breakdown (BG-23) where the VAT category code (BT-118) is \" Exempt from VAT\" the VAT category taxable amount (BT-116) shall equal the sum of Invoice line net amounts (BT-131) minus the sum of Document level allowance amounts (BT-92) plus the sum of Document level charge amounts (BT-99) where the VAT category codes (BT-151, BT-95, BT-102) are \"Exempt from VAT\".",
+      "official_text": "In a VAT breakdown (BG-23) where the VAT category code (BT-118) is \" Exempt from VAT\" the VAT category taxable amount (BT-116) shall equal the sum of Invoice line net amounts (BT-131) minus the sum of Document level allowance amounts (BT-92) plus the sum of Document level charge amounts (BT-99) where the VAT category codes (BT-151, BT-95, BT-102) are \"Exempt from VAT\". cac:TaxTotal/cac:TaxSubtotal/cac:T axCategory[normalize- space(cbc:ID) = 'E'][cac:TaxScheme/normalize- space(upper-case(cbc:ID))='VAT'] / ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal / cbc:TaxableAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.5 Business rules - Exempted from VAT (BR-E)",
+      "pdf_page": 42
+    },
+    {
+      "rule_id": "BR-E-09",
+      "family": "BR-E",
+      "message": "The VAT category tax amount (BT-117) In a VAT breakdown (BG-23) where the VAT category code (BT-118) equals \"Exempt from VAT\" shall equal 0 (zero).",
+      "official_text": "The VAT category tax amount (BT-117) In a VAT breakdown (BG-23) where the VAT category code (BT-118) equals \"Exempt from VAT\" shall equal 0 (zero). cac:TaxTotal/cac:TaxSubtotal/cac:T axCategory[normalize- space(cbc:ID) = 'E'][cac:TaxScheme/normalize- space(upper-case(cbc:ID))='VAT'] / ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal / cbc:TaxAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.5 Business rules - Exempted from VAT (BR-E)",
+      "pdf_page": 42
+    },
+    {
+      "rule_id": "BR-O-01",
+      "family": "BR-O",
+      "message": "An Invoice that contains an Invoice line (BG-25), a Document level allowance (BG-20) or a Document level charge (BG-21) where the VAT category code (BT-151 or BT-95 or BT-102) is \"Not subject to VAT\" shall contain at least exactly one VAT breakdown group (BG-23) with the VAT category code (BT-118) equal to \"Not subject to VAT\".",
+      "official_text": "An Invoice that contains an Invoice line (BG-25), a Document level allowance (BG-20) or a Document level charge (BG-21) where the VAT category code (BT-151 or BT-95 or BT-102) is \"Not subject to VAT\" shall contain at least exactly one VAT breakdown group (BG-23) with the VAT category code (BT-118) equal to \"Not subject to VAT\". /ubl:Invoice/cac:TaxTotal/cac:TaxS ubtotal / ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal / cac:TaxCategory / cbc:ID",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.6 Business rules - Not subject to VAT (BR-O)",
+      "pdf_page": 43
+    },
+    {
+      "rule_id": "BR-O-08",
+      "family": "BR-O",
+      "message": "In a VAT breakdown (BG-23) where the VAT category code (BT-118) is \" Not subject to VAT\" the VAT category taxable amount (BT-116) shall equal the sum of Invoice line net amounts (BT-131) minus the sum of Document level allowance amounts (BT-92) plus the sum of Document level charge amounts (BT-99) where the VAT category codes (BT-151, BT-95, BT-102) are \"Not subject to VAT\".",
+      "official_text": "In a VAT breakdown (BG-23) where the VAT category code (BT-118) is \" Not subject to VAT\" the VAT category taxable amount (BT-116) shall equal the sum of Invoice line net amounts (BT- 131) minus the sum of Document level allowance amounts (BT-92) plus the sum of Document level charge amounts (BT-99) where the VAT category codes (BT-151, BT-95, BT-102) are \"Not subject to VAT\". cac:TaxTotal/cac:TaxSubtotal/cac:T axCategory[normalize- space(cbc:ID) = 'O'][cac:TaxScheme/normalize- space(upper-case(cbc:ID))='VAT'] / ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal / cbc:TaxableAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.6 Business rules - Not subject to VAT (BR-O)",
+      "pdf_page": 43
+    },
+    {
+      "rule_id": "BR-O-09",
+      "family": "BR-O",
+      "message": "The VAT category tax amount (BT-117) in a VAT breakdown (BG-23) where the VAT category code (BT-118) is \"Not subject to VAT\" shall be 0 (zero).",
+      "official_text": "The VAT category tax amount (BT-117) in a VAT breakdown (BG-23) where the VAT category code (BT-118) is \"Not subject to VAT\" shall be 0 (zero). cac:TaxTotal/cac:TaxSubtotal/cac:T axCategory[normalize- space(cbc:ID) = 'O'][cac:TaxScheme/normalize- space(upper-case(cbc:ID))='VAT'] / ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal / cbc:TaxAmountTaxAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.6 Business rules - Not subject to VAT (BR-O)",
+      "pdf_page": 43
+    },
+    {
+      "rule_id": "BR-O-13",
+      "family": "BR-O",
+      "message": "An Invoice that contains a VAT breakdown group (BG-23) with a VAT category code (BT-118) \"Not subject to VAT\" shall not contain Document level allowances (BG-20) where Document level allowance VAT category code (BT-95) is not \"Not subject to VAT\".",
+      "official_text": "An Invoice that contains a VAT breakdown group (BG-23) with a VAT category code (BT-118) \"Not subject to VAT\" shall not contain Document level allowances (BG-20) where Document level allowance VAT category code (BT-95) is not \"Not subject to VAT\". /ubl:Invoice / ubl:Invoice / cac:AllowanceCharge / cac:TaxCategory / cbc:ID",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.6 Business rules - Not subject to VAT (BR-O)",
+      "pdf_page": 43
+    },
+    {
+      "rule_id": "BR-CL-01",
+      "family": "BR-CL",
+      "message": "The document type code MUST be coded by the invoice and credit note related code lists of UNTDID 1001.",
+      "official_text": "The document type code MUST be coded by the invoice and credit note related code lists of UNTDID 1001. cbc:InvoiceTypeCode | cbc:CreditNoteTypeCode / ubl:Invoice / cbc:InvoiceTypeCode",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.7 Business rules – Code lists (BR-CL)",
+      "pdf_page": 44
+    },
+    {
+      "rule_id": "BR-CL-03",
+      "family": "BR-CL",
+      "message": "currencyID MUST be coded using ISO code list 4217 alpha-3",
+      "official_text": "currencyID MUST be coded using ISO code list 4217 alpha-3 cbc:Amount | cbc:BaseAmount | cbc:PriceAmount | cbc:TaxAmount | cbc:TaxableAmount | cbc:LineExtensionAmount | cbc:TaxExclusiveAmount | cbc:TaxInclusiveAmount | cbc:AllowanceTotalAmount | cbc:ChargeTotalAmount | cbc:PrepaidAmount | cbc:PayableRoundingAmount | cbc:PayableAmount / ubl:Invoice / cac:AllowanceCharge / cbc:Amount / ubl:Invoice / cac:AllowanceCharge / cbc:BaseAmount / ubl:Invoice / cac:TaxTotal / cbc:TaxAmount / ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal / cbc:TaxableAmount / ubl:Invoice / cac:LegalMonetaryTotal / cbc:LineExtensionAmount / ubl:Invoice / cac:LegalMonetaryTotal / cbc:TaxExclusiveAmount / ubl:Invoice / cac:LegalMonetaryTotal / cbc:TaxInclusiveAmount / ubl:Invoice / cac:LegalMonetaryTotal / cbc:AllowanceTotalAmount / ubl:Invoice / cac:LegalMonetaryTotal / cbc:ChargeTotalAmount / ubl:Invoice / cac:LegalMonetaryTotal / cbc:PrepaidAmount / ubl:Invoice / cac:LegalMonetaryTotal / cbc:PayableRoundingAmount / ubl:Invoice / cac:LegalMonetaryTotal / cbc:PayableAmount / ubl:Invoice / cac:InvoiceLine / cbc:LineExtensionAmount / ubl:Invoice / cac:InvoiceLine / cac:AllowanceCharge / cbc:Amount / ubl:Invoice / cac:InvoiceLine / cac:AllowanceCharge / cbc:BaseAmount / ubl:Invoice / cac:InvoiceLine / cac:Price / cbc:PriceAmount / ubl:Invoice / cac:InvoiceLine / cac:Price / cac:AllowanceCharge / cbc:Amount / @currencyID / ubl:Invoice / cac:InvoiceLine / cac:Price / cac:AllowanceCharge / cbc:BaseAmount / ubl:Invoice / cac:InvoiceLine/cac:TaxTotal/ cac:TaxSubtotal/cbc:TaxableAmount / ubl:Invoice / cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/ cbc:TaxAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.7 Business rules – Code lists (BR-CL)",
+      "pdf_page": 44
+    },
+    {
+      "rule_id": "BR-CL-04",
+      "family": "BR-CL",
+      "message": "Invoice currency code MUST be coded using ISO code list 4217 alpha-3",
+      "official_text": "Invoice currency code MUST be coded using ISO code list 4217 alpha-3 cbc:DocumentCurrencyCode / ubl:Invoice / cbc:DocumentCurrencyCode",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.7 Business rules – Code lists (BR-CL)",
+      "pdf_page": 45
+    },
+    {
+      "rule_id": "BR-CL-05",
+      "family": "BR-CL",
+      "message": "Tax currency code MUST be coded using ISO code list 4217 alpha-3",
+      "official_text": "Tax currency code MUST be coded using ISO code list 4217 alpha-3 cbc:TaxCurrencyCode / ubl:Invoice / cbc:TaxCurrencyCode",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.7 Business rules – Code lists (BR-CL)",
+      "pdf_page": 45
+    },
+    {
+      "rule_id": "BR-CL-14",
+      "family": "BR-CL",
+      "message": "Country codes in an invoice MUST be coded using ISO code list 3166-1",
+      "official_text": "Country codes in an invoice MUST be coded using ISO code list 3166-1 cac:Country/cbc:IdentificationCode / ubl:Invoice / cac:AccountingSupplierParty / cac:Party / cac:PostalAddress / cac:Country / cbc:IdentificationCode / ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:PostalAddress / cac:Country / cbc:IdentificationCode / ubl:Invoice / cac:Delivery / cac:DeliveryLocation / cac:Address / cac:Country / cbc:IdentificationCode",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.7 Business rules – Code lists (BR-CL)",
+      "pdf_page": 45
+    },
+    {
+      "rule_id": "BR-CL-16",
+      "family": "BR-CL",
+      "message": "Payment means in an invoice MUST be coded using UNCL4461 code list",
+      "official_text": "Payment means in an invoice MUST be coded using UNCL4461 code list cac:PaymentMeans/cbc:PaymentM eansCode / ubl:Invoice / cac:PaymentMeans / cbc:PaymentMeansCode",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.7 Business rules – Code lists (BR-CL)",
+      "pdf_page": 45
+    },
+    {
+      "rule_id": "BR-CL-18",
+      "family": "BR-CL",
+      "message": "Invoice tax categories MUST be coded using UNCL5305 code list",
+      "official_text": "Invoice tax categories MUST be coded using UNCL5305 code list cac:TaxCategory/cbc:ID / ubl:Invoice / cac:AllowanceCharge / cac:TaxCategory / cbc:ID / ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal / cac:TaxCategory / cbc:ID / ubl:Invoice / cac:InvoiceLine / cac:Item / cac:ClassifiedTaxCategory / cbc:ID / ubl:Invoice /cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/ cac:TaxCategory/ cbc:ID",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.7 Business rules – Code lists (BR-CL)",
+      "pdf_page": 45
+    },
+    {
+      "rule_id": "BR-DEC-01",
+      "family": "BR-DEC",
+      "message": "The allowed maximum number of decimals for the Document level allowance amount (BT-92) is 2.",
+      "official_text": "The allowed maximum number of decimals for the Document level allowance amount (BT-92) is 2. /ubl:Invoice/cac:AllowanceCharge[c bc:ChargeIndicator = false()] / ubl:Invoice / cac:AllowanceCharge / cbc:Amount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.8 Business rules – Decimals (BR-DEC)",
+      "pdf_page": 45
+    },
+    {
+      "rule_id": "BR-DEC-02",
+      "family": "BR-DEC",
+      "message": "The allowed maximum number of decimals for the Document level allowance base amount (BT-93) is 2.",
+      "official_text": "The allowed maximum number of decimals for the Document level allowance base amount (BT-93) is 2. /ubl:Invoice/cac:AllowanceCharge[c bc:ChargeIndicator = false()] / ubl:Invoice / cac:AllowanceCharge / cbc:BaseAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.8 Business rules – Decimals (BR-DEC)",
+      "pdf_page": 45
+    },
+    {
+      "rule_id": "BR-DEC-05",
+      "family": "BR-DEC",
+      "message": "The allowed maximum number of decimals for the Document level charge amount (BT-99) is 2.",
+      "official_text": "The allowed maximum number of decimals for the Document level charge amount (BT-99) is 2. /ubl:Invoice/cac:AllowanceCharge[c bc:ChargeIndicator = true()] / ubl:Invoice / cac:AllowanceCharge / cbc:Amount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.8 Business rules – Decimals (BR-DEC)",
+      "pdf_page": 46
+    },
+    {
+      "rule_id": "BR-DEC-06",
+      "family": "BR-DEC",
+      "message": "The allowed maximum number of decimals for the Document level charge base amount (BT-100) is 2.",
+      "official_text": "The allowed maximum number of decimals for the Document level charge base amount (BT- 100) is 2. /ubl:Invoice/cac:AllowanceCharge[c bc:ChargeIndicator = true()] / ubl:Invoice / cac:AllowanceCharge / cbc:BaseAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.8 Business rules – Decimals (BR-DEC)",
+      "pdf_page": 46
+    },
+    {
+      "rule_id": "BR-DEC-09",
+      "family": "BR-DEC",
+      "message": "The allowed maximum number of decimals for the Sum of Invoice line net amount (BT-106) is 2.",
+      "official_text": "The allowed maximum number of decimals for the Sum of Invoice line net amount (BT-106) is 2. cac:LegalMonetaryTotal / ubl:Invoice / cac:LegalMonetaryTotal / cbc:LineExtensionAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.8 Business rules – Decimals (BR-DEC)",
+      "pdf_page": 46
+    },
+    {
+      "rule_id": "BR-DEC-10",
+      "family": "BR-DEC",
+      "message": "The allowed maximum number of decimals for the Sum of allowances on document level (BT-107) is 2.",
+      "official_text": "The allowed maximum number of decimals for the Sum of allowances on document level (BT- 107) is 2. cac:LegalMonetaryTotal / ubl:Invoice / cac:LegalMonetaryTotal / cbc:AllowanceTotalAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.8 Business rules – Decimals (BR-DEC)",
+      "pdf_page": 46
+    },
+    {
+      "rule_id": "BR-DEC-11",
+      "family": "BR-DEC",
+      "message": "The allowed maximum number of decimals for the Sum of charges on document level (BT-108) is 2.",
+      "official_text": "The allowed maximum number of decimals for the Sum of charges on document level (BT-108) is 2. cac:LegalMonetaryTotal / ubl:Invoice / cac:LegalMonetaryTotal / cbc:ChargeTotalAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.8 Business rules – Decimals (BR-DEC)",
+      "pdf_page": 46
+    },
+    {
+      "rule_id": "BR-DEC-12",
+      "family": "BR-DEC",
+      "message": "The allowed maximum number of decimals for the Invoice total amount without VAT (BT-109) is 2.",
+      "official_text": "The allowed maximum number of decimals for the Invoice total amount without VAT (BT-109) is 2. cac:LegalMonetaryTotal / ubl:Invoice / cac:LegalMonetaryTotal / cbc:TaxExclusiveAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.8 Business rules – Decimals (BR-DEC)",
+      "pdf_page": 46
+    },
+    {
+      "rule_id": "BR-DEC-13",
+      "family": "BR-DEC",
+      "message": "The allowed maximum number of decimals for the Invoice total VAT amount (BT-110) is 2.",
+      "official_text": "The allowed maximum number of decimals for the Invoice total VAT amount (BT-110) is 2. cac:TaxTotal / ubl:Invoice / cac:TaxTotal / cbc:TaxAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.8 Business rules – Decimals (BR-DEC)",
+      "pdf_page": 46
+    },
+    {
+      "rule_id": "BR-DEC-14",
+      "family": "BR-DEC",
+      "message": "The allowed maximum number of decimals for the Invoice total amount with VAT (BT-112) is 2.",
+      "official_text": "The allowed maximum number of decimals for the Invoice total amount with VAT (BT-112) is 2. cac:LegalMonetaryTotal / ubl:Invoice / cac:LegalMonetaryTotal / cbc:TaxInclusiveAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.8 Business rules – Decimals (BR-DEC)",
+      "pdf_page": 46
+    },
+    {
+      "rule_id": "BR-DEC-15",
+      "family": "BR-DEC",
+      "message": "The allowed maximum number of decimals for the Invoice total VAT amount in accounting currency (BT-111) is 2.",
+      "official_text": "The allowed maximum number of decimals for the Invoice total VAT amount in accounting currency (BT-111) is 2. cac:TaxTotal / ubl:Invoice / cac:TaxTotal / cbc:TaxAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.8 Business rules – Decimals (BR-DEC)",
+      "pdf_page": 46
+    },
+    {
+      "rule_id": "BR-DEC-16",
+      "family": "BR-DEC",
+      "message": "The allowed maximum number of decimals for the Pre-Paid amount (BT-113) is 2.",
+      "official_text": "The allowed maximum number of decimals for the Pre-Paid amount (BT-113) is 2. cac:LegalMonetaryTotal / ubl:Invoice / cac:LegalMonetaryTotal / cbc:PrepaidAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.8 Business rules – Decimals (BR-DEC)",
+      "pdf_page": 46
+    },
+    {
+      "rule_id": "BR-DEC-17",
+      "family": "BR-DEC",
+      "message": "The allowed maximum number of decimals for the Rounding amount (BT-114) is 2.",
+      "official_text": "The allowed maximum number of decimals for the Rounding amount (BT-114) is 2. cac:LegalMonetaryTotal / ubl:Invoice / cac:LegalMonetaryTotal / cbc:PayableRoundingAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.8 Business rules – Decimals (BR-DEC)",
+      "pdf_page": 46
+    },
+    {
+      "rule_id": "BR-DEC-18",
+      "family": "BR-DEC",
+      "message": "The allowed maximum number of decimals for the Amount due for payment (BT-115) is 2.",
+      "official_text": "The allowed maximum number of decimals for the Amount due for payment (BT-115) is 2. cac:LegalMonetaryTotal / ubl:Invoice / cac:LegalMonetaryTotal / cbc:PayableAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.8 Business rules – Decimals (BR-DEC)",
+      "pdf_page": 46
+    },
+    {
+      "rule_id": "BR-DEC-19",
+      "family": "BR-DEC",
+      "message": "The allowed maximum number of decimals for the VAT category taxable amount (BT-116) is 2.",
+      "official_text": "The allowed maximum number of decimals for the VAT category taxable amount (BT-116) is 2. cac:TaxTotal/cac:TaxSubtotal / ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal / cbc:TaxableAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.8 Business rules – Decimals (BR-DEC)",
+      "pdf_page": 46
+    },
+    {
+      "rule_id": "BR-DEC-20",
+      "family": "BR-DEC",
+      "message": "The allowed maximum number of decimals for the VAT category tax amount (BT-117) is 2.",
+      "official_text": "The allowed maximum number of decimals for the VAT category tax amount (BT-117) is 2. cac:TaxTotal/cac:TaxSubtotal / ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal / cbc:TaxAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.8 Business rules – Decimals (BR-DEC)",
+      "pdf_page": 47
+    },
+    {
+      "rule_id": "BR-DEC-23",
+      "family": "BR-DEC",
+      "message": "The allowed maximum number of decimals for the Invoice line net amount (BT-131) is 2.",
+      "official_text": "The allowed maximum number of decimals for the Invoice line net amount (BT-131) is 2. cac:InvoiceLine / ubl:Invoice / cac:InvoiceLine / cbc:LineExtensionAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.8 Business rules – Decimals (BR-DEC)",
+      "pdf_page": 47
+    },
+    {
+      "rule_id": "BR-DEC-24",
+      "family": "BR-DEC",
+      "message": "The allowed maximum number of decimals for the Invoice line allowance amount (BT-136) is 2.",
+      "official_text": "The allowed maximum number of decimals for the Invoice line allowance amount (BT-136) is 2. //cac:InvoiceLine/cac:AllowanceChar ge[cbc:ChargeIndicator = false()] / ubl:Invoice / cac:InvoiceLine / cac:AllowanceCharge / cbc:Amount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.8 Business rules – Decimals (BR-DEC)",
+      "pdf_page": 47
+    },
+    {
+      "rule_id": "BR-DEC-25",
+      "family": "BR-DEC",
+      "message": "The allowed maximum number of decimals for the Invoice line allowance base amount (BT-137) is 2.",
+      "official_text": "The allowed maximum number of decimals for the Invoice line allowance base amount (BT- 137) is 2. //cac:InvoiceLine/cac:AllowanceChar ge[cbc:ChargeIndicator = false()] / ubl:Invoice / cac:InvoiceLine / cac:AllowanceCharge / cbc:BaseAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.8 Business rules – Decimals (BR-DEC)",
+      "pdf_page": 47
+    },
+    {
+      "rule_id": "BR-DEC-27",
+      "family": "BR-DEC",
+      "message": "The allowed maximum number of decimals for the Invoice line charge amount (BT-141) is 2.",
+      "official_text": "The allowed maximum number of decimals for the Invoice line charge amount (BT-141) is 2. //cac:InvoiceLine/cac:AllowanceChar ge[cbc:ChargeIndicator = true()] / ubl:Invoice / cac:InvoiceLine / cac:AllowanceCharge / cbc:Amount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.8 Business rules – Decimals (BR-DEC)",
+      "pdf_page": 47
+    },
+    {
+      "rule_id": "BR-DEC-28",
+      "family": "BR-DEC",
+      "message": "The allowed maximum number of decimals for the Invoice line charge base amount (BT-142) is 2.",
+      "official_text": "The allowed maximum number of decimals for the Invoice line charge base amount (BT-142) is 2. //cac:InvoiceLine/cac:AllowanceChar ge[cbc:ChargeIndicator = true()] / ubl:Invoice / cac:InvoiceLine / cac:AllowanceCharge / cbc:BaseAmount 13.3 KSA Specific Rules",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.2.8 Business rules – Decimals (BR-DEC)",
+      "pdf_page": 47
+    },
+    {
+      "rule_id": "BR-KSA-03",
+      "family": "BR-KSA",
+      "message": "The invoice must contain a unique identifier (“UUID”) (KSA-1) given by the machine that issued the document (unique message identifier for interchange process). This value must contain only letters, digits, and dashes. (Note: In Windows OS UUIDs are referred to by the term GUID.)",
+      "official_text": "The invoice must contain a unique identifier (“UUID”) (KSA-1) given by the machine that issued the document (unique message identifier for interchange process). This value must contain only letters, digits, and dashes. (Note: In Windows OS UUIDs are referred to by the term GUID.) ubl:Invoice / ubl:Invoice / cbc:UUID",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 47
+    },
+    {
+      "rule_id": "BR-KSA-04",
+      "family": "BR-KSA",
+      "message": "The document issue date (BT-2) must be less or equal to the current date.",
+      "official_text": "The document issue date (BT-2) must be less or equal to the current date. ubl:Invoice / ubl:Invoice / cbc:IssueDate",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 47
+    },
+    {
+      "rule_id": "BR-KSA-05",
+      "family": "BR-KSA",
+      "message": "The invoice type code (BT-3) must be equal to one of value from the subset of UN/CEFACT code list 1001, D.16B agreed for KSA electronic invoices. Please refer paragraph 11.2.1 of XML implementation Standards.",
+      "official_text": "The invoice type code (BT-3) must be equal to one of value from the subset of UN/CEFACT code list 1001, D.16B agreed for KSA electronic invoices. Please refer paragraph 11.2.1 of XML implementation Standards. /ubl:Invoice / ubl:Invoice / cbc:InvoiceTypeCode",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 48
+    },
+    {
+      "rule_id": "BR-KSA-06",
+      "family": "BR-KSA",
+      "message": "The invoice transaction code (KSA-2) must exist and respect the following structure: NNPNESB where NN (positions 1 and 2) = invoice subtype: - 01 for tax invoice - 02 for simplified tax invoice P (position 3) = 3rd Party invoice transaction, 0 for false, 1 for true N (position 4) = Nominal invoice transaction, 0 for false, 1 for true E (position 5) = Exports invoice transaction, 0 for false, 1 for true S (position 6) = Summary invoice transaction, 0 for false, 1 for true B (position 7) = Self billed invoice",
+      "official_text": "The invoice transaction code (KSA-2) must exist and respect the following structure: NNPNESB where NN (positions 1 and 2) = invoice subtype: - 01 for tax invoice - 02 for simplified tax invoice P (position 3) = 3rd Party invoice transaction, 0 for false, 1 for true N (position 4) = Nominal invoice transaction, 0 for false, 1 for true E (position 5) = Exports invoice transaction, 0 for false, 1 for true S (position 6) = Summary invoice transaction, 0 for false, 1 for true B (position 7) = Self billed invoice ubl:Invoice / ubl:Invoice / cbc:InvoiceTypeCode /@name",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 48
+    },
+    {
+      "rule_id": "BR-KSA-07",
+      "family": "BR-KSA",
+      "message": "Self-billing is not allowed (KSA-2, position 7 cannot be \"1\") for export invoices (KSA-2, position 5 = 1).",
+      "official_text": "Self-billing is not allowed (KSA-2, position 7 cannot be \"1\") for export invoices (KSA-2, position 5 = 1). ubl:Invoice / ubl:Invoice / cbc:InvoiceTypeCode /@name",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 48
+    },
+    {
+      "rule_id": "BR-KSA-08",
+      "family": "BR-KSA",
+      "message": "The seller identification (BT-29) must exist only once with one of the scheme ID (BT-29-1) (CRN, MOM, MLS, 700, SAG, OTH) and must contain only alphanumeric characters.",
+      "official_text": "The seller identification (BT-29) must exist only once with one of the scheme ID (BT-29-1) (CRN, MOM, MLS, 700, SAG, OTH) and must contain only alphanumeric characters. ubl:Invoice / ubl:Invoice / cac:AccountingSellerParty / cac:Party / cac:PartyIdentification / cbc:ID / ubl:Invoice / cac:AccountingSellerParty / cac:Party / cac:PartyIdentification / cbc:ID /@schemeID - Commercial Registration number with \"CRN\" as schemeID - MOMRAH license with \"MOM\" as schemeID - MHRSD license with \"MLS\" as schemeID - 700 Number with \"700\" as schemeID - MISA license with \"SAG\" as schemeID - Other OD with \"OTH\" as schemeID In case of multiple commercial registrations, the seller should fill the commercial registration of the branch in respect of which the Tax Invoice is being issued. In case multiple IDs exist then one of the above must be entered following the sequence specified above",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 48
+    },
+    {
+      "rule_id": "BR-KSA-09",
+      "family": "BR-KSA",
+      "message": "Seller address must contain street name (BT-35), building number (KSA-17), postal code (BT-38), city (BT-37), District (KSA-3), country code (BT-40). For more information please access this link: https://splonline.com.sa/en/national- address-1/",
+      "official_text": "Seller address must contain street name (BT-35), building number (KSA-17), postal code (BT-38), city (BT-37), District (KSA-3), country code (BT-40). For more information please access this link: https://splonline.com.sa/en/national- address-1/ ubl:Invoice / ubl:Invoice / cac:AccountingSupplierParty / cac:Party / cac:PostalAddress / cbc:StreetName / ubl:Invoice / cac:AccountingSupplierParty / cac:Party / cac:PostalAddress / cbc:BuildingNumber cac:AccountingSupplierParty / cac:Party / cac:PostalAddress / ubl:Invoice / cbc:CityName / ubl:Invoice / cac:AccountingSupplierParty / cac:Party / cac:PostalAddress / cbc:PostalZone cac:AccountingSupplierParty / cac:Party / cac:PostalAddress / ubl:Invoice / cbc:CitySubdivisionName cac:AccountingSupplierParty / cac:Party / cac:PostalAddress / ubl:Invoice / cac:Country / cbc:IdentificationCode",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 49
+    },
+    {
+      "rule_id": "BR-KSA-10",
+      "family": "BR-KSA",
+      "message": "Buyer address must contain a street (BT-50), city (BT-52), country code (BT-55). This rule does not apply on the simplified tax invoices and associated credit notes and debit notes (KSA-2, position 1 and 2 = 02).",
+      "official_text": "Buyer address must contain a street (BT-50), city (BT-52), country code (BT-55). This rule does not apply on the simplified tax invoices and associated credit notes and debit notes (KSA-2, position 1 and 2 = 02). ubl:Invoice / ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:PostalAddress / cbc:StreetName / ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:PostalAddress / ubl:Invoice / cbc:CityName / ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:PostalAddress / cac:Country / cbc:IdentificationCode",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 50
+    },
+    {
+      "rule_id": "BR-KSA-11",
+      "family": "BR-KSA",
+      "message": "An Invoice line (BG-25) where the VAT category code (BT-151) is \"Not subject to VAT\", an invoiced item VAT rate (BT-152) shall be 0 (zero), if exist.",
+      "official_text": "An Invoice line (BG-25) where the VAT category code (BT-151) is \"Not subject to VAT\", an invoiced item VAT rate (BT-152) shall be 0 (zero), if exist. cac:InvoiceLine/cac:ItemIte m/cac:ClassifiedTaxCategory [normalize-space(cbc:ID) = 'O'][cac:TaxScheme/normaliz e-space(upper- case(cbc:ID))='VAT'] / ubl:Invoice / cac:InvoiceLine / cac:Item / cac:ClassifiedTaxCategory / cbc:Percent",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 50
+    },
+    {
+      "rule_id": "BR-KSA-12",
+      "family": "BR-KSA",
+      "message": "A Document level allowance (BG-20) where VAT category code (BT-95) is \"Not subject to VAT\", a Document level allowance VAT rate (BT-96) shall be 0 (Zero), if exist.",
+      "official_text": "A Document level allowance (BG- 20) where VAT category code (BT- 95) is \"Not subject to VAT\", a Document level allowance VAT rate (BT-96) shall be 0 (Zero), if exist. cac:AllowanceCharge[cbc:Ch argeIndicator=false()]/cac:Ta xCategory[normalize- space(cbc:ID)='O'][cac:TaxSc heme/normalize- space(upper- case(cbc:ID))='VAT'] / ubl:Invoice / cac:AllowanceCharge / cac:TaxCategory / cbc:Percent",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 50
+    },
+    {
+      "rule_id": "BR-KSA-13",
+      "family": "BR-KSA",
+      "message": "A Document level charge (BG-21) where the VAT category code (BT-102) is \"Not subject to VAT\", a Document level charge VAT rate (BT-103) shall be 0 (zero), if exist.",
+      "official_text": "A Document level charge (BG-21) where the VAT category code (BT- 102) is \"Not subject to VAT\", a Document level charge VAT rate (BT-103) shall be 0 (zero), if exist. cac:AllowanceCharge[cbc:Ch argeIndicator=true()]/cac:Ta xCategory[normalize- space(cbc:ID)='O'][cac:TaxSc heme/normalize- space(upper- case(cbc:ID))='VAT'] ubl:Invoice / cac:AllowanceCharge / cac:TaxCategory / cbc:Percent",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 50
+    },
+    {
+      "rule_id": "BR-KSA-14",
+      "family": "BR-KSA",
+      "message": "The buyer identification (BT-46), required only if buyer is not VAT registered, then the buyer identification (BT-46) must be provided with one of the scheme IDs (BT-46-1) (TIN, CRN, MOM, MLS, 700, SAG, NAT, GCC, IQA, PAS, OTH) and must contain only alphanumeric characters.",
+      "official_text": "The buyer identification (BT-46), required only if buyer is not VAT registered, then the buyer identification (BT-46) must be provided with one of the scheme IDs (BT-46-1) (TIN, CRN, MOM, MLS, 700, SAG, NAT, GCC, IQA, ubl:Invoice / ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:PartyIdentification / cbc:ID / ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:PartyIdentification / cbc:ID /@schemeID OTH) and must contain only alphanumeric characters. - Tax Identification Number \"TIN\" as schemeID - Commercial registration number with \"CRN\" as schemeID - MOMRAH license with \"MOM\" as schemeID - MHRSD license with \"MLS\" as schemeID - 700 Number with \"700\" as schemeID - MISA license with \"SAG\" as schemeID - National ID with \"NAT\" as schemeID - GCC ID with \"GCC\" as schemeID - Iqama Number with \"IQA\" as schemeID - Passport ID with \"PAS\" as schemeID - Other ID with \"OTH\" as schemeID In case of multiple commercial registrations, the seller should fill the commercial registration of the branch in respect of which the Tax Invoice is being issued. In case multiple IDs exist then one of the above must be entered following the sequence specified above",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 50
+    },
+    {
+      "rule_id": "BR-KSA-15",
+      "family": "BR-KSA",
+      "message": "The tax invoice ((invoice type code (BT-30) = 388) & (invoice transaction code (KSA-2) has “01” as first 2 digits)) must contain the supply date (KSA-5).",
+      "official_text": "The tax invoice ((invoice type code (BT-30) = 388) & (invoice transaction code (KSA-2) has “01” as first 2 digits)) must contain the supply date (KSA-5). ubl:Invoice / ubl:Invoice / cac:Delivery / cbc:ActualDeliveryDate",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 52
+    },
+    {
+      "rule_id": "BR-KSA-16",
+      "family": "BR-KSA",
+      "message": "Payment means code (BT-81) in an invoice exist, then it must contain one of the values from subset of UNTDID 4461 code list",
+      "official_text": "Payment means code (BT-81) in an invoice exist, then it must contain one of the values from subset of UNTDID 4461 code list ubl:Invoice / ubl:Invoice / cac:PaymentMeans / cbc:PaymentMeansCode",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 52
+    },
+    {
+      "rule_id": "BR-KSA-17",
+      "family": "BR-KSA",
+      "message": "Debit and credit note (invoice type code (BT-3) is equal to 383 or 381) must contain the reason (KSA-10) for this invoice type issuing.",
+      "official_text": "Debit and credit note (invoice type code (BT-3) is equal to 383 or 381) must contain the reason (KSA-10) for this invoice type issuing. ubl:Invoice / ubl:Invoice / cac:PaymentMeans / cbc:InstructionNote",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 52
+    },
+    {
+      "rule_id": "BR-KSA-18",
+      "family": "BR-KSA",
+      "message": "VAT category code must contain one of the values (S, Z, E, O).",
+      "official_text": "VAT category code must contain one of the values (S, Z, E, O). ubl:Invoice / ubl:Invoice / cac:AllowanceCharge / cac:TaxCategory / cbc:ID / ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal / cbc:TaxAmount / cac:TaxCategory / cbc:ID / ubl:Invoice / cac:InvoiceLine / cac:Item / cac:ClassifiedTaxCategory / cbc:ID / ubl:Invoice / cac:InvoiceLine / cac:TaxTotal / cac:TaxSubtotal / cac:TaxCategory / cbc:ID",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 52
+    },
+    {
+      "rule_id": "BR-KSA-19",
+      "family": "BR-KSA",
+      "message": "Each Document level charge (BG-21) shall have a code for the reason for document level charge (BT-105).",
+      "official_text": "Each Document level charge (BG- 21) shall have a code for the reason for document level charge (BT-105). /ubl:Invoice/cac:AllowanceC harge[cbc:ChargeIndicator = true()] / ubl:Invoice / cac:AllowanceCharge / cbc:AllowanceChargeReasonCode",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 52
+    },
+    {
+      "rule_id": "BR-KSA-20",
+      "family": "BR-KSA",
+      "message": "Each Invoice line charge (BG-28) shall have a code for the reason for invoice line charge (BT-145).",
+      "official_text": "Each Invoice line charge (BG-28) shall have a code for the reason for invoice line charge (BT-145). /ubl:Invoice/cac:InvoiceLine/ cac:AllowanceCharge[cbc:Ch argeIndicator = true()] / ubl:Invoice / cac:InvoiceLine / cac:AllowanceCharge / cbc:AllowanceChargeReasonCode",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 52
+    },
+    {
+      "rule_id": "BR-KSA-21",
+      "family": "BR-KSA",
+      "message": "Each Document level charge (BG-21) shall have a Reason for document level charge (BT-104).",
+      "official_text": "Each Document level charge (BG- 21) shall have a Reason for document level charge (BT-104). /ubl:Invoice/cac:AllowanceC harge[cbc:ChargeIndicator = true()] / ubl:Invoice / cac:AllowanceCharge / cbc:AllowanceChargeReason",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 52
+    },
+    {
+      "rule_id": "BR-KSA-22",
+      "family": "BR-KSA",
+      "message": "Each Invoice line charge (BG-28) shall have a Reason for invoice line charge (BT-144).",
+      "official_text": "Each Invoice line charge (BG-28) shall have a Reason for invoice line charge (BT-144). /ubl:Invoice/cac:InvoiceLine/ cac:AllowanceCharge[cbc:Ch argeIndicator = true()] / ubl:Invoice / cac:InvoiceLine / cac:AllowanceCharge / cbc:AllowanceChargeReason",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 53
+    },
+    {
+      "rule_id": "BR-KSA-23",
+      "family": "BR-KSA",
+      "message": "A VAT breakdown (BG-23) with VAT Category code (BT-118) \"Exempt from VAT\" shall have a VAT exemption reason code (BT-121).",
+      "official_text": "A VAT breakdown (BG-23) with VAT Category code (BT-118) \"Exempt from VAT\" shall have a VAT exemption reason code (BT- 121). cac:TaxTotal/cac:TaxSubtotal /cac:TaxCategory[normalize- space(cbc:ID) = 'E'][cac:TaxScheme/normaliz e-space(upper- case(cbc:ID))='VAT'] / ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal / cac:TaxCategory / cbc:TaxExemptionReasonCode",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 53
+    },
+    {
+      "rule_id": "BR-KSA-24",
+      "family": "BR-KSA",
+      "message": "A VAT breakdown (BG-23) with VAT Category code (BT-118) \"Not subject to VAT\" shall have a VAT exception reason code (BT-121).",
+      "official_text": "A VAT breakdown (BG-23) with VAT Category code (BT-118) \"Not subject to VAT\" shall have a VAT exception reason code (BT-121). cac:TaxTotal/cac:TaxSubtotal /cac:TaxCategory[normalize- space(cbc:ID) = 'O'][cac:TaxScheme/normaliz e-space(upper- case(cbc:ID))='VAT'] / ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal / cac:TaxCategory / cbc:TaxExemptionReasonCode",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 53
+    },
+    {
+      "rule_id": "BR-KSA-25",
+      "family": "BR-KSA",
+      "message": "If it is a simplified tax invoice or an associated credit note or a debit note (KSA-2, position 1 and 2 = 02) and the tax exemption reason code (BT-121) is equal with VATEX-SA-EDU or VATEX-SA-HEA, then buyer name (BT-44) is mandatory. ubl:invoiceinvoice",
+      "official_text": "If it is a simplified tax invoice or an associated credit note or a debit note (KSA-2, position 1 and 2 = 02) and the tax exemption reason code (BT-121) is equal with VATEX-SA-EDU or VATEX-SA-HEA, then buyer name (BT-44) is mandatory. ubl:invoiceinvoice / ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:PartyLegalEntity / cbc:RegistrationName",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 53
+    },
+    {
+      "rule_id": "BR-KSA-26",
+      "family": "BR-KSA",
+      "message": "If the invoice contains the previous invoice hash (KSA-13), this hash must be base64 encoded SHA256. The hash shall be computed using the following method as described in the ds:transforms block in the XML Invoice Specifications:",
+      "official_text": "If the invoice contains the previous invoice hash (KSA-13), this hash must be base64 encoded SHA256. The hash shall be computed using the following method as described in the ds:transforms block in the XML Invoice Specifications: ubl:Invoice / ubl:Invoice / cac:AdditionalDocumentReference / cac:Attachment / cbc:EmbeddedDocumentBinaryObject 1. Remove the <Invoice><ext:UBLExtensi ons/> block 2. Remove the <invoice><cac:Additional DocumentReference/> block where <cbc:ID/> = QR 3. Remove the <invoice><cac:Signature/> block 4. Canonicalize the Invoice using the C14N11 standard 5. Hash the resulting string using SHA256 to a binary object 6. Base64 encode the binary object to generate the digest value For the first invoice, the previous invoice hash is \"NWZlY2ViNjZmZmM4NmYzOGQ5 NTI3ODZjNmQ2OTZjNzljMmRiYzIz OWRkNGU5MWI0NjcyOWQ3M2E yN2ZiNTdlOQ==\", the equivalent for base64 encoded SHA256 of \"0\" (zero)) character.",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 53
+    },
+    {
+      "rule_id": "BR-KSA-27",
+      "family": "BR-KSA",
+      "message": "The document must contain aa QR code (KSA-14), and this code must be base64Binary. Please refer to the Security Features Implementation Standards for more details.",
+      "official_text": "The document must contain aa QR code (KSA-14), and this code must be base64Binary. Please refer to the Security Features Implementation Standards for more details. ubl:Invoice / ubl:Invoice / cac:AdditionalDocumentReference / cac:Attachment / cbc:EmbeddedDocumentBinaryObject",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 54
+    },
+    {
+      "rule_id": "BR-KSA-28",
+      "family": "BR-KSA",
+      "message": "If the cryptographic stamp (KSA-15) exists in the invoice, this cryptographic stamp (KSA-15) must contain the exact “urn:oasis:names:specification:ubl :signature:1” value for signature information ID.",
+      "official_text": "If the cryptographic stamp (KSA- 15) exists in the invoice, this cryptographic stamp (KSA-15) must contain the exact “urn:oasis:names:specification:ubl :signature:1” value for signature information ID. ubl:Invoice / ubl:Invoice / cac:Signature",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 55
+    },
+    {
+      "rule_id": "BR-KSA-29",
+      "family": "BR-KSA",
+      "message": "If the cryptographic stamp (KSA-15) exists in the invoice, this cryptographic stamp (KSA-15) must contain the exact “urn:oasis:names:specification:ubl :signature:Invoice” value for referenced signature ID and signature ID.",
+      "official_text": "If the cryptographic stamp (KSA- 15) exists in the invoice, this cryptographic stamp (KSA-15) must contain the exact “urn:oasis:names:specification:ubl :signature:Invoice” value for referenced signature ID and signature ID. ubl:Invoice / ubl:Invoice / cac:Signature",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 55
+    },
+    {
+      "rule_id": "BR-KSA-30",
+      "family": "BR-KSA",
+      "message": "The document cryptographic stamp (KSA-15) must contain the exact “urn:oasis:names:specification:ubl :dsig:enveloped:xades” value for signature method.",
+      "official_text": "The document cryptographic stamp (KSA-15) must contain the exact “urn:oasis:names:specification:ubl :dsig:enveloped:xades” value for signature method. ubl:Invoice / ubl:Invoice / cac:SignatureSignature",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 55
+    },
+    {
+      "rule_id": "BR-KSA-31",
+      "family": "BR-KSA",
+      "message": "For simplified tax invoices and associated credit notes and debit notes (KSA-2, position 1 and 2 = 02), only the following are accepted: ● third party (KSA-2, position 3 = 1), ● nominal supply (KSA-2, position 4 = 1) and summary transactions (KSA-2,, position 6 = 1)",
+      "official_text": "For simplified tax invoices and associated credit notes and debit notes (KSA-2, position 1 and 2 = 02), only the following are accepted: ● third party (KSA-2, position 3 = 1), ● nominal supply (KSA-2, position 4 = 1) and summary transactions (KSA-2,, position 6 = 1) ubl:Invoice / ubl:Invoice / cbc:InvoiceTypeCode / @name",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 55
+    },
+    {
+      "rule_id": "BR-KSA-33",
+      "family": "BR-KSA",
+      "message": "Each invoice must have an invoice counter value (KSA-16).",
+      "official_text": "Each invoice must have an invoice counter value (KSA-16). ubl:Invoice / ubl:Invoice / cac:AdditionalDocumentReferene / cbc: UUID",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 55
+    },
+    {
+      "rule_id": "BR-KSA-34",
+      "family": "BR-KSA",
+      "message": "The invoice counter value (KSA-16) contains only digits.",
+      "official_text": "The invoice counter value (KSA- 16) contains only digits. ubl:Invoice / ubl:Invoice / cac:AdditionalDocumentReferene / cbc: UUID",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 56
+    },
+    {
+      "rule_id": "BR-KSA-35",
+      "family": "BR-KSA",
+      "message": "If the invoice contains a supply end date (KSA-24), then the invoice must contain a supply date (KSA-5).",
+      "official_text": "If the invoice contains a supply end date (KSA-24), then the invoice must contain a supply date (KSA-5). ubl:Invoice / ubl:Invoice / cac:Delivery / cbc:LatestDeliveryDate",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 56
+    },
+    {
+      "rule_id": "BR-KSA-36",
+      "family": "BR-KSA",
+      "message": "If the invoice contains a supply end date (KSA-24), then this date must be greater than or equal to the supply date (KSA-5).",
+      "official_text": "If the invoice contains a supply end date (KSA-24), then this date must be greater than or equal to the supply date (KSA-5). ubl:Invoice / ubl:Invoice / cac:Delivery / cbc:LatestDeliveryDate",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 56
+    },
+    {
+      "rule_id": "BR-KSA-37",
+      "family": "BR-KSA",
+      "message": "The seller address building number must contain 4 digits.",
+      "official_text": "The seller address building number must contain 4 digits. ubl:Invoice / ubl:Invoice / cac:AccountingSupplierParty / cac:Party / cac:PostalAddress / cbc:BuildingNumber",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 56
+    },
+    {
+      "rule_id": "BR-KSA-39",
+      "family": "BR-KSA",
+      "message": "The invoice must contain the seller VAT registration number or seller group VAT number (BT-31).",
+      "official_text": "The invoice must contain the seller VAT registration number or seller group VAT number (BT-31). ubl:Invoice / ubl:Invoice / cac:AccountingSupplierParty / cac:Party / cac:PartyTaxScheme / cbc:CompanyID",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 56
+    },
+    {
+      "rule_id": "BR-KSA-40",
+      "family": "BR-KSA",
+      "message": "If it exists in the invoice, the seller VAT registration number or the seller group VAT registration number (BT-31) must contain 15 digits. The first and the last digits are “3”.",
+      "official_text": "If it exists in the invoice, the seller VAT registration number or the seller group VAT registration number (BT-31) must contain 15 digits. The first and the last digits are “3”. ubl:Invoice / ubl:Invoice / cac:AccountingSupplierParty / cac:Party / cac:PartyTaxScheme / cbc:CompanyID",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 56
+    },
+    {
+      "rule_id": "BR-KSA-42",
+      "family": "BR-KSA",
+      "message": "The buyer name (BT-44) must be present in the tax invoice and associated credit notes and debit notes (KSA-2, position 1 and 2 = 01).",
+      "official_text": "The buyer name (BT-44) must be present in the tax invoice and associated credit notes and debit notes (KSA-2, position 1 and 2 = 01). ubl:Invoice / ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:PartyLegalEntity / cbc:RegistrationName",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 56
+    },
+    {
+      "rule_id": "BR-KSA-44",
+      "family": "BR-KSA",
+      "message": "If it exists in the invoice, and If it is not an export invoice (KSA-2, position 5 is false), the buyer VAT registration number or buyer group VAT registration number (BT-48) must contain 15 digits. The first digit and the last digit is “3”.",
+      "official_text": "If it exists in the invoice, and If it is not an export invoice (KSA-2, position 5 is false), the buyer VAT registration number or buyer group VAT registration number (BT-48) must contain 15 digits. The first digit and the last digit is “3”. ubl:Invoice / ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:PartyTaxScheme / cbc:CompanyID",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 56
+    },
+    {
+      "rule_id": "BR-KSA-46",
+      "family": "BR-KSA",
+      "message": "If it is an export invoice (KSA-2, position 5 is true), the buyer VAT registration number or buyer group VAT registration number (BT-48) must not exist in the invoice.",
+      "official_text": "If it is an export invoice (KSA-2, position 5 is true), the buyer VAT registration number or buyer group VAT registration number (BT-48) must not exist in the invoice. ubl:Invoice / ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:PartyTaxScheme / cbc:CompanyID",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 57
+    },
+    {
+      "rule_id": "BR-KSA-49",
+      "family": "BR-KSA",
+      "message": "If the tax exemption reason code (BT-121) is equal to VATEX-SA- EDU or VATEX-SA-HEA, then the other buyer ID (BT-46) is mandatory and must be national ID (BT-46-1 = NAT)",
+      "official_text": "If the tax exemption reason code (BT-121) is equal to VATEX-SA- EDU or VATEX-SA-HEA, then the other buyer ID (BT-46) is mandatory and must be national ID (BT-46-1 = NAT) ubl:Invoice / ubl:Invoice",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 57
+    },
+    {
+      "rule_id": "BR-KSA-51",
+      "family": "BR-KSA",
+      "message": "The line amount with VAT (KSA-12) must be Invoice line net amount (BT-131) + Line VAT amount (KSA-11).",
+      "official_text": "The line amount with VAT (KSA- 12) must be Invoice line net amount (BT-131) + Line VAT amount (KSA-11). ubl:Invoice / ubl:Invoice / cac:InvoiceLine / cac:TaxTotal / cbc:RoundingAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 57
+    },
+    {
+      "rule_id": "BR-KSA-52",
+      "family": "BR-KSA",
+      "message": "The line VAT amount (KSA-11) is mandatory for tax invoice and associated credit notes and debit notes (KSA-2, position 1 and 2 = 01).",
+      "official_text": "The line VAT amount (KSA-11) is mandatory for tax invoice and associated credit notes and debit notes (KSA-2, position 1 and 2 = 01). ubl:Invoice / ubl:Invoice / cac:InvoiceLine / cac:TaxTotal / cbc:TaxAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 57
+    },
+    {
+      "rule_id": "BR-KSA-53",
+      "family": "BR-KSA",
+      "message": "The line amount with VAT (KSA-12) is mandatory for tax invoice and associated credit notes and debit notes (KSA-2, position 1 and 2 = 01).",
+      "official_text": "The line amount with VAT (KSA- 12) is mandatory for tax invoice and associated credit notes and debit notes (KSA-2, position 1 and 2 = 01). ubl:Invoice / ubl:Invoice / cac:InvoiceLine / cac:TaxTotal / cbc:RoundingAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 57
+    },
+    {
+      "rule_id": "BR-KSA-56",
+      "family": "BR-KSA",
+      "message": "For credit notes ((BT-3) has the value of 381) and debit notes ((BT-3) has the value of 383), the billing reference ID (BT-25) is mandatory.",
+      "official_text": "For credit notes ((BT-3) has the value of 381) and debit notes ((BT-3) has the value of 383), the billing reference ID (BT-25) is mandatory. ubl:Invoice / ubl:Invoice / cac:BillingReference / cac:InvoiceDocumentReference / cbc:ID",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 57
+    },
+    {
+      "rule_id": "BR-KSA-60",
+      "family": "BR-KSA",
+      "message": "Cryptographic stamp (KSA-15) must exist in simplified tax invoices and associated credit notes and debit notes (KSA-2, position 1 and 2 = 02).",
+      "official_text": "Cryptographic stamp (KSA-15) must exist in simplified tax invoices and associated credit ubl:Invoice / ubl:Invoice / cac:Signature notes and debit notes (KSA-2, position 1 and 2 = 02)",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 57
+    },
+    {
+      "rule_id": "BR-KSA-61",
+      "family": "BR-KSA",
+      "message": "Previous invoice hash (KSA-13) must exist in an invoice.",
+      "official_text": "Previous invoice hash (KSA-13) must exist in an invoice. ubl:Invoice / ubl:Invoice / cac:AdditionalDocumentReference / cac:Attachment / cbc:EmbeddedDocumentBinaryObject",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 58
+    },
+    {
+      "rule_id": "BR-KSA-63",
+      "family": "BR-KSA",
+      "message": "If the buyer country code (BT-55) is “SA”, then these fields are mandatory: street name (BT-50), building number (KSA-18), postal code (BT-53), city (BT-52), District (KSA-4), country code (BT-55). For more information please access this link: https://splonline.com.sa/en/national- address-1/",
+      "official_text": "If the buyer country code (BT-55) is “SA”, then these fields are mandatory: street name (BT-50), building number (KSA-18), postal code (BT- 53), city (BT-52), District (KSA-4), country code (BT-55). For more information please access this link: https://splonline.com.sa/en/national- address-1/ ubl:Invoice / ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:PostalAddress / cbc:StreetName / ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:PostalAddress / cbc:BuildingNumber / ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:PostalAddress / cbc:CityName / ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:PostalAddress / cbc:PostalZone / ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:PostalAddress / cbc:CitySubdivisionName / ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:PostalAddress / cac:Country / cbc:IdentificationCode",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 58
+    },
+    {
+      "rule_id": "BR-KSA-66",
+      "family": "BR-KSA",
+      "message": "Seller postal code (BT-38) must be 5 digits.",
+      "official_text": "Seller postal code (BT-38) must be 5 digits. ubl:Invoice / ubl:Invoice / cac:AccountingSupplierParty / cac:Party / cac:PostalAddress / cbc:PostalZone",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 58
+    },
+    {
+      "rule_id": "BR-KSA-67",
+      "family": "BR-KSA",
+      "message": "If the buyer country code (BT-55) is “SA”, then the Buyer postal code (BT-53) must be 5 digits.",
+      "official_text": "If the buyer country code (BT-55) is “SA”, then the Buyer postal code (BT-53) must be 5 digits. ubl:Invoice / ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:PostalAddress / cbc:PostalZone",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 58
+    },
+    {
+      "rule_id": "BR-KSA-68",
+      "family": "BR-KSA",
+      "message": "Tax currency code (BT-6) must exist in an invoice.",
+      "official_text": "Tax currency code (BT-6) must exist in an invoice. ubl:Invoice / ubl:Invoice / cbc:TaxCurrencyCode",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 58
+    },
+    {
+      "rule_id": "BR-KSA-69",
+      "family": "BR-KSA",
+      "message": "A VAT breakdown (BG-23) with VAT Category code (BT-118) \"Zero rated\" shall have a VAT exception reason code (BT-121)",
+      "official_text": "A VAT breakdown (BG-23) with VAT Category code (BT-118) \"Zero rated\" shall have a VAT exception reason code (BT-121) cac:TaxTotal/cac:TaxSubtotal /cac:TaxCategory[normalize- space(cbc:ID) = 'Z'][cac:TaxScheme/normaliz e-space(upper- case(cbc:ID))='VAT'] / ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal / cac:TaxCategory / cbc:TaxExemptionReasonCode",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 58
+    },
+    {
+      "rule_id": "BR-KSA-70",
+      "family": "BR-KSA",
+      "message": "The invoice must contain an Invoice issue times (KSA-25) This value will be in the format: hh:mm:ss for time expressed in AST or hh:mm:ssZ for time expressed in UTC.",
+      "official_text": "The invoice must contain an Invoice issue times (KSA-25) This value will be in the format: hh:mm:ss for time expressed in AST or hh:mm:ssZ for time expressed in UTC. ubl:Invoice / ubl:Invoice / cbc:IssueTime (eg 19:20:30)",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 58
+    },
+    {
+      "rule_id": "BR-KSA-71",
+      "family": "BR-KSA",
+      "message": "If the Invoice is a simplified invoice type and is a summary invoice (KSA-2, position 1 and 2 = 02, position 6 = 1), then the buyer name must be present",
+      "official_text": "If the Invoice is a simplified invoice type and is a summary invoice (KSA-2, position 1 and 2 = 02, position 6 = 1), then the buyer name must be present ubl:Invoice / ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:PartyLegalEntity / cbc:RegistrationName",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 59
+    },
+    {
+      "rule_id": "BR-KSA-72",
+      "family": "BR-KSA",
+      "message": "If the Invoice is a simplified invoice type and is a summary invoice (KSA-2, position 1 and 2 = 02, position 6 = 1), then a supply date (KSA-5) and supply end date (KSA-24) must be present",
+      "official_text": "If the Invoice is a simplified invoice type and is a summary invoice (KSA-2, position 1 and 2 = 02, position 6 = 1), then a supply date (KSA-5) and supply end date (KSA-24) must be present ubl:Invoice / ubl:Invoice / cac:Delivery / cbc:ActualDeliveryDate / ubl:Invoice / cac:Delivery / cbc:LatestDeliveryDate",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 59
+    },
+    {
+      "rule_id": "BR-KSA-73",
+      "family": "BR-KSA",
+      "message": "If Pre-Paid amount (BT-113) is provided, then the following data is mandatory to provide as additional invoice line(s) – • Prepayment ID (KSA-26) – Sequential invoice number (BT-1) of the prepayment invoice(s) • Prepayment Issue Date (KSA-28) – Issue date (BT-2) of the prepayment invoice(s) • Prepayment Issue Time (KSA-29) – Issue time (KSA-25) of the prepayment invoice(s) • Prepayment Document Type Code (KSA-30) – Invoice type code (BT-3) must be 386",
+      "official_text": "If Pre-Paid amount (BT-113) is provided, then the following data is mandatory to provide as additional invoice line(s) – • Prepayment ID (KSA-26) – Sequential invoice number (BT- 1) of the prepayment invoice(s) • Prepayment Issue Date (KSA- 28) – Issue date (BT-2) of the prepayment invoice(s) • Prepayment Issue Time (KSA- 29) – Issue time (KSA-25) of the prepayment invoice(s) • Prepayment Document Type Code (KSA-30) – Invoice type code (BT-3) must be 386 cac:InvoiceLine / ubl:Invoice /cac:InvoiceLine/cac:DocumentReference/cbc:ID / ubl:Invoice /cac:InvoiceLine/cac:DocumentReference/cbc:IssueDate / ubl:Invoice /cac:InvoiceLine/cac:DocumentReference/cbc:IssueTime / ubl:Invoice /cac:InvoiceLine/cac:DocumentReference/cbc:DocumentTypeCode",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 59
+    },
+    {
+      "rule_id": "BR-KSA-74",
+      "family": "BR-KSA",
+      "message": "Prepayment Document Type Code (KSA-30) for the Invoice line document reference must be ‘386’.",
+      "official_text": "Prepayment Document Type Code (KSA-30) for the Invoice line document reference must be ‘386’. cac:InvoiceLine / ubl:Invoice /cac:InvoiceLine/cac:DocumentReference/cbc:DocumentTypeCode",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 59
+    },
+    {
+      "rule_id": "BR-KSA-75",
+      "family": "BR-KSA",
+      "message": "If Prepayment Document Type code (KSA-30) is provided in an Invoice Line, then the following fields must be provided: Prepayment VAT category Taxable Amount (KSA-31), Prepayment VAT Category Tax Amount (KSA-32), Prepayment VAT Category Code (KSA-33) and Prepayment VAT rate (KSA-34).",
+      "official_text": "If Prepayment Document Type code (KSA-30) is provided in an Invoice Line, then the following cac:InvoiceLine / ubl:Invoice /cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxableAmount / ubl:Invoice /cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount / ubl:Invoice /cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/ cbc:ID data is mandatory to provide in that invoice line – • Prepayment VAT category Taxable Amount (KSA-31) – Sum total of taxable amounts subject to specific VAT Category code of the prepayment invoice(s) • Prepayment VAT Category Tax Amount (KSA-32) – Sum total of tax amounts subject to specific VAT Category code of the prepayment invoice(s) • Prepayment VAT category code (KSA-33) – the VAT category code of the associated Prepayment invoice(s). • Prepayment VAT rate (KSA-34) – VAT rate of the specific VAT Category code of the prepayment invoice(s) / ubl:Invoice /cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory / cbc:Percent",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 59
+    },
+    {
+      "rule_id": "BR-KSA-76",
+      "family": "BR-KSA",
+      "message": "An Invoice line (BG-25) where the Prepayment VAT category code (KSA-33) is \"Zero rated\" the Prepayment VAT rate (KSA-34) shall be 0 (zero).",
+      "official_text": "An Invoice line (BG-25) where the Prepayment VAT category code (KSA-33) is \"Zero rated\" the Prepayment VAT rate (KSA-34) shall be 0 (zero). cac:InvoiceLine/cac:TaxTotal /cac:TaxSubtotal/cac:TaxCat egory/[normalize- space(cbc:ID) = 'Z'][cac:TaxScheme/normaliz e-space(upper- case(cbc:ID))='VAT'] / ubl:Invoice /cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory / cbc:Percent",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 60
+    },
+    {
+      "rule_id": "BR-KSA-77",
+      "family": "BR-KSA",
+      "message": "An Invoice line (BG-25) where the Prepayment VAT category code (KSA-33) is \"Exempt from VAT\" the Prepayment VAT rate (KSA-34) shall be 0 (zero).",
+      "official_text": "An Invoice line (BG-25) where the Prepayment VAT category code (KSA-33) is \"Exempt from VAT\" cac:InvoiceLine/cac:TaxTotal /cac:TaxSubtotal/cac:TaxCat egory/[normalize- / ubl:Invoice /cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory / cbc:Percent the Prepayment VAT rate (KSA-34) shall be 0 (zero). space(cbc:ID) = 'E'][cac:TaxScheme/normaliz e-space(upper- case(cbc:ID))='VAT']",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 60
+    },
+    {
+      "rule_id": "BR-KSA-78",
+      "family": "BR-KSA",
+      "message": "An Invoice line (BG-25) where the Prepayment VAT category code (KSA-33) is \"Not subject to VAT\" the Prepayment VAT rate (KSA-34) shall be 0 (zero).",
+      "official_text": "An Invoice line (BG-25) where the Prepayment VAT category code (KSA-33) is \"Not subject to VAT\" the Prepayment VAT rate (KSA-34) shall be 0 (zero). cac:InvoiceLine/cac:TaxTotal /cac:TaxSubtotal/cac:TaxCat egory/[normalize- space(cbc:ID) = 'O'][cac:TaxScheme/normaliz e-space(upper- case(cbc:ID))='VAT'] / ubl:Invoice /cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory / cbc:Percent",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 61
+    },
+    {
+      "rule_id": "BR-KSA-79",
+      "family": "BR-KSA",
+      "message": "The Prepayment VAT Category Tax Amount (KSA-32) must be Prepayment VAT category Taxable Amount (KSA-31) x Prepayment VAT rate (KSA-34) /100.",
+      "official_text": "The Prepayment VAT Category Tax Amount (KSA-32) must be Prepayment VAT category Taxable Amount (KSA-31) x Prepayment VAT rate (KSA-34) /100. cac:InvoiceLine / ubl:Invoice /cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 61
+    },
+    {
+      "rule_id": "BR-KSA-80",
+      "family": "BR-KSA",
+      "message": "If Pre-Paid amount (BT-113) is provided then the Pre-Paid amount (BT-113) must equal to the sum total of the Prepayment VAT category Taxable Amount (KSA-31) and Prepayment VAT Category Tax Amount (KSA-32)",
+      "official_text": "If Pre-Paid amount (BT-113) is provided then the Pre-Paid amount (BT-113) must equal to the sum total of the Prepayment VAT category Taxable Amount (KSA-31) and Prepayment VAT Category Tax Amount (KSA-32) cbc:LineExtensionAmount / ubl:Invoice /cac:LegalMonetaryTotal / cbc:PrepaidAmount / ubl:Invoice/cac:InvoiceLine / cbc:LineExtensionAmount cac:InvoiceLine / cac:TaxTotal / cbc:TaxAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 61
+    },
+    {
+      "rule_id": "BR-KSA-81",
+      "family": "BR-KSA",
+      "message": "The other Buyer ID (BT-46) must present in the tax invoice and associated debit notes and credit notes (KSA-2, position 1 and 2 = 01), where the buyer VAT registration number or buyer group VAT registration number (BT-48) is not provided.",
+      "official_text": "The other Buyer ID (BT-46) must present in the tax invoice and associated debit notes and credit notes (KSA-2, position 1 and 2 = 01), where the buyer VAT registration number or buyer group VAT registration number (BT-48) is not provided. ubl:Invoice / ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:PartyIdentification / cbc:ID",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 61
+    },
+    {
+      "rule_id": "BR-KSA-82",
+      "family": "BR-KSA",
+      "message": "An Invoice line (BG-25) where Prepayment Document Type Code (KSA-30) is provided, then Item net price (BT-146); Invoice line allowance amount (BT-136); Invoice line charge amount (BT-141); Item line net amount (BT-131); line VAT amount (KSA-11); and line amount with VAT (KSA-12) for that line shall be 0 (Zero), if exist.",
+      "official_text": "An Invoice line (BG-25) where Prepayment Document Type Code (KSA-30) is provided, then Item net price (BT-146); Invoice line ubl:Invoice / ubl:Invoice / cac:InvoiceLine / cac:Price / cbc:PriceAmount / ubl:Invoice / cac:InvoiceLine / cac:AllowanceCharge / cbc:Amount / ubl:Invoice / cac:InvoiceLine / cbc:LineExtensionAmount / ubl:Invoice / cac:InvoiceLine / cac:TaxTotal / cbc:TaxAmount allowance amount (BT-136); Invoice line charge amount (BT- 141); Item line net amount (BT- 131); line VAT amount (KSA-11); and line amount with VAT (KSA- 12) for that line shall be 0 (Zero), if exist. / ubl:Invoice / cac:InvoiceLine / cac:TaxTotal / cbc:RoundingAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 61
+    },
+    {
+      "rule_id": "BR-KSA-83",
+      "family": "BR-KSA",
+      "message": "A VAT breakdown (BG-23) with VAT Category code (BT-118) 'Exempt from VAT' or 'Zero rated' or 'Not subject to VAT' shall have a VAT exemption (or exception reason text (BT-120) with one of the values from paragraph 11.2.4 of XML implementation standards on Tax exemption (or exception) reason text - specific to Saudi Arabia.",
+      "official_text": "A VAT breakdown (BG-23) with VAT Category code (BT-118) 'Exempt from VAT' or 'Zero rated' or 'Not subject to VAT' shall have a VAT exemption (or exception reason text (BT-120) with one of the values from paragraph 11.2.4 of XML implementation standards on Tax exemption (or exception) reason text - specific to Saudi Arabia. cbc:TaxExemptionReason / ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal / cac:TaxCategory / cbc:TaxExemptionReason",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.1 KSA - business rules (BR-KSA)",
+      "pdf_page": 62
+    },
+    {
+      "rule_id": "BR-KSA-DEC-01",
+      "family": "BR-KSA-DEC",
+      "message": "The allowance percentage values (BT-94, BT-138) must be from 0.00 to 100.00, with maximum two decimal places. Only numerals are accepted, the percentage symbol (%) is not allowed.",
+      "official_text": "The allowance percentage values (BT-94, BT-138) must be from 0.00 to 100.00, with maximum two decimal places. Only numerals are accepted, the percentage symbol (%) is not allowed. ubl:Invoice / ubl:Invoice / cac:AllowanceCharge / cbc:MultiplierFactorNumeric / ubl:Invoice / cac:InvoiceLine / cac:AllowanceCharge / cbc:MultiplierFactorNumeric",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.2 KSA – decimals rules (BR-KSA-DEC)",
+      "pdf_page": 62
+    },
+    {
+      "rule_id": "BR-KSA-DEC-02",
+      "family": "BR-KSA-DEC",
+      "message": "The VAT rates (BT-96, BT-103, BT-119, BT-152, KSA-34) must be from 0.00 to 100.00, with maximum two decimals. Only numerals are accepted, the percentage symbol (%) is not allowed.",
+      "official_text": "The VAT rates (BT-96, BT- 103, BT-119, BT-152, KSA- ubl:Invoice / ubl:Invoice / cac:AllowanceCharge / cac:TaxCategory / cbc:Percent 34) must be from 0.00 to 100.00, with maximum two decimals. Only numerals are accepted, the percentage symbol (%) is not allowed. / ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal / cbc:TaxAmount / cac:TaxCategory / cbc:Percent / ubl:Invoice / cac:InvoiceLine / cac:Item / cac:ClassifiedTaxCategory / cbc:Percent / ubl:Invoice / cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory / cbc:Percent",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.2 KSA – decimals rules (BR-KSA-DEC)",
+      "pdf_page": 62
+    },
+    {
+      "rule_id": "BR-KSA-DEC-03",
+      "family": "BR-KSA-DEC",
+      "message": "VAT amount at line level (KSA-11) must have a maximum two decimals.",
+      "official_text": "VAT amount at line level (KSA-11) must have a maximum two decimals. ubl:Invoice / ubl:Invoice / cac:InvoiceLine / cac:TaxTotal / cbc:TaxAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.2 KSA – decimals rules (BR-KSA-DEC)",
+      "pdf_page": 63
+    },
+    {
+      "rule_id": "BR-KSA-DEC-04",
+      "family": "BR-KSA-DEC",
+      "message": "Amount with VAT at line level (KSA-12) must have a maximum two decimals.",
+      "official_text": "Amount with VAT at line level (KSA-12) must have a maximum two decimals. ubl:Invoice / ubl:Invoice / cac:InvoiceLine / cac:TaxTotal / cbc:RoundingTaxAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.2 KSA – decimals rules (BR-KSA-DEC)",
+      "pdf_page": 63
+    },
+    {
+      "rule_id": "BR-KSA-DEC-06",
+      "family": "BR-KSA-DEC",
+      "message": "Prepayment VAT category Taxable Amount (KSA-31) and Prepayment VAT Category Tax Amount (KSA-32) must have a maximum two decimals.",
+      "official_text": "Prepayment VAT category Taxable Amount (KSA-31) and Prepayment VAT Category Tax Amount (KSA-32) must have a maximum two decimals. cac:InvoiceLine / ubl:Invoice / cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxableAmount / ubl:Invoice / cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.2 KSA – decimals rules (BR-KSA-DEC)",
+      "pdf_page": 63
+    },
+    {
+      "rule_id": "BR-KSA-CL-01",
+      "family": "BR-KSA-CL",
+      "message": "Currency code (BT-5) must be according to ISO 4217:2015",
+      "official_text": "Currency code (BT-5) must be according to ISO 4217:2015 cbccbc:Amount | cbc:BaseAmount | cbc:PriceAmount | cbc:TaxAmount | cbc:TaxableAmount | cbc:LineExtensionAmount | cbc:TaxExclusiveAmount | cbc:TaxInclusiveAmount | cbc:AllowanceTotalAmount | cbc:ChargeTotalAmount | cbc:PrepaidAmount | / ubl:Invoice / cac:AllowanceCharge / cbc:Amount / @currencyID / ubl:Invoice / cac:AllowanceCharge / cbc:BaseAmount / @currencyID / ubl:Invoice / cac:TaxTotal / cbc:TaxAmount / @currencyID / ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal / cbc:TaxableAmount / @currencyID / ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal / cbc:TaxAmount / @currencyID / ubl:Invoice / cac:LegalMonetaryTotal / cbc:LineExtensionAmount / @currencyID / ubl:Invoice / cac:LegalMonetaryTotal / cbc:TaxExclusiveAmount / @currencyID / ubl:Invoice / cac:LegalMonetaryTotal / cbc:TaxInclusiveAmount / @currencyID / ubl:Invoice / cac:LegalMonetaryTotal / cbc:AllowanceTotalAmount / @currencyID / ubl:Invoice / cac:LegalMonetaryTotal / cbc:ChargeTotalAmount / @currencyID cbc:PayableRoundingAmount | cbc:PayableAmount / ubl:Invoice / cac:LegalMonetaryTotal / cbc:PrepaidAmount / @currencyID / ubl:Invoice / cac:LegalMonetaryTotal / cbc:PayableRoundingAmount / @currencyID / ubl:Invoice / cac:LegalMonetaryTotal / cbc:PayableAmount / @currencyID / ubl:Invoice / cac:InvoiceLine / cbc:LineExtensionAmount / @currencyID / ubl:Invoice / cac:InvoiceLine / cac:AllowanceCharge / cbc:Amount / @currencyID / ubl:Invoice / cac:InvoiceLine / cac:AllowanceCharge / cbc:BaseAmount / @currencyID / ubl:Invoice / cac:InvoiceLine / cac:TaxTotal / cbc:TaxAmount @currencyID / ubl:Invoice / cac:InvoiceLine / cac:TaxTotal / cbc:RoundingAmount @@curencyID / ubl:Invoice / cac:InvoiceLine / cac:Price / cbc:PriceAmount / @currencyID / ubl:Invoice / cac:InvoiceLine / cac:Price / cac:AllowanceCharge / cbc:Amount / @currencyID / ubl:Invoice / cac:InvoiceLine / cac:Price / cac:AllowanceCharge / cbc:BaseAmount / @currencyID / ubl:Invoice / cac:InvoiceLine/cac:TaxTotal/ cac:TaxSubtotal/cbc:TaxableAmount/ @currencyID / ubl:Invoice / cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/ cbc:TaxAmount/ @currencyID",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.3 KSA – code list (BR-KSA-CL)",
+      "pdf_page": 63
+    },
+    {
+      "rule_id": "BR-KSA-CL-02",
+      "family": "BR-KSA-CL",
+      "message": "All currencyID attributes (BT-5) must have the same value as the invoice currency code (BT-5), except for the invoice total VAT amount in accounting currency (BT-111).",
+      "official_text": "All currencyID attributes (BT-5) must have the same value as the invoice currency code (BT-5), except for the invoice total VAT amount in accounting currency (BT- 111). cbc:Amount | cbc:BaseAmount | cbc:PriceAmount | cac:TaxTotal[cac:TaxSubtotal]/cbc:Ta xAmount | cbc:TaxableAmount | cbc:LineExtensionAmount | cbc:TaxExclusiveAmount | cbc:TaxInclusiveAmount | cbc:AllowanceTotalAmount | cbc:ChargeTotalAmount | cbc:PrepaidAmount | cbc:PayableRoundingAmount | cbc:PayableAmount / ubl:Invoice / cac:AllowanceCharge / cbc:Amount / @currencyID / ubl:Invoice / cac:AllowanceCharge / cbc:BaseAmount / @currencyID / ubl:Invoice / cac:TaxTotal / cbc:TaxAmount / @currencyID / ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal / cbc:TaxableAmount / @currencyID / ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal / cbc:TaxAmount / @currencyID / ubl:Invoice / cac:LegalMonetaryTotal / cbc:LineExtensionAmount / @currencyID / ubl:Invoice / cac:LegalMonetaryTotal / cbc:TaxExclusiveAmount / @currencyID / ubl:Invoice / cac:LegalMonetaryTotal / cbc:TaxInclusiveAmount / @currencyID / ubl:Invoice / cac:LegalMonetaryTotal / cbc:AllowanceTotalAmount / @currencyID / ubl:Invoice / cac:LegalMonetaryTotal / cbc:ChargeTotalAmount / @currencyID / ubl:Invoice / cac:LegalMonetaryTotal / cbc:PrepaidAmount / @currencyID / ubl:Invoice / cac:LegalMonetaryTotal / cbc:PayableRoundingAmount / @currencyID / ubl:Invoice / cac:LegalMonetaryTotal / cbc:PayableAmount / @currencyID / ubl:Invoice / cac:InvoiceLine / cbc:LineExtensionAmount / @currencyID / ubl:Invoice / cac:InvoiceLine / cac:AllowanceCharge / cbc:Amount / @currencyID / ubl:Invoice / cac:InvoiceLine / cac:AllowanceCharge / cbc:BaseAmount / @currencyID / ubl:Invoice / cac:InvoiceLine / cac:TaxTotal / cbc:TaxAmount @currencyID / ubl:Invoice / cac:InvoiceLine / cac:TaxTotal / cbc:RoundingAmount @curencyID / ubl:Invoice / cac:InvoiceLine / cac:Price / cbc:PriceAmount / @currencyID / ubl:Invoice / cac:InvoiceLine / cac:Price / cac:AllowanceCharge / cbc:Amount / @currencyID / ubl:Invoice / cac:InvoiceLine / cac:Price / cac:AllowanceCharge / cbc:BaseAmount / @currencyID / ubl:Invoice / cac:InvoiceLine/cac:TaxTotal/ cac:TaxSubtotal/cbc:TaxableAmount/ @currencyID / ubl:Invoice / cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/ cbc:TaxAmount/ @currencyID",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.3 KSA – code list (BR-KSA-CL)",
+      "pdf_page": 64
+    },
+    {
+      "rule_id": "BR-KSA-CL-03",
+      "family": "BR-KSA-CL",
+      "message": "Mime code must be according to subset of IANA code list.",
+      "official_text": "Mime code must be according to subset of IANA code list. cbc:EmbeddedDocumentBinaryObje ct[@mimeCode] / ubl:Invoice / cac:AdditionalDocumentReference / cac:Attachment / cbc:EmbeddedDocumentBinaryObject / @mimeCode",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.3 KSA – code list (BR-KSA-CL)",
+      "pdf_page": 65
+    },
+    {
+      "rule_id": "BR-KSA-CL-04",
+      "family": "BR-KSA-CL",
+      "message": "If VAT category Code (BT-118) is 'Z', or 'E' or ‘O’, VAT exemption (or exception) reason code (BT-121) must exist with one of the values from paragraph 11.2.4 of XML implementation standards on Tax exemption (or exception) reason code - specific to Saudi Arabia.",
+      "official_text": "If VAT category Code (BT- 118) is 'Z', or 'E' or ‘O’, VAT exemption (or exception) reason code (BT-121) must exist with one of the values from paragraph 11.2.4 of XML implementation standards on Tax exemption (or exception) reason code - specific to Saudi Arabia. cbc:TaxExemptionReasonCode / ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal / cac:TaxCategory / cbc:TaxExemptionReasonCode",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.3 KSA – code list (BR-KSA-CL)",
+      "pdf_page": 65
+    },
+    {
+      "rule_id": "BR-KSA-CL-06",
+      "family": "BR-KSA-CL",
+      "message": "Code for the reason for document level charge (BT-105) and the code for the reason for invoice line charge (BT-145) MUST be coded using UNTDID 7161 code list. https://unece.org/filead min/DAM/trade/untdid/d 16b/tred/tred7161.htm",
+      "official_text": "Code for the reason for document level charge (BT-105) and the code for the reason for invoice line charge (BT-145) MUST be coded using UNTDID 7161 code list. https://unece.org/filead min/DAM/trade/untdid/d 16b/tred/tred7161.htm /ubl:Invoice/cac:InvoiceLine/cac:Allo wanceCharge[cbc:ChargeIndicator = true()] /ubl:Invoice/cac:AllowanceCharge[c bc:ChargeIndicator = true()] / ubl:Invoice / cac:InvoiceLine / cac:AllowanceCharge / cbc:AllowanceChargeReasonCode / ubl:Invoice / cac:AllowanceCharge / cbc:AllowanceChargeReasonCode",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.3 KSA – code list (BR-KSA-CL)",
+      "pdf_page": 65
+    },
+    {
+      "rule_id": "BR-KSA-EN16931-01",
+      "family": "BR-KSA-EN16931",
+      "message": "Business process (BT-23) must be “reporting:1.0”.",
+      "official_text": "Business process (BT-23) must be “reporting:1.0”. ubl-invoice:Invoice / ubl:Invoice / cbc:ProfileID",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.4 KSA – EN16931 (BR-KSA-EN16931)",
+      "pdf_page": 66
+    },
+    {
+      "rule_id": "BR-KSA-EN16931-02",
+      "family": "BR-KSA-EN16931",
+      "message": "VAT accounting currency code (BT-6) must be “SAR”",
+      "official_text": "VAT accounting currency code (BT-6) must be “SAR” cbc:TaxCurrencyCode / ubl:Invoice / cbc:TaxCurrencyCode",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.4 KSA – EN16931 (BR-KSA-EN16931)",
+      "pdf_page": 66
+    },
+    {
+      "rule_id": "BR-KSA-EN16931-03",
+      "family": "BR-KSA-EN16931",
+      "message": "Allowance/Charge amount (BT-92, BT-99, BT-136, BT-141) must equal base amount (BT- 93, BT-100, BT-137, BT- 142) * percentage (BT-94, BT-101, BT-138, BT-143) / 100 if base amount and percentage exists.",
+      "official_text": "Allowance/Charge amount (BT-92, BT-99, BT-136, BT-141) must equal base amount (BT- 93, BT-100, BT-137, BT- 142) * percentage (BT-94, BT-101, BT-138, BT-143) / 100 if base amount and percentage exists. ubl- invoice:Invoice/cac:AllowanceCharge | ubl- invoice:Invoice/cac:InvoiceLine/cac: AllowanceCharge / ubl:Invoice / cac:AllowanceCharge / cbc:Amount / ubl:Invoice / cac:InvoiceLine / cac:AllowanceCharge / cbc:Amount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.4 KSA – EN16931 (BR-KSA-EN16931)",
+      "pdf_page": 66
+    },
+    {
+      "rule_id": "BR-KSA-EN16931-04",
+      "family": "BR-KSA-EN16931",
+      "message": "Allowance/Charge base amount (BT-93, BT-100, BT-137, BT-142) must be provided when allowance/charge percentage (BT-94, BT- 101, BT-138, BT-143) is provided.",
+      "official_text": "Allowance/Charge base amount (BT-93, BT-100, BT-137, BT-142) must be provided when allowance/charge percentage (BT-94, BT- 101, BT-138, BT-143) is provided. ubl- invoice:Invoice/cac:AllowanceCharge [cbc:MultiplierFactorNumeric and not(cbc:BaseAmount)] | ubl- invoice:Invoice/cac:InvoiceLine/cac: AllowanceCharge[cbc:MultiplierFact orNumeric and not(cbc:BaseAmount)] / ubl:Invoice / cac:AllowanceCharge / cbc:BaseAmount / ubl:Invoice / cac:InvoiceLine / cac:AllowanceCharge / cbc:BaseAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.4 KSA – EN16931 (BR-KSA-EN16931)",
+      "pdf_page": 66
+    },
+    {
+      "rule_id": "BR-KSA-EN16931-05",
+      "family": "BR-KSA-EN16931",
+      "message": "Allowance/Charge percentage (BT-94, BT- 101, BT-138, BT-143) must be provided when the allowance/charge base amount (BT-93, BT- 100, BT-137, BT-142) is provided.",
+      "official_text": "Allowance/Charge percentage (BT-94, BT- 101, BT-138, BT-143) must be provided when the allowance/charge base amount (BT-93, BT- 100, BT-137, BT-142) is provided. ubl- invoice:Invoice/cac:AllowanceCharge [not(cbc:MultiplierFactorNumeric) and cbc:BaseAmount] | ubl- invoice:Invoice/cac:InvoiceLine/cac: AllowanceCharge[not(cbc:Multiplier FactorNumeric) and cbc:BaseAmount] / ubl:Invoice / cac:AllowanceCharge / cbc:MultiplierFactorNumeric / ubl:Invoice / cac:InvoiceLine / cac:AllowanceCharge / cbc:MultiplierFactorNumeric",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.4 KSA – EN16931 (BR-KSA-EN16931)",
+      "pdf_page": 66
+    },
+    {
+      "rule_id": "BR-KSA-EN16931-06",
+      "family": "BR-KSA-EN16931",
+      "message": "Charge on price level (BG-29) is allowed. The value of Indicator should be ' True'.",
+      "official_text": "Charge on price level (BG- 29) is allowed. The value of Indicator should be ' True'. cac:Price/cac:AllowanceCharge / ubl:Invoice / cac:InvoiceLine / cac:Price / cac:AllowanceCharge / cbc:ChargeIndicator",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.4 KSA – EN16931 (BR-KSA-EN16931)",
+      "pdf_page": 67
+    },
+    {
+      "rule_id": "BR-KSA-EN16931-07",
+      "family": "BR-KSA-EN16931",
+      "message": "Item net price (BT-146) must equal (Gross price (BT-148) - Allowance amount (BT-147)) when gross price is provided.",
+      "official_text": "Item net price (BT-146) must equal (Gross price (BT-148) - Allowance amount (BT-147)) when gross price is provided. cac:Price/cac:AllowanceCharge / ubl:Invoice / cac:InvoiceLine / cac:Price / cbc:PriceAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.4 KSA – EN16931 (BR-KSA-EN16931)",
+      "pdf_page": 67
+    },
+    {
+      "rule_id": "BR-KSA-EN16931-08",
+      "family": "BR-KSA-EN16931",
+      "message": "Only one tax total (BG-22) with tax subtotals must be provided. Refer to Calculation of VAT",
+      "official_text": "Only one tax total (BG-22) with tax subtotals must be provided. Refer to Calculation of VAT ubl-invoice:Invoice / ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.4 KSA – EN16931 (BR-KSA-EN16931)",
+      "pdf_page": 67
+    },
+    {
+      "rule_id": "BR-KSA-EN16931-09",
+      "family": "BR-KSA-EN16931",
+      "message": "Only one tax total (BG-22) without tax subtotals must be provided when tax currency code is provided.",
+      "official_text": "Only one tax total (BG-22) without tax subtotals must be provided when tax currency code is provided. ubl-invoice:Invoice / ubl:Invoice / cac:TaxTotal",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.4 KSA – EN16931 (BR-KSA-EN16931)",
+      "pdf_page": 67
+    },
+    {
+      "rule_id": "BR-KSA-EN16931-11",
+      "family": "BR-KSA-EN16931",
+      "message": "Invoice line net amount (BT-131) must equal (Invoiced quantity (BT-129) * (Item net price (BT-146) / item price base quantity (BT-149))) + Sum of invoice line charge amount (BT-141) - Sum of invoice line allowance amount (BT-136)",
+      "official_text": "Invoice line net amount (BT-131) must equal (Invoiced quantity (BT- 129) * (Item net price (BT-146) / item price base quantity (BT-149))) + Sum of invoice line charge amount (BT-141) - Sum of invoice line allowance amount (BT-136) cac:InvoiceLine / ubl:Invoice / cac:InvoiceLine / cbc:LineExtensionAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.4 KSA – EN16931 (BR-KSA-EN16931)",
+      "pdf_page": 67
+    },
+    {
+      "rule_id": "BR-KSA-EN16931-12",
+      "family": "BR-KSA-EN16931",
+      "message": "Base quantity (BT-149) must be a positive number above zero.",
+      "official_text": "Base quantity (BT-149) must be a positive number above zero. cac:InvoiceLine / ubl:Invoice / cac:InvoiceLine / cac:Price / cbc:BaseQuantity",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.4 KSA – EN16931 (BR-KSA-EN16931)",
+      "pdf_page": 67
+    },
+    {
+      "rule_id": "BR-KSA-F-01",
+      "family": "BR-KSA-F",
+      "message": "A date MUST be formatted YYYY-MM-DD.",
+      "official_text": "A date MUST be formatted YYYY-MM-DD. cbc:IssueDate | cbc:DueDate | cbc:ActualDeliveryDate / ubl:Invoice / cbc:IssueDate / ubl:Invoice / cbc:DueDate / ubl:Invoice / cac:BillingReference / cac:InvoiceDocumentReference / cbc:IssueDate / ubl:Invoice / cac:Delivery / cbc:ActualDeliveryDate / ubl:Invoice / cac:InvoiceLine/cac:DocumentReference/ cbc:IssueDate",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.5 KSA – formats (BR-KSA-F)",
+      "pdf_page": 68
+    },
+    {
+      "rule_id": "BR-KSA-F-02",
+      "family": "BR-KSA-F",
+      "message": "Allowance/Charge Indicator value MUST equal to 'false'/’True’ respectively",
+      "official_text": "Allowance/Charge Indicator value MUST equal to 'false'/’True’ respectively ubl-invoice:Invoice/cac:AllowanceCharge | ubl- invoice:Invoice/cac:InvoiceLine/cac:Allowa nceCharge / ubl:Invoice / cac:AllowanceCharge / cbc:ChargeIndicator / ubl:Invoice / cac:InvoiceLine / cac:AllowanceCharge / cbc:ChargeIndicator",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.5 KSA – formats (BR-KSA-F)",
+      "pdf_page": 68
+    },
+    {
+      "rule_id": "BR-KSA-F-03",
+      "family": "BR-KSA-F",
+      "message": "Document MUST not contain empty elements.",
+      "official_text": "Document MUST not contain empty elements. //*[not(*) and not(normalize-space())] -",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.5 KSA – formats (BR-KSA-F)",
+      "pdf_page": 68
+    },
+    {
+      "rule_id": "BR-KSA-F-04",
+      "family": "BR-KSA-F",
+      "message": "All the document amounts and quantities must be positive.",
+      "official_text": "All the document amounts and quantities must be positive. ubl:Invoice / ubl:Invoice / cac:AllowanceCharge / cbc:Amount / ubl:Invoice / cac:AllowanceCharge / cbc:BaseAmount / ubl:Invoice / cac:TaxTotal / cbc:TaxAmount / ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal / cbc:TaxableAmount / ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal / cbc:TaxAmount / ubl:Invoice / cac:LegalMonetaryTotal / cbc:LineExtensionAmount / ubl:Invoice / cac:LegalMonetaryTotal / cbc:TaxExclusiveAmount / ubl:Invoice / cac:LegalMonetaryTotal / cbc:TaxInclusiveAmount / ubl:Invoice / cac:LegalMonetaryTotal / cbc:AllowanceTotalAmount / ubl:Invoice / cac:LegalMonetaryTotal / cbc:ChargeTotalAmount / ubl:Invoice / cac:LegalMonetaryTotal / cbc:PrepaidAmount / ubl:Invoice / cac:InvoiceLine / cbc:LineExtensionAmount / ubl:Invoice / cac:InvoiceLine / cac:AllowanceCharge / cbc:Amount / ubl:Invoice / cac:InvoiceLine / cac:AllowanceCharge / cbc:BaseAmount / ubl:Invoice / cac:InvoiceLine / cac:TaxTotal / cbc:TaxAmount / ubl:Invoice / cac:InvoiceLine / cac:TaxTotal / cbc:RoundingAmount / ubl:Invoice / cac:InvoiceLine / cac:Price / cbc:PriceAmount / ubl:Invoice / cac:InvoiceLine / cac:Price / cac:AllowanceCharge / cbc:Amount / ubl:Invoice / cac:InvoiceLine / cac:Price / cac:AllowanceCharge / cbc:BaseAmount /ubl:Invoice / cac:InvoiceLine / cbc:InvoicedQuantity /ubl:Invoice /cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/ cbc:TaxableAmount /ubl:Invoice /cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/ cbc:TaxAmount",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.5 KSA – formats (BR-KSA-F)",
+      "pdf_page": 68
+    },
+    {
+      "rule_id": "BR-KSA-F-05",
+      "family": "BR-KSA-F",
+      "message": "Prepayment Issue Time (KSA-29) must be in the format: hh:mm:ss for time expressed in AST or hh:mm:ssZ for time expressed in UTC. (eg 19:20:30)",
+      "official_text": "Prepayment Issue Time (KSA-29) must be in the format: hh:mm:ss for time expressed in AST or hh:mm:ssZ for time expressed in UTC. (eg 19:20:30) cac:InvoiceLine /ubl:Invoice /cac:InvoiceLine/cac:DocumentReference/ cbc:IssueTime",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.5 KSA – formats (BR-KSA-F)",
+      "pdf_page": 69
+    },
+    {
+      "rule_id": "BR-KSA-F-06",
+      "family": "BR-KSA-F",
+      "message": "Minimum & Maximum character limits should be maintained as per data dictionary for every data field",
+      "official_text": "Minimum & Maximum character limits should be maintained as per data dictionary for every data field ubl:Invoice / ubl:Invoice / cbc:ID / ubl:Invoice / cbc:Note / ubl:Invoice / cac:OrderReference/cbc:ID / ubl:Invoice / cac:BillingReference / cac:InvoiceDocumentReference / cbc:ID / ubl:Invoice / cac:ContractDocumentReference / cbc:ID / ubl:Invoice / cac:AccountingSupplierParty / cac:Party / cac:PostalAddress / cbc:StreetName / ubl:Invoice / cac:AccountingSupplierParty / cac:Party / cac:PostalAddress / cbc:AdditionalStreetName / ubl:Invoice / cac:AccountingSupplierParty / cac:Party / cac:PostalAddress / cbc:CityName / ubl:Invoice / cac:AccountingSupplierParty / cac:Party / cac:PostalAddress / cbc:CountrySubentity / ubl:Invoice / cac:AccountingSupplierParty / cac:Party / cac:PostalAddress / cbc:CitySubdivisionName / ubl:Invoice / cac:AccountingSupplierParty / cac:Party / cac:PartyLegalEntity / cbc:RegistrationName / ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:PostalAddress / cbc:StreetName / ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:PostalAddress / cbc:AdditionalStreetName / ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:PostalAddress / cbc:CityName / ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:PostalAddress / cbc:CountrySubentity / ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:PostalAddress / cbc:CitySubdivisionName / ubl:Invoice / cac:AccountingCustomerParty / cac:Party / cac:PartyLegalEntity / cbc:RegistrationName / ubl:Invoice / cac:PaymentMeans / cbc:InstructionNote / ubl:Invoice / cac:PaymentMeans / cac:PayeeFinancialAccount / cbc:PaymentNote / ubl:Invoice / cac:PaymentMeans / cac:PayeeFinancialAccount / cbc:ID / ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal /cac:TaxCategory / cbc:TaxExemptionReason / ubl:Invoice / cac:InvoiceLine / cbc:ID / ubl:Invoice / cac:InvoiceLine / cbc:InvoicedQuantity @ unitCode / ubl:Invoice / cac:InvoiceLine / cac:Item / cbc:Name / ubl:Invoice / cac:InvoiceLine / cac:Item / cac:BuyersItemIdentification / cbc:ID / ubl:Invoice / cac:InvoiceLine / cac:Item / cac:SellersItemIdentification / cbc:ID",
+      "source_id": "SRC-XML-1.2",
+      "section": "13.3.5 KSA – formats (BR-KSA-F)",
+      "pdf_page": 69
+    }
+  ]
+}

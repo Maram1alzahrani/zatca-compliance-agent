@@ -1,0 +1,46 @@
+{
+  "catalog_version": "2.0.0",
+  "retrieved_on": "2026-11-29",
+  "documents": [
+    {
+      "source_id": "SRC-XML-1.2",
+      "title": "Electronic Invoice XML Implementation Standard",
+      "version": "1.2",
+      "date": "2023-05-19",
+      "publisher": "Zakat, Tax and Customs Authority (ZATCA)",
+      "file": "ZATCA_XML_Implementation_Standard_v1.2_2023-05-19.pdf",
+      "url": "https://zatca.gov.sa/ar/E-Invoicing/SystemsDevelopers/Documents/20230519_ZATCA_Electronic_Invoice_XML_Implementation_Standard_%20vF.pdf",
+      "listed_on": "https://zatca.gov.sa/en/E-Invoicing/SystemsDevelopers/Pages/E-Invoice-specifications.aspx",
+      "http_last_modified": "Fri, 19 May 2023 11:22:52 GMT",
+      "bytes": 1078080,
+      "pages": 72,
+      "sha256": "5aa15ff95efb98d3696083c309470d116d7e93ea7e134cca63f9680bc112685e"
+    },
+    {
+      "source_id": "SRC-DD-2023-05-19",
+      "title": "Electronic Invoice Data Dictionary",
+      "version": "2023-05-19",
+      "date": "2023-05-19",
+      "publisher": "Zakat, Tax and Customs Authority (ZATCA)",
+      "file": "ZATCA_EInvoice_Data_Dictionary_2023-05-19.xlsx",
+      "url": "https://zatca.gov.sa/ar/E-Invoicing/SystemsDevelopers/Documents/20230519_EInvoice_Data_Dictionary%20vF.xlsx",
+      "listed_on": "https://zatca.gov.sa/en/E-Invoicing/SystemsDevelopers/Pages/E-Invoice-specifications.aspx",
+      "http_last_modified": "Fri, 19 May 2023 11:31:03 GMT",
+      "bytes": 179857,
+      "sha256": "61148ff46d174e5b1f04471418c2c209192de668198b7ae1de781f7032e9f038"
+    },
+    {
+      "source_id": "SRC-SEC-1.2",
+      "title": "Electronic Invoice Security Features Implementation Standards",
+      "version": "1.2",
+      "date": "2023-05-19",
+      "publisher": "Zakat, Tax and Customs Authority (ZATCA)",
+      "file": "ZATCA_Security_Features_Implementation_Standards_2023-05-19.pdf",
+      "url": "https://zatca.gov.sa/ar/E-Invoicing/SystemsDevelopers/Documents/20230519_ZATCA_Electronic_Invoice_Security_Features_Implementation_Standards_vF.pdf",
+      "http_last_modified": "Fri, 19 May 2023 11:44:09 GMT",
+      "bytes": 737722,
+      "pages": 27,
+      "sha256": "9049935ee34f9d491c592151506984944d036b5f946f77b443321bf580e704d4"
+    }
+  ]
+}

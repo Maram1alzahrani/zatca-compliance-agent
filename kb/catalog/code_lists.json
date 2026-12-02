@@ -1,0 +1,371 @@
+{
+  "catalog_version": "2.0.0",
+  "note": "Values transcribed from the cited pages of the ZATCA XML Implementation Standard v1.2 (SRC-XML-1.2). ISO 4217 and ISO 3166-1 are loaded at runtime from the pycountry distribution of the Debian iso-codes data, not from this file. Lists whose source_id is SRC-SDK-SCHEMATRON were read from the official ZATCA SDK Schematron (see kb/catalog/sdk_rules.json); the SDK itself is not redistributed.",
+  "lists": {
+    "invoice_type_codes": {
+      "source": {
+        "source_id": "SRC-XML-1.2",
+        "section": "11.2.1 Code list for invoice type code (BT-3)",
+        "pdf_page": 31
+      },
+      "values": {
+        "388": "Tax invoice",
+        "386": "Prepayment invoice",
+        "383": "Debit note",
+        "381": "Credit note"
+      }
+    },
+    "invoice_subtypes": {
+      "source": {
+        "source_id": "SRC-XML-1.2",
+        "section": "13.3.1 BR-KSA-06",
+        "pdf_page": 48
+      },
+      "values": {
+        "01": "Tax invoice (standard, B2B)",
+        "02": "Simplified tax invoice (B2C)"
+      },
+      "transaction_flag_positions": {
+        "3": "Third party invoice transaction",
+        "4": "Nominal invoice transaction",
+        "5": "Exports invoice transaction",
+        "6": "Summary invoice transaction",
+        "7": "Self billed invoice"
+      }
+    },
+    "vat_category_codes": {
+      "source": {
+        "source_id": "SRC-XML-1.2",
+        "section": "11.2.4 VAT categories code; 13.3.1 BR-KSA-18",
+        "pdf_page": 32
+      },
+      "values": {
+        "S": "Standard rate",
+        "Z": "Zero rated goods",
+        "E": "Exempt from Tax",
+        "O": "Services outside scope of tax / Not subject to VAT"
+      }
+    },
+    "vat_exemption_reason_codes": {
+      "source": {
+        "source_id": "SRC-XML-1.2",
+        "section": "11.2.4 VAT categories code",
+        "pdf_page": "32-33"
+      },
+      "by_category": {
+        "E": {
+          "VATEX-SA-29": {
+            "en": "Financial services mentioned in Article 29 of the VAT Regulations",
+            "ar": "الخدمات المالية"
+          },
+          "VATEX-SA-29-7": {
+            "en": "Life insurance services mentioned in Article 29 of the VAT Regulations",
+            "ar": "عقد تأمين على الحياة"
+          },
+          "VATEX-SA-30": {
+            "en": "Real estate transactions mentioned in Article 30 of the VAT Regulations",
+            "ar": "التوريدات العقارية المعفاة من الضريبة"
+          }
+        },
+        "Z": {
+          "VATEX-SA-32": {
+            "en": "Export of goods",
+            "ar": "صادرات السلع من المملكة"
+          },
+          "VATEX-SA-33": {
+            "en": "Export of services",
+            "ar": "صادرات الخدمات من المملكة"
+          },
+          "VATEX-SA-34-1": {
+            "en": "The international transport of Goods",
+            "ar": "النقل الدولي للسلع"
+          },
+          "VATEX-SA-34-2": {
+            "en": "international transport of passengers",
+            "ar": "النقل الدولي للركاب"
+          },
+          "VATEX-SA-34-3": {
+            "en": "services directly connected and incidental to a Supply of international passenger transport",
+            "ar": "الخدمات المرتبطة مباشرة أو عرضياً بتوريد النقل الدولي للركاب"
+          },
+          "VATEX-SA-34-4": {
+            "en": "Supply of a qualifying means of transport",
+            "ar": "توريد وسائل النقل المؤهلة"
+          },
+          "VATEX-SA-34-5": {
+            "en": "Any services relating to Goods or passenger transportation, as defined in article twenty five of these Regulations",
+            "ar": "الخدمات ذات الصلة بنقل السلع أو الركاب، وفقاً للتعريف الوارد بالمادة الخامسة والعشرين من اللائحة التنفيذية لنظام ضريبة القيمة المضافة"
+          },
+          "VATEX-SA-35": {
+            "en": "Medicines and medical equipment",
+            "ar": "الأدوية والمعدات الطبية"
+          },
+          "VATEX-SA-36": {
+            "en": "Qualifying metals",
+            "ar": "المعادن المؤهلة"
+          },
+          "VATEX-SA-EDU": {
+            "en": "Private education to citizen",
+            "ar": "الخدمات التعليمية الخاصة للمواطنين"
+          },
+          "VATEX-SA-HEA": {
+            "en": "Private healthcare to citizen",
+            "ar": "الخدمات الصحية الخاصة للمواطنين"
+          },
+          "VATEX-SA-MLTRY": {
+            "en": "supply of qualified military goods",
+            "ar": "توريد السلع العسكرية المؤهلة"
+          }
+        },
+        "O": {
+          "VATEX-SA-OOS": {
+            "en": "Reason is free text, to be provided by the taxpayer on case to case basis.",
+            "ar": "السبب يتم تزويده من قبل المكلف على أساس كل حالة على حدة"
+          }
+        }
+      }
+    },
+    "seller_id_schemes": {
+      "source": {
+        "source_id": "SRC-XML-1.2",
+        "section": "13.3.1 BR-KSA-08",
+        "pdf_page": 48
+      },
+      "values": {
+        "CRN": "Commercial Registration number",
+        "MOM": "MOMRAH license",
+        "MLS": "MHRSD license",
+        "700": "700 Number",
+        "SAG": "MISA license",
+        "OTH": "Other ID"
+      }
+    },
+    "buyer_id_schemes": {
+      "source": {
+        "source_id": "SRC-XML-1.2",
+        "section": "13.3.1 BR-KSA-14",
+        "pdf_page": 50
+      },
+      "values": {
+        "TIN": "Tax Identification Number",
+        "CRN": "Commercial registration number",
+        "MOM": "MOMRAH license",
+        "MLS": "MHRSD license",
+        "700": "700 Number",
+        "SAG": "MISA license",
+        "NAT": "National ID",
+        "GCC": "GCC ID",
+        "IQA": "Iqama Number",
+        "PAS": "Passport ID",
+        "OTH": "Other ID"
+      }
+    },
+    "profile_id": {
+      "source": {
+        "source_id": "SRC-XML-1.2",
+        "section": "13.3.4 BR-KSA-EN16931-01",
+        "pdf_page": 66
+      },
+      "values": {
+        "reporting:1.0": "Business process type"
+      }
+    },
+    "signature_constants": {
+      "source": {
+        "source_id": "SRC-XML-1.2",
+        "section": "13.3.1 BR-KSA-28, BR-KSA-29, BR-KSA-30",
+        "pdf_page": 55
+      },
+      "values": {
+        "signature_information_id": "urn:oasis:names:specification:ubl:signature:1",
+        "referenced_signature_id": "urn:oasis:names:specification:ubl:signature:Invoice",
+        "signature_method": "urn:oasis:names:specification:ubl:dsig:enveloped:xades"
+      }
+    },
+    "first_previous_invoice_hash": {
+      "source": {
+        "source_id": "SRC-XML-1.2",
+        "section": "13.3.1 BR-KSA-26",
+        "pdf_page": 53
+      },
+      "values": {
+        "initial": "NWZlY2ViNjZmZmM4NmYzOGQ5NTI3ODZjNmQ2OTZjNzljMmRiYzIzOWRkNGU5MWI0NjcyOWQ3M2EyN2ZiNTdlOQ=="
+      }
+    },
+    "untdid_1001_invoice": {
+      "source": {
+        "source_id": "SRC-SDK-SCHEMATRON",
+        "schematron": "CEN-EN16931-UBL.xsl",
+        "sha256": "50e283515054c95ec5bd03a937e5dd3f5bf09c2a2e9fd1f4b330c6e4856aaec4",
+        "rule": "BR-CL-01",
+        "sdk": "zatca-envoice-sdk-203"
+      },
+      "values": [
+        "80",
+        "82",
+        "84",
+        "130",
+        "202",
+        "203",
+        "204",
+        "211",
+        "295",
+        "325",
+        "326",
+        "380",
+        "381",
+        "383",
+        "384",
+        "385",
+        "386",
+        "387",
+        "388",
+        "389",
+        "390",
+        "393",
+        "394",
+        "395",
+        "456",
+        "457",
+        "527",
+        "575",
+        "623",
+        "633",
+        "751",
+        "780",
+        "935"
+      ]
+    },
+    "uncl_4461_payment_means": {
+      "source": {
+        "source_id": "SRC-SDK-SCHEMATRON",
+        "schematron": "CEN-EN16931-UBL.xsl",
+        "sha256": "50e283515054c95ec5bd03a937e5dd3f5bf09c2a2e9fd1f4b330c6e4856aaec4",
+        "rule": "BR-CL-16",
+        "sdk": "zatca-envoice-sdk-203"
+      },
+      "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46",
+        "47",
+        "48",
+        "49",
+        "50",
+        "51",
+        "52",
+        "53",
+        "54",
+        "55",
+        "56",
+        "57",
+        "58",
+        "59",
+        "60",
+        "61",
+        "62",
+        "63",
+        "64",
+        "65",
+        "66",
+        "67",
+        "68",
+        "69",
+        "70",
+        "74",
+        "75",
+        "76",
+        "77",
+        "78",
+        "91",
+        "92",
+        "93",
+        "94",
+        "95",
+        "96",
+        "97",
+        "ZZZ"
+      ]
+    },
+    "uncl_5305_tax_category": {
+      "source": {
+        "source_id": "SRC-SDK-SCHEMATRON",
+        "schematron": "CEN-EN16931-UBL.xsl",
+        "sha256": "50e283515054c95ec5bd03a937e5dd3f5bf09c2a2e9fd1f4b330c6e4856aaec4",
+        "rule": "BR-CL-18",
+        "sdk": "zatca-envoice-sdk-203"
+      },
+      "values": [
+        "AE",
+        "L",
+        "M",
+        "E",
+        "S",
+        "Z",
+        "G",
+        "O",
+        "K",
+        "B"
+      ]
+    },
+    "ksa_payment_means": {
+      "source": {
+        "source_id": "SRC-SDK-SCHEMATRON",
+        "schematron": "20210819_ZATCA_E-invoice_Validation_Rules.xsl",
+        "sha256": "e911003eba9ad2531789dc96cf15c616316fe8da3b54d16c84a4842cbdd828ff",
+        "rule": "BR-KSA-16",
+        "sdk": "zatca-envoice-sdk-203"
+      },
+      "values": [
+        "10",
+        "30",
+        "42",
+        "48",
+        "1"
+      ]
+    }
+  }
+}
