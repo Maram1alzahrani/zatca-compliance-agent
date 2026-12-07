@@ -28,7 +28,7 @@ on a copy once a human approves.
 - **المصدر لكل ملاحظة:** نص القاعدة الرسمي، ورقم الصفحة في المعيار، ورابط الملف على موقع الهيئة، وصف قاموس البيانات المرتبط بها.
 - **التصحيح:** تصحّح المبالغ المشتقة فقط (المجاميع والضريبة) على نسخة جديدة، وبعد موافقتك. لا تخمّن أي بيانات أساسية مثل الأسعار أو الكميات أو الهوية أو التواريخ.
 - **سلسلة التجزئة:** تحسب تجزئة الفاتورة بالطريقة المذكورة في القاعدة BR-KSA-26، وتتحقق من ربط حقل PIH بالفاتورة السابقة.
-- **التوقيع الرقمي ورمز QR:** تتحقق من التوقيع (XAdES) ومن محتوى رمز QR حسب **معيار تنفيذ ميزات الأمان** الرسمي (الإصدار 1.2). الفواتير اللي وقّعتها حزمة SDK تجتاز تحقق الأداة، والفواتير اللي وقّعتها الأداة يقبلها مدقّق الهيئة نفسه.
+- **التوقيع الرقمي ورمز QR:** تفحص الأداة توقيع XAdES ومحتوى رمز QR وفق **معيار تنفيذ ميزات الأمان** (الإصدار 1.2). في اختبار التوافق بشهادات اختبارية، اجتازت 6 عينات وقّعتها حزمة SDK فحوص التوقيع في الأداة. ومن 5 عينات وقّعها سكربت الاختبار في المشروع، وصلت عينتان إلى مرحلة فحص التوقيع في SDK واجتازتا التحقق. توقفت العينات الثلاث الأخرى عند قاعدة ضريبة السطر في النسخة المختبرة من SDK. [تفاصيل الاختبار](docs/SDK_COMPARISON.md)
 - **المقارنة مع SDK:** شُغّل مدقّق الهيئة الرسمي على نماذج الأداة وعلى كل الأخطاء المتعمّدة، والنتائج موثّقة في `docs/SDK_COMPARISON.md`. حزمة SDK تبقى المرجع المعتمد.
 
 ## Quick start
@@ -92,7 +92,7 @@ The code lists for BR-CL-01, BR-CL-16, BR-CL-18 and BR-KSA-16, the answer to the
 | Non-derivable errors correctly refused auto-correction | 513 / 513 |
 | PIH hash chain linked | 5 / 5 |
 
-**Official SDK comparison** ([docs/SDK_COMPARISON.md](docs/SDK_COMPARISON.md)). The SDK used is jar 3.0.8 with rules dated 2021-08-19, which predates the standard. Across 183 mutations, wherever the SDK evaluated the rule (114 cases), it also rejected the document in 108 and named the same rule in 99. Every remaining difference traces to the SDK's older rules or to defects in its Schematron. The standard tax invoice, credit note, debit note, foreign-currency invoice and the invoice with a prepayment deduction all **pass the official SDK**.
+**Official SDK comparison** ([docs/SDK_COMPARISON.md](docs/SDK_COMPARISON.md)). The SDK used is jar 3.0.8 with rules dated 2021-08-19, which predates the standard. Across 183 mutations, wherever the SDK evaluated the rule (114 cases), it also rejected the document in 108 and named the same rule in 99. The remaining cases include documents accepted by the SDK, schema rejections, SDK crashes, and rules absent from this SDK version. The standard tax invoice, credit note, debit note, foreign-currency invoice and the invoice with a prepayment deduction all **pass the official SDK**.
 
 These numbers are in-family: the data generator and the rules were written
 from the same documents. They show each rule fires when broken and stays
@@ -129,7 +129,9 @@ python3 scripts/run_evaluation.py
 
 ## Disclaimer
 
-Independent project, not affiliated with or endorsed by ZATCA. It does not
-submit, clear, report, sign or certify invoices, and it is not legal or tax
-advice. Passing these checks does not guarantee acceptance by FATOORA; use the
-official SDK and the Fatoora portal for that.
+Independent project, not affiliated with or endorsed by ZATCA. The
+pre-submission checker does not submit invoices for clearance or reporting,
+sign production invoices, or certify compliance. The separate interoperability
+test script signs synthetic samples with SDK test credentials. The project does
+not provide legal or tax advice. Acceptance by FATOORA is determined through
+ZATCA's official processes.
