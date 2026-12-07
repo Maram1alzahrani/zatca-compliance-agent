@@ -14,22 +14,12 @@ on a copy once a human approves.
 > dated 19 May 2023). Both files are stored in this repository with SHA-256
 > checksums. See [docs/SOURCES.md](docs/SOURCES.md).
 
-## ملخص بالعربي
+## Capabilities
 
-أداة تفحص فاتورة إلكترونية بصيغة XML قبل رفعها لمنصة فاتورة، وتطبّق قواعد هيئة الزكاة والضريبة والجمارك كما هي منشورة في:
-
-- **معيار تنفيذ الفاتورة الإلكترونية XML**، الإصدار 1.2 (19 مايو 2023)
-- **قاموس بيانات الفاتورة الإلكترونية** (19 مايو 2023)
-
-ماذا تقدّم:
-
-- **التغطية:** تطبّق **180 قاعدة من أصل 181** قاعدة رسمية في القسم 13، بأرقامها الرسمية (مثل BR-KSA-40)، إضافة إلى مخطط UBL 2.1. قوائم الرموز ودرجة الخطورة مأخوذة من حزمة SDK الرسمية. القاعدة الباقية BR-KSA-CL-06 تنتظر قائمة رموز أسباب الرسوم (UNTDID 7161).
-- **أنواع المستندات:** الفاتورة الضريبية، والمبسطة، والإشعار الدائن والمدين بنوعيهما، وفاتورة الدفعة المقدمة، والصادرات، والفواتير الملخصة. وتدعم فئات الضريبة S وZ وE وO مع رموز الإعفاء.
-- **المصدر لكل ملاحظة:** نص القاعدة الرسمي، ورقم الصفحة في المعيار، ورابط الملف على موقع الهيئة، وصف قاموس البيانات المرتبط بها.
-- **التصحيح:** تصحّح المبالغ المشتقة فقط (المجاميع والضريبة) على نسخة جديدة، وبعد موافقتك. لا تخمّن أي بيانات أساسية مثل الأسعار أو الكميات أو الهوية أو التواريخ.
-- **سلسلة التجزئة:** تحسب تجزئة الفاتورة بالطريقة المذكورة في القاعدة BR-KSA-26، وتتحقق من ربط حقل PIH بالفاتورة السابقة.
-- **التوقيع الرقمي ورمز QR:** تفحص الأداة توقيع XAdES ومحتوى رمز QR وفق **معيار تنفيذ ميزات الأمان** (الإصدار 1.2). في اختبار التوافق بشهادات اختبارية، اجتازت 6 عينات وقّعتها حزمة SDK فحوص التوقيع في الأداة. ومن 5 عينات وقّعها سكربت الاختبار في المشروع، وصلت عينتان إلى مرحلة فحص التوقيع في SDK واجتازتا التحقق. توقفت العينات الثلاث الأخرى عند قاعدة ضريبة السطر في النسخة المختبرة من SDK. [تفاصيل الاختبار](docs/SDK_COMPARISON.md)
-- **المقارنة مع SDK:** شُغّل مدقّق الهيئة الرسمي على نماذج الأداة وعلى كل الأخطاء المتعمّدة، والنتائج موثّقة في `docs/SDK_COMPARISON.md`. حزمة SDK تبقى المرجع المعتمد.
+- **Validation:** Implements 180 of the 181 rules in Section 13 of the XML Implementation Standard v1.2, alongside UBL 2.1 schema validation. BR-KSA-CL-06 requires the UNTDID 7161 charge reason code list.
+- **Document coverage:** Checks standard and simplified invoices, credit and debit notes, advance payments, exports, and summary invoices. It covers VAT categories S, Z, E, and O, including exemption codes.
+- **Evidence and corrections:** Links findings to the published rule and corresponding data dictionary entry where available. After human approval, it recalculates totals and tax on a copy. Source fields such as prices, quantities, identifiers, and dates are preserved.
+- **Hash, signature, and QR checks:** Computes the invoice hash under BR-KSA-26, checks previous-invoice hash links, and checks XAdES signatures and QR content. The [SDK comparison](docs/SDK_COMPARISON.md) documents validation and signature interoperability tests on synthetic samples.
 
 ## Quick start
 
@@ -46,7 +36,7 @@ Command line:
 python3 scripts/run_validation.py samples/with_errors/rm-seller-district__BR-KSA-09.xml
 python3 scripts/run_agent.py samples/standard_invoice.xml --language ar
 python3 scripts/run_correction.py samples/with_errors/wrong-bt115__BR-CO-16.xml --approve --output fixed.xml
-python3 scripts/query_kb.py --query "الرقم الضريبي للبائع"
+python3 scripts/query_kb.py --query "BR-KSA-40"
 python3 scripts/verify_hash_chain.py data/synthetic/v2/chains/*.xml
 ```
 
